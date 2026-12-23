@@ -1,9 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/header-for-dark-mode.svg">
-    <img alt="Scarloop" src="docs/header-for-light-mode.svg" width="760">
-  </picture>
-</p>
+<p align="center"><img alt="Scarloop" src="docs/banner.svg" width="100%"></p>
 
 Scarloop is a coding agent for your terminal. You say what you want. An AI does the work in your project folder.
 Rules decide each step, and Scarloop checks that each step really happened.
