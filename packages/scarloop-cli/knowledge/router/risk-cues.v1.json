@@ -1,0 +1,12 @@
+{
+  "version": "risk-cues.v1",
+  "classes": {
+    "db": ["database", "databases", "migration", "migrations", "migrate", "schema", "sql", "rls", "table", "tables", "column", "columns", "index", "indexes", "tenant", "tenants"],
+    "security": ["security", "auth", "authentication", "authorization", "oauth", "sso", "login", "secret", "secrets", "password", "passwords", "credential", "credentials", "permission", "permissions", "token", "tokens"],
+    "money": ["payment", "payments", "billing"],
+    "destructive": ["delete", "deletes", "deleted", "deleting", "drop", "wipe", "purge", "truncate", "remove all"],
+    "prod": ["production", "prod", "deploy", "deploys", "deploying", "deployment", "release", "rollback"],
+    "design": ["architecture", "redesign"],
+    "concurrency": ["concurrency", "concurrent", "race", "deadlock", "lock"]
+  }
+}

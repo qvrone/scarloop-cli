@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "recipes": [
+  {
+   "slug": "fixture",
+   "label": "Scarloop test site",
+   "testOnly": true,
+   "signupUrl": "https://fixture.scarloop.test/signup",
+   "hosts": ["fixture.scarloop.test"],
+   "fill": { "email": "Email", "name": "Full name", "company": "Company" },
+   "press": ["Next", "Submit"],
+   "signedIn": { "urlPrefix": "https://fixture.scarloop.test/welcome" }
+  },
+  {
+   "slug": "aws",
+   "label": "AWS",
+   "signupUrl": "https://signin.aws.amazon.com/signup?request_type=register",
+   "hosts": ["signin.aws.amazon.com", "console.aws.amazon.com"],
+   "fill": { "email": "Root user email address", "company": "AWS account name" },
+   "press": ["Verify email address"],
+   "confirmPress": ["Verify email address"],
+   "signedIn": { "urlPrefix": "https://console.aws.amazon.com/" }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "note": "Release pin: the reasoner refuses a knowledge file whose sha256 differs. A person changes these in a release, with the file.",
+  "files": {
+    "ml-model.json": "d1d7a16560e001c649d4737ca23a10a3d062f3d44cfcd900a59b1ea396c0a126",
+    "llm-app.json": "520f5d9f6c52c2237f94147e1610e9ed1c43a7d93db8a33d95bffd3c85a93355",
+    "bridge.json": "61023654a2d10543fd626f6e345a7981399d8807f4c2ede6556b446a984b0d7c",
+    "sources.json": "b3aea84c7068d78990888f5ef17da9460febb29cf6f276fe7b633ac7e9fb045d",
+    "govuk-service.json": "0ca5a10cae23be26da328789fe654fb61f8bdb6a9f2fe628a0fe24eb03641c02",
+    "software-service.json": "e1d9e3417980c380a99848a314e9d71e24960c0d78f1552470826dff52a48d31"
+  }
+}

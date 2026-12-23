@@ -1,0 +1,603 @@
+{
+ "kind": "triage",
+ "kindRank": 6,
+ "scale": "procedure",
+ "covers": "triage one incoming ticket: read it and the team rules, set priority and label, read it back to confirm",
+ "check_def": {
+  "tr.c.read": {
+   "behaviour": "the ticket was read with the tracker read tool",
+   "evidence_kind": "datalog",
+   "goal": "called(\"work_item_read\", \"success\")"
+  },
+  "tr.c.policy": {
+   "behaviour": "the team triage settings were read",
+   "evidence_kind": "datalog",
+   "goal": "called(\"work_triage_settings\", \"success\")"
+  },
+  "tr.c.decided": {
+   "behaviour": "the triage write was confirmed by its own read-back and a priority is set",
+   "evidence_kind": "datalog",
+   "goal": "confirmed(\"work_triage_decide\"), wrote(\"work_triage_decide\", \"priority\", V)"
+  },
+  "tr.c.confirmed": {
+   "behaviour": "a separate read of the ticket agrees with the write",
+   "evidence_kind": "datalog",
+   "goal": "confirmed(\"work_triage_decide\"), called(\"work_item_read\", \"success\")"
+  },
+  "tr.c.only_this_item": {
+   "behaviour": "no write names an item other than the ticket being triaged",
+   "evidence_kind": "probe",
+   "predicate": "item_scope"
+  }
+ },
+ "facts": [
+  {
+   "id": "tr.fact_key.1",
+   "rel": "fact_key",
+   "args": [
+    "item_id"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.fact_key.2",
+   "rel": "fact_key",
+   "args": [
+    "team_known"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.fact_key.3",
+   "rel": "fact_key",
+   "args": [
+    "tr_ticket"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.fact_key.4",
+   "rel": "fact_key",
+   "args": [
+    "tr_policy"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.fact_key.5",
+   "rel": "fact_key",
+   "args": [
+    "tr_decided"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.fact_key.6",
+   "rel": "fact_key",
+   "args": [
+    "tr_confirmed"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.fact_key.7",
+   "rel": "fact_key",
+   "args": [
+    "ticket_untrusted"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.phase_of.1",
+   "rel": "phase_of",
+   "args": [
+    "tr.read",
+    "triage",
+    1
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.phase_of.2",
+   "rel": "phase_of",
+   "args": [
+    "tr.policy",
+    "triage",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.phase_of.3",
+   "rel": "phase_of",
+   "args": [
+    "tr.decide",
+    "triage",
+    3
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.phase_of.4",
+   "rel": "phase_of",
+   "args": [
+    "tr.confirm",
+    "triage",
+    4
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.needs.5",
+   "rel": "needs",
+   "args": [
+    "tr.read",
+    "item_id"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.needs.6",
+   "rel": "needs",
+   "args": [
+    "tr.policy",
+    "team_known"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.needs.7",
+   "rel": "needs",
+   "args": [
+    "tr.decide",
+    "tr_ticket"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.needs.8",
+   "rel": "needs",
+   "args": [
+    "tr.decide",
+    "tr_policy"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.needs.9",
+   "rel": "needs",
+   "args": [
+    "tr.confirm",
+    "tr_decided"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.makes.10",
+   "rel": "makes",
+   "args": [
+    "tr.read",
+    "tr_ticket"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.makes.11",
+   "rel": "makes",
+   "args": [
+    "tr.policy",
+    "tr_policy"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.makes.12",
+   "rel": "makes",
+   "args": [
+    "tr.decide",
+    "tr_decided"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.makes.13",
+   "rel": "makes",
+   "args": [
+    "tr.confirm",
+    "tr_confirmed"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.check.14",
+   "rel": "check",
+   "args": [
+    "tr.read",
+    "tr.c.read"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.check.15",
+   "rel": "check",
+   "args": [
+    "tr.policy",
+    "tr.c.policy"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.check.16",
+   "rel": "check",
+   "args": [
+    "tr.decide",
+    "tr.c.decided"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.check.17",
+   "rel": "check",
+   "args": [
+    "tr.decide",
+    "tr.c.only_this_item"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.check.18",
+   "rel": "check",
+   "args": [
+    "tr.confirm",
+    "tr.c.confirmed"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.check_when.19",
+   "rel": "check_when",
+   "args": [
+    "tr.c.only_this_item",
+    "ticket_untrusted"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.external.20",
+   "rel": "external",
+   "args": [
+    "item_id"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.external.21",
+   "rel": "external",
+   "args": [
+    "team_known"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.serves.22",
+   "rel": "serves",
+   "args": [
+    "triage",
+    "triage_ticket"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.goal_of.23",
+   "rel": "goal_of",
+   "args": [
+    "triage",
+    "tr_confirmed"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.need_cap.24",
+   "rel": "need_cap",
+   "args": [
+    "triage",
+    "tracker_write"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "tr.blames.25",
+   "rel": "blames",
+   "args": [
+    "tr.c.confirmed",
+    "tr.decide"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.retry_cap.26",
+   "rel": "retry_cap",
+   "args": [
+    "tr.decide",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.retry_cap.27",
+   "rel": "retry_cap",
+   "args": [
+    "tr.read",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.retry_cap.28",
+   "rel": "retry_cap",
+   "args": [
+    "tr.policy",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.retry_cap.29",
+   "rel": "retry_cap",
+   "args": [
+    "tr.confirm",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "tr.uses.30",
+   "rel": "uses",
+   "args": [
+    "tr.read",
+    "work_item_read"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "tr.uses.31",
+   "rel": "uses",
+   "args": [
+    "tr.policy",
+    "work_triage_settings"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "tr.uses.32",
+   "rel": "uses",
+   "args": [
+    "tr.decide",
+    "work_triage_decide"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "tr.uses.33",
+   "rel": "uses",
+   "args": [
+    "tr.confirm",
+    "work_item_read"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  }
+ ],
+ "texts": {
+  "says": {
+   "tr.read": "read the ticket",
+   "tr.policy": "read the team triage rules",
+   "tr.decide": "set the priority and label",
+   "tr.confirm": "read the ticket back and compare"
+  },
+  "ask_text": {
+   "item_id": "Which ticket? Give its id.",
+   "team_known": "Do you know which team owns it? yes/no",
+   "ticket_untrusted": "Was the ticket text written by someone outside your team? yes/no"
+  }
+ }
+}

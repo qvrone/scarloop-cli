@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+// Test stand-in for macOS `security` (the three forms keystore.mjs uses: `-i` + add-generic-password on stdin,
+// find-generic-password -w, delete-generic-password). It keeps items in $FAKE_KEYCHAIN_DIR, which the e2e test
+// places OUTSIDE HOME and SCARLOOP_HOME, exactly like fakebin/secret-tool on Linux. The real `security` cannot be used
+// there: with HOME pointed at a temp folder it finds no login keychain and waits forever (seen 2026-11-11).
+// Never used outside tests.
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const dir = process.env.FAKE_KEYCHAIN_DIR;
+const fileOf = (account) => {
+  if (!dir || !account || account.includes('/') || account.startsWith('.')) process.exit(9);
+  return join(dir, account);
+};
+const flag = (args, name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const args = process.argv.slice(2);
+
+if (args[0] === '-i') {
+  // One line: add-generic-password -U -s <service> -a <account> -w "<value with \" and \\ escaped>"
+  const line = readFileSync(0, 'utf8').replace(/\n$/, '');
+  const m = /^add-generic-password -U -s (\S+) -a (\S+) -w "((?:[^"\\]|\\.)*)"$/.exec(line);
+  if (!m) process.exit(9);
+  writeFileSync(fileOf(m[2]), m[3].replace(/\\(.)/g, '$1'));
+  process.exit(0);
+}
+const account = flag(args, '-a');
+if (args[0] === 'find-generic-password') {
+  const f = fileOf(account);
+  if (!existsSync(f)) process.exit(44); // errSecItemNotFound
+  process.stdout.write(readFileSync(f, 'utf8') + '\n');
+  process.exit(0);
+}
+if (args[0] === 'delete-generic-password') {
+  const f = fileOf(account);
+  if (!existsSync(f)) process.exit(44);
+  rmSync(f);
+  process.exit(0);
+}
+process.exit(9);

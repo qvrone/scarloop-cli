@@ -1,0 +1,25 @@
+{
+  "name": "scarloop",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Scarloop: starts the harness on this computer and keeps model keys in the local keychain",
+  "type": "module",
+  "bin": { "scarloop": "bin/scarloop.mjs" },
+  "engines": { "node": ">=22" },
+  "files": ["bin", "src", "dist", "knowledge/router", "LICENSE", "NOTICE", "THIRD-PARTY-NOTICES.md"],
+  "scripts": {
+    "build": "node scripts/build-runtime.mjs",
+    "pretest": "node scripts/build-runtime.mjs",
+    "stamp-bench": "node scripts/stamp-bench.mjs",
+    "test": "node --import ./test/temp-root.mjs --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@gorules/zen-engine": "2.0.2"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "pg": "^8.18.0",
+    "playwright-core": "1.64.1"
+  },
+  "license": "Apache-2.0"
+}

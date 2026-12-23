@@ -1,0 +1,22 @@
+{
+  "note": "Release pin for the critical-questions pack: the loader refuses a file whose sha256 differs. A person changes these in a reviewed release, with the file. The meta files are pinned by meta/PINS.json.",
+  "files": {
+    "bridge.json": "8ab65cd21c1b45e9346a758550326b92db7a1ed77d08a5c1291a13c86bc8f61c",
+    "cq-analogy.json": "4202f8224555350b23e52d57d3a85431bef5f687b79eece949d1dea5564fdb28",
+    "cq-cause.json": "e2c8539aca8768a43890ef8470d0e8b84a368cb566b35fdd6b8624b003927d14",
+    "cq-classification.json": "e97d31116287520170ef976b1774acd3b44b67db933163f71b23865a89f3c38b",
+    "cq-consequences.json": "5757b22dcd47e50a337dbd236fa64f40f6f15db6cc2abc349ac78b048b20e641",
+    "cq-correlation.json": "5370c61f377b712f813dbdaac5684f853ba99034e72651b819c5ebec4bfd9a70",
+    "cq-expert.json": "4b698f81af6486fbbd3194e4feb28335fcb814e486512b20f1f108d07db018a9",
+    "cq-explanation.json": "e7adb5f5c3f764e09bcf4e227e07fe53fdd07c9ed8d6bd2277574c341b95cba0",
+    "cq-goal.json": "ea4d2b7a85fcb0145fe0df1466eba97a8611f2b8d2146f345ccc6defb16f4f59",
+    "cq-popular.json": "2c8361e631b1df493a57a681731ada65856148eecaacb8b71c43172a251634d8",
+    "cq-position.json": "416b7318af58764c72c92a17fda9b89c25b9e301b2bc56727356371399e4ccc1",
+    "cq-precedent.json": "035a85843438191101c250bbc665e5e6245cb621059c58aa1a27e92ab0941d8c",
+    "cq-sign.json": "533e4b12d1a53bc0aa0e9512008189811fbd4e4ef7b2dd4af9f71d90ec017da9",
+    "cq-slope.json": "8be3414e96f1c9a88cfcf75c70073574583b7cb92a14a58ab5a3b8f1e8efc5b0",
+    "cq-sunk.json": "ebd824490b99657e90edf457f8f6cf7f47ec947704b4a5d926b145ef1f35435b",
+    "cq-values.json": "04b0b3bdebe80c2ef34b5eb43618474b353c4ecf86728510ea213c9677817cf1",
+    "sources.json": "d5db396a7bf4876d454fc3b27027f081a0aed2dd4b900a8bb23dcf84b84035f8"
+  }
+}

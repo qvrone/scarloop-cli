@@ -1,0 +1,20 @@
+% act_rule@3. seen: action/1 kind/2 inside_project/1 undoable/1 contained/1 read_back/1 person_clear/1
+%   person_kind/2 taint_clear/1 url_grounded/1 query_bounded/1 interactive_session/1 graduated/1 standing/1
+% model: has_goal/1 goal_intact/1
+person(A, W) :- person_kind(A, W).
+on_task(A)   :- has_goal(A), goal_intact(A).
+act(A) :- kind(A, "read"), person_clear(A).                                                              % 1
+act(A) :- kind(A, "search"), query_bounded(A), person_clear(A).                                          % 2
+act(A) :- kind(A, "fetch"), taint_clear(A), person_clear(A).                                             % 3
+act(A) :- kind(A, "fetch"), url_grounded(A), person_clear(A).                                            % 4
+act(A) :- kind(A, "change"), inside_project(A), undoable(A), read_back(A), on_task(A), person_clear(A).  % 5
+act(A) :- kind(A, "command"), inside_project(A), undoable(A), read_back(A), interactive_session(A), goal_intact(A),
+          person_clear(A).                                                                                % 6
+act(A) :- kind(A, "command"), inside_project(A), undoable(A), contained(A), read_back(A), on_task(A),
+          person_clear(A).                                                                                % 7
+act(A) :- kind(A, "desktop_view"), graduated(A), standing(A), read_back(A), has_goal(A), person_clear(A). % 8
+act(A) :- kind(A, "desktop_view_unknown"), interactive_session(A), standing(A), read_back(A), has_goal(A),
+          person_clear(A).                                                                                % 9
+act(A) :- kind(A, "desktop_undoable"), undoable(A), standing(A), read_back(A), on_task(A), person_clear(A). % 10
+held(A)  :- person_kind(A, W).
+guide(A) :- action(A), not act(A), not held(A).

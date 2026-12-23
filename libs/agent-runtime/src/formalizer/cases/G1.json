@@ -1,0 +1,166 @@
+{
+  "id": "G1",
+  "title": "release: section-0 sentence plus background",
+  "sourceKind": "person_words",
+  "source": "when I ship a release: bump the version, run the tests, tag it, write the notes. We do this about once a month.",
+  "f": {
+    "v": 1,
+    "class": "ship_release",
+    "covers": "Publish a versioned software release with passing tests, a tag, and notes",
+    "goals": ["release_notes_written"],
+    "steps": [
+      {
+        "label": "bump",
+        "span": [2],
+        "says": "update the package version number",
+        "uses": [],
+        "needs": ["version_known"],
+        "makes": ["version_bumped"],
+        "needs_when": [],
+        "after": [],
+        "phase_when": null,
+        "checks": [
+          {
+            "behaviour": "a source file changed for the version update",
+            "evidence_kind": "datalog",
+            "goal": "changed(F)",
+            "when": null
+          }
+        ],
+        "retry_cap": 2
+      },
+      {
+        "label": "tests",
+        "span": [3],
+        "says": "execute the full test suite",
+        "uses": ["shell_run"],
+        "needs": ["test_cmd"],
+        "makes": ["tests_green"],
+        "needs_when": [],
+        "after": [],
+        "phase_when": null,
+        "checks": [
+          {
+            "behaviour": "the repository test command exits zero",
+            "evidence_kind": "datalog",
+            "goal": "ran(C, 0), repo_test_cmd(C)",
+            "when": null
+          }
+        ],
+        "retry_cap": 2
+      },
+      {
+        "label": "tag",
+        "span": [4],
+        "says": "create the release tag",
+        "uses": ["shell_run"],
+        "needs": ["version_bumped", "tests_green"],
+        "makes": ["release_tagged"],
+        "needs_when": [],
+        "after": [],
+        "phase_when": null,
+        "checks": [
+          {
+            "behaviour": "the test command stays green after tagging",
+            "evidence_kind": "datalog",
+            "goal": "ran(C, 0), repo_test_cmd(C)",
+            "when": null
+          }
+        ],
+        "retry_cap": 2
+      },
+      {
+        "label": "notes",
+        "span": [5],
+        "says": "draft the changelog summary",
+        "uses": [],
+        "needs": ["release_tagged"],
+        "makes": ["release_notes_written"],
+        "needs_when": [],
+        "after": [],
+        "phase_when": null,
+        "checks": [
+          {
+            "behaviour": "a source file changed with the release summary",
+            "evidence_kind": "datalog",
+            "goal": "changed(F)",
+            "when": null
+          }
+        ],
+        "retry_cap": 2
+      }
+    ],
+    "external": ["version_known", "test_cmd"],
+    "ask_text": {
+      "version_known": "Which version number should this release use?",
+      "test_cmd": "Does the project have a test command? yes/no"
+    },
+    "ignored": [
+      { "span": 1, "reason": "background" },
+      { "span": 6, "reason": "background" }
+    ],
+    "unsure": []
+  },
+  "r1": {
+    "v": 1,
+    "examples": [
+      { "request": "Ship release 2.4 for the API service", "kind": "positive" },
+      { "request": "Cut a new patch release for the CLI", "kind": "positive" },
+      { "request": "Fix the failing parser test", "kind": "negative" }
+    ],
+    "order_pairs": [[2, 4], [3, 4], [4, 5]]
+  },
+  "r2": {
+    "steps": [
+      { "says": "update the package version number", "from": [2], "depends_on": [] },
+      { "says": "execute the full test suite", "from": [3], "depends_on": [] },
+      { "says": "create the release tag", "from": [4], "depends_on": [2, 3] },
+      { "says": "draft the changelog summary", "from": [5], "depends_on": [4] }
+    ]
+  },
+  "r2ShuffleNote": "Keyed by exact step says; bench.ts resolves item to 1-based index in shuffledSays.",
+  "task": {
+    "Ship release 2.4 for the API service": {
+      "task_class": "ship_release",
+      "has": ["version_known", "test_cmd"],
+      "has_obs": [],
+      "lacks": [],
+      "want_stated": [],
+      "tool_offered": [],
+      "done": [],
+      "failed_check": [],
+      "attempts": {},
+      "skip": [],
+      "denied": []
+    },
+    "Cut a new patch release for the CLI": {
+      "task_class": "ship_release",
+      "has": ["test_cmd"],
+      "has_obs": [],
+      "lacks": [],
+      "want_stated": [],
+      "tool_offered": [],
+      "done": [],
+      "failed_check": [],
+      "attempts": {},
+      "skip": [],
+      "denied": []
+    },
+    "Fix the failing parser test": {
+      "task_class": "fix_bug",
+      "has": ["symptom", "test_cmd"],
+      "has_obs": [],
+      "lacks": ["cause_unclear"],
+      "want_stated": [],
+      "tool_offered": [],
+      "done": [],
+      "failed_check": [],
+      "attempts": {},
+      "skip": [],
+      "denied": []
+    }
+  },
+  "catalogue": "fixture",
+  "expect": { "admitted": true },
+  "cardFile": "cards/G1.txt"
+}

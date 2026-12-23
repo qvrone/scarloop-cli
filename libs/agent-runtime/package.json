@@ -1,0 +1,14 @@
+{
+  "name": "@scarloop/engine",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The engine Scarloop's terminal program is built from. Bundled by packages/scarloop-cli/scripts/build-runtime.mjs.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "@gorules/zen-engine": "2.0.2",
+    "@modelcontextprotocol/client": "2.4.0",
+    "zod": "4.6.7"
+  }
+}

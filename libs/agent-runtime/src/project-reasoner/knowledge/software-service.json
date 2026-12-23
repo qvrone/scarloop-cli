@@ -1,0 +1,2580 @@
+{
+  "check_def": {
+    "ss.c.access.10": {
+      "behaviour": "Require approvals by [Assignment: organization-defined personnel or roles] for requests to create accounts;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.11": {
+      "behaviour": "Create, enable, modify, disable, and remove accounts in accordance with [Assignment: organization-defined policy, procedures, prerequisites, and criteria];",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.12": {
+      "behaviour": "Monitor the use of accounts;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.14": {
+      "behaviour": "Notify account managers and [Assignment: organization-defined personnel or roles] within: [Assignment: organization-defined time period] when accounts are no longer required;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.15": {
+      "behaviour": "Notify account managers and [Assignment: organization-defined personnel or roles] within: [Assignment: organization-defined time period] when users are terminated or transferred; and",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.16": {
+      "behaviour": "Notify account managers and [Assignment: organization-defined personnel or roles] within: [Assignment: organization-defined time period] when system usage or need-to-know changes for an individual;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.18": {
+      "behaviour": "Authorize access to the system based on: A valid access authorization;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.19": {
+      "behaviour": "Authorize access to the system based on: Intended system usage; and",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.20": {
+      "behaviour": "Authorize access to the system based on: [Assignment: organization-defined attributes (as required)];",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.21": {
+      "behaviour": "Review accounts for compliance with account management requirements [Assignment: organization-defined frequency];",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.22": {
+      "behaviour": "Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group; and",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.23": {
+      "behaviour": "Align account management processes with personnel termination and transfer processes.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.3": {
+      "behaviour": "Define and document the types of accounts allowed and specifically prohibited for use within the system;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.4": {
+      "behaviour": "Assign account managers;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.44": {
+      "behaviour": "Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.49": {
+      "behaviour": "Employ the principle of least privilege, allowing only authorized accesses for users (or processes acting on behalf of users) that are necessary to accomplish assigned organizational tasks.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.5": {
+      "behaviour": "Require [Assignment: organization-defined prerequisites and criteria] for group and role membership;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.55": {
+      "behaviour": "Uniquely identify and authenticate organizational users and associate that unique identification with processes acting on behalf of those users.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.7": {
+      "behaviour": "Specify: Authorized users of the system;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.70": {
+      "behaviour": "Verifying, as part of the initial authenticator distribution, the identity of the individual, group, role, service, or device receiving the authenticator;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.71": {
+      "behaviour": "Establishing initial authenticator content for any authenticators issued by the organization;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.72": {
+      "behaviour": "Ensuring that authenticators have sufficient strength of mechanism for their intended use;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.73": {
+      "behaviour": "Establishing and implementing administrative procedures for initial authenticator distribution, for lost or compromised or damaged authenticators, and for revoking authenticators;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.74": {
+      "behaviour": "Changing default authenticators prior to first use;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.75": {
+      "behaviour": "Changing or refreshing authenticators [Assignment: organization-defined time period by authenticator type] or when [Assignment: organization-defined events] occur;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.76": {
+      "behaviour": "Protecting authenticator content from unauthorized disclosure and modification;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.77": {
+      "behaviour": "Requiring individuals to take, and having devices implement, specific controls to protect authenticators; and",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.78": {
+      "behaviour": "Changing authenticators for group or role accounts when membership to those accounts changes.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.8": {
+      "behaviour": "Specify: Group and role membership; and",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.9": {
+      "behaviour": "Specify: Access authorizations (i.e., privileges) and [Assignment: organization-defined attributes (as required)] for each account;",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.access.90": {
+      "behaviour": "Uniquely identify and authenticate non-organizational users or processes acting on behalf of non-organizational users.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.11": {
+      "behaviour": "You can use Google Cloud features to help you improve data minimization and data privacy for various use cases: To help protect resources from prolonged access or manipulation, use Cloud Storage features to control data lifecycles.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.14": {
+      "behaviour": "Treat all of the inputs to your AI systems as untrusted, regardless of whether the inputs are from end users or other automated systems.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.15": {
+      "behaviour": "To help keep your AI systems secure and to ensure that they operate as intended, you must detect and sanitize potential attack vectors early.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.18": {
+      "behaviour": "Treat prompts as a critical application component that has the same importance to security as code does.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.19": {
+      "behaviour": "Implement a defense-in-depth strategy that combines proactive design, automated screening, and disciplined lifecycle management.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.20": {
+      "behaviour": "To help secure your generative AI prompts, you must design them for security, screen them before use, and manage them throughout their lifecycle.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.22": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: Structure prompts for clarity: Design and test all of your prompts by using Agent Studio on Gemini Enterprise Agent Platform prompt management capabilities.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.23": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: Prompts need to have a clear, unambiguous structure.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.24": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: Define a role, include few-shot examples, and give specific, bounded instructions.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.26": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: Test the inputs for robustness and grounding: Test all of your systems proactively against unexpected, malformed, and malicious inputs in order to prevent crashes or insecure outputs.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.27": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: Use red team testing to simulate real-world attacks.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.28": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: As a standard step in your Agent Platform Pipelines, automate your robustness tests.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.3": {
+      "behaviour": "To ensure data privacy, adhere to the principle of data minimization.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.33": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: Implement a layered defense: Use multiple defenses and never rely on a single defensive measure.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.36": {
+      "behaviour": "To improve the security of your prompt design and engineering, consider the following practices: Sanitize and validate inputs: Before you incorporate external input or user-provided input into a prompt, filter and validate all of the input in your application code.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.39": {
+      "behaviour": "For automated prompt and response screening, consider the following practices: Use comprehensive security services: Implement a dedicated, model-agnostic security service like Model Armor as a mandatory protection layer for your LLMs.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.4": {
+      "behaviour": "To minimize data, don't collect, keep, or use data that's not strictly necessary for your business goals.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.41": {
+      "behaviour": "For automated prompt and response screening, consider the following practices: To help ensure that your models don't leak sensitive training data or intellectual property in their responses, use the Sensitive Data Protection integration with Model Armor.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.43": {
+      "behaviour": "For automated prompt and response screening, consider the following practices: Monitor and log interactions: Maintain detailed logs for all of the prompts and responses for your model endpoints.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.44": {
+      "behaviour": "For automated prompt and response screening, consider the following practices: Use Logging to audit these interactions, identify patterns of misuse, and detect attack vectors that might emerge against your deployed models.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.46": {
+      "behaviour": "To help secure prompt lifecycle management, consider the following practices: Implement versioning for prompts: Treat all of your production prompts like application code.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.47": {
+      "behaviour": "To help secure prompt lifecycle management, consider the following practices: Use a version control system like Git to create a complete history of changes, enforce collaboration standards, and enable rollbacks to previous versions.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.49": {
+      "behaviour": "To help secure prompt lifecycle management, consider the following practices: Centralize prompt management: Use a central repository to store, manage, and deploy all of your versioned prompts.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.5": {
+      "behaviour": "Where possible, use synthetic or fully anonymized data.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.51": {
+      "behaviour": "To help secure prompt lifecycle management, consider the following practices: Conduct regular audits and red team testing: Test your system's defenses continuously against known vulnerabilities, such as those listed in the OWASP Top 10 for LLM Applications.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.52": {
+      "behaviour": "To help secure prompt lifecycle management, consider the following practices: As an AI engineer, you must be proactive and red-team test your own application to discover and remediate weaknesses before an attacker can exploit them.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.55": {
+      "behaviour": "You need to prepare your AI systems for post-authentication scenarios in which attackers bypass both the authentication and authorization protocols, and then attempt to attack the system internally.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.57": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Secure network and application layers: Establish a multi-layered defense for all of your AI assets.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.58": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: To create a security perimeter that prevents data exfiltration of models from Model Registry or of sensitive data from BigQuery, use VPC Service Controls.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.59": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Always use dry run mode to validate the impact of a perimeter before you enforce it.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.60": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: To help protect web-based tools such as notebooks, use IAP.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.61": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: To help secure all of the inference endpoints, use Apigee for enterprise-grade security and governance.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.63": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Watch for query pattern anomalies: For example, an attacker that probes a system for vulnerabilities might send thousands of slightly different, sequential queries.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.64": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Flag abnormal query patterns that don't reflect normal user behavior.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.65": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Monitor the volume of requests: A sudden spike in query volume strongly indicates a denial-of-service (DoS) attack or a model theft attack, which is an attempt to reverse-engineer the model.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.66": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Use rate limiting and throttling to control the volume of requests from a single IP address or user.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.67": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Monitor and set alerts for geographic and temporal anomalies: Establish a baseline for normal access patterns.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.68": {
+      "behaviour": "To implement a comprehensive strategy that can help protect your system from post-authentication attacks, apply the following requirements: Generate alerts for sudden activity from unusual geographic locations or at odd hours.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.ai.9": {
+      "behaviour": "You can use Google Cloud features to help you improve data minimization and data privacy for various use cases: To de-identify your data and also preserve its utility, apply transformation methods like pseudonymization, de-identification, and generalization such as bucketing.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.10": {
+      "behaviour": "You should therefore make sure that the GITHUB_TOKEN is granted the minimum required permissions.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.11": {
+      "behaviour": "It's good security practice to set the default permission for the GITHUB_TOKEN to read access only for repository contents.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.15": {
+      "behaviour": "Sensitive data should never be stored as plaintext in workflow files.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.16": {
+      "behaviour": "Mask all sensitive information that is not a GitHub secret by using ::add-mask::VALUE.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.22": {
+      "behaviour": "If an unredacted secret is sent to a workflow run log, you should delete the log and rotate the secret.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.24": {
+      "behaviour": "Never use structured data as a secret",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.27": {
+      "behaviour": "Instead, create individual secrets for each sensitive value.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.29": {
+      "behaviour": "If a secret is used to generate another sensitive value within a workflow, that generated value should be formally registered as a secret, so that it will be redacted if it ever appears in the logs.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.32": {
+      "behaviour": "If your secret is transformed in some way (such as Base64 or URL-encoded), be sure to register the new value as a secret too.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.34": {
+      "behaviour": "Audit how secrets are used, to help ensure they’re being handled as expected.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.37": {
+      "behaviour": "View the run logs for your workflow after testing valid/invalid inputs, and check that secrets are properly redacted, or not shown.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.39": {
+      "behaviour": "As a result, it is good practice to manually review the workflow logs after testing valid and invalid inputs.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.42": {
+      "behaviour": "Periodically review the registered secrets to confirm they are still required.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.43": {
+      "behaviour": "Remove those that are no longer needed.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.44": {
+      "behaviour": "Rotate secrets periodically to reduce the window of time during which a compromised secret is valid.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.52": {
+      "behaviour": "The recommended approach is to create a JavaScript action that processes the context value as an argument.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.55": {
+      "behaviour": "For inline scripts, the preferred approach to handling untrusted input is to set the value of the expression to an intermediate environment variable.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.68": {
+      "behaviour": "To help mitigate the risk of an exposed token, consider restricting the assigned permissions.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.7": {
+      "behaviour": "Therefore, you should ensure that the credentials being used within workflows have the least privileges required.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.75": {
+      "behaviour": "The best measure is to lock your workflow dependencies with a lockfile.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.80": {
+      "behaviour": "For repositories that cannot adopt a lockfile, you can: Pin actions to a full-length commit SHA",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.81": {
+      "behaviour": "Pin references to actions to a commit SHA in your workflow files.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.83": {
+      "behaviour": "When selecting a SHA, you should verify it is from the action's repository and not a repository fork.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.85": {
+      "behaviour": "Pin actions to a tag only if you trust the creator",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.86": {
+      "behaviour": "If you’d like to specify a tag, then be sure that you trust the action's creators.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.89": {
+      "behaviour": "Regardless of your measures, always audit the source code of the action.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cicd.90": {
+      "behaviour": "Ensure that the action is handling the content of your repository and secrets as expected.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.11": {
+      "behaviour": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions: Promote transparency: Encourage teams to discuss cost implications during the design and decision-making processes.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.12": {
+      "behaviour": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions: Create a safe and supportive environment for sharing ideas and concerns related to cost optimization.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.14": {
+      "behaviour": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions: If your organization has restrictions on sharing raw cost data due to business concerns, explore alternative approaches for sharing cost information and insights.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.21": {
+      "behaviour": "Use automation tools like Terraform to enforce labeling on every resource that is created.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.30": {
+      "behaviour": "Cost reports can be of several types, including the following: To ensure that cost reports provide relevant and actionable information without overwhelming recipients with unnecessary detail, the reports must be tailored to the target audiences.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.39": {
+      "behaviour": "Cost reports can be of several types, including the following: Use a visualization tool like Data Studio to connect to the analytics database to build interactive reports and enable fine-grained access control through role-based permissions.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.4": {
+      "behaviour": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions: Standardize cost calculation and budgeting: Use a consistent method to determine the full costs of cloud resources, after factoring in discounts and shared costs.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.40": {
+      "behaviour": "Cost reports can be of several types, including the following: Multicloud cost reports: For multicloud deployments, you need a unified view of costs across all the cloud providers to ensure comprehensive analysis, budgeting, and optimization.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.41": {
+      "behaviour": "Cost reports can be of several types, including the following: Use tools like BigQuery to centralize and analyze cost data from multiple cloud providers, and use Data Studio to build team-specific interactive reports.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.5": {
+      "behaviour": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions: Establish clear and standardized budgeting processes that align with your organization's goals and enable proactive cost management.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.6": {
+      "behaviour": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions: Use standardized cost management and visibility tools: Use appropriate tools that provide real-time insights into cloud spending and generate regular (for example, weekly) cost progression snapshots.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.cost.9": {
+      "behaviour": "To achieve organization-wide cost visibility, the teams that are responsible for cost management can take the following actions: Implement a cost allocation system: Allocate a portion of the overall cloud budget to each team or project.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.iac.6": {
+      "behaviour": "Effective change management and automation include the following foundational elements: Change governance: Establish clear policies and procedures for change management, including approval processes and communication plans.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.iac.7": {
+      "behaviour": "Effective change management and automation include the following foundational elements: Risk assessment: Identify potential risks associated with changes and mitigate them through risk management techniques.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.iac.8": {
+      "behaviour": "Effective change management and automation include the following foundational elements: Testing and validation: Thoroughly test changes to ensure that they meet functional and performance requirements and mitigate potential regressions.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.iac.82": {
+      "behaviour": "To effectively integrate automated testing into your CI/CD pipelines, you must choose appropriate testing tools and frameworks.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.iac.84": {
+      "behaviour": "You must also establish a clear testing strategy that outlines the types of tests to be performed, the frequency of testing, and the criteria for passing or failing a test.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.iac.9": {
+      "behaviour": "Effective change management and automation include the following foundational elements: Controlled deployment: Implement changes in a controlled manner, ensuring that users are seamlessly transitioned to the new environment, with mechanisms to seamlessly roll back if needed.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.isolation.41": {
+      "behaviour": "As with any security settings, it's important to test and ensure that the system is behaving as expected.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.isolation.48": {
+      "behaviour": "Care must be taken when developing schemas and row level policies to avoid “covert channel” leaks of information through such referential integrity checks.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.isolation.55": {
+      "behaviour": "This is the simplest and best-performing case; when possible, it's best to design row security applications to work this way.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.isolation.57": {
+      "behaviour": "Be aware however that such accesses can create race conditions that could allow information leakage if care is not taken.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.15": {
+      "behaviour": "SLAs must include specific details about the services that are provided, the level of service that can be expected, the responsibilities of both the service provider and the customer, and any penalties or remedies for noncompliance.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.18": {
+      "behaviour": "Use Cloud Monitoring and service level indicators (SLIs) to track SLOs.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.24": {
+      "behaviour": "To get real-time visibility into the health and performance of your cloud environment, we recommend that you use a combination of Google Cloud Observability tools and third-party solutions.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.29": {
+      "behaviour": "To ensure comprehensive monitoring, monitor important metrics that align with system health indicators such as CPU utilization, memory usage, network traffic, disk I/O, and application response times.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.3": {
+      "behaviour": "A core responsibility of the cloud operations team is to define service level objectives (SLOs) and service level agreements (SLAs) for all of the critical workloads.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.30": {
+      "behaviour": "You must also consider business-specific metrics.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.42": {
+      "behaviour": "Test performance: Use load testing services to simulate real-world traffic patterns and stress-test your applications.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.readiness.6": {
+      "behaviour": "SLOs must be specific, measurable, achievable, relevant, and time-bound (SMART), and they must reflect the level of service and performance that you want.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.telemetry.6": {
+      "behaviour": "To ask those questions about your system, your application must be properly instrumented.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "ss.c.telemetry.7": {
+      "behaviour": "That is, the application code must emit signals such as traces, metrics, and logs.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    }
+  },
+  "covers": "sourced checks: NIST access control and authentication (control level) 31 (NIST SP 800-53 Rev 5.2.0); PostgreSQL row security policies 4 (PostgreSQL 19 documentation); Google AI and ML security: data minimization, input protection 39 (Google Cloud Architecture Framework); GitHub Actions secure use 27 (GitHub Docs); Google: infrastructure as code and CI/CD 6 (Google Cloud Architecture Framework); OpenTelemetry signals: logs, metrics, traces 2 (OpenTelemetry documentation); Google: SLOs, observability, load testing 8 (Google Cloud Architecture Framework); Google: cost visibility and labels 12 (Google Cloud Architecture Framework) | no source in this rule set: API versioning; OAuth/SSO; per-tenant cost; Terraform; FastAPI; Docker build",
+  "facts": [
+    {
+      "args": [
+        "ss.access",
+        "software-service",
+        1
+      ],
+      "id": "ss.f.1",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#1@2-26",
+        "quote": "NIST SP 800-53 Rev 5.2.0"
+      }
+    },
+    {
+      "args": [
+        "ss.isolation",
+        "software-service",
+        2
+      ],
+      "id": "ss.f.2",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.isolation",
+        "locator": "S.ss.isolation.txt#1@2-29",
+        "quote": "5.10. Row Security Policies"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "software-service",
+        3
+      ],
+      "id": "ss.f.3",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#1@2-33",
+        "quote": "AI and ML perspective: Security"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "software-service",
+        4
+      ],
+      "id": "ss.f.4",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#1@2-22",
+        "quote": "Secure use reference"
+      }
+    },
+    {
+      "args": [
+        "ss.iac",
+        "software-service",
+        5
+      ],
+      "id": "ss.f.5",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.iac",
+        "locator": "S.ss.iac.txt#1@2-28",
+        "quote": "Automate and manage change"
+      }
+    },
+    {
+      "args": [
+        "ss.telemetry",
+        "software-service",
+        6
+      ],
+      "id": "ss.f.6",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.telemetry",
+        "locator": "S.ss.telemetry.txt#1@2-22",
+        "quote": "Observability primer"
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "software-service",
+        7
+      ],
+      "id": "ss.f.7",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#1@2-61",
+        "quote": "Ensure operational readiness and performance using CloudOps"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "software-service",
+        8
+      ],
+      "id": "ss.f.8",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#1@2-36",
+        "quote": "Foster a culture of cost awareness"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.3"
+      ],
+      "id": "ss.f.9",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#3@54-158",
+        "quote": "Define and document the types of accounts allowed and specifically prohibited for use within the"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.4"
+      ],
+      "id": "ss.f.10",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#4@159-183",
+        "quote": "Assign account managers;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.5"
+      ],
+      "id": "ss.f.11",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#5@184-284",
+        "quote": "Require [Assignment: organization-defined prerequisites and criteria] for group and role membership;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.7"
+      ],
+      "id": "ss.f.12",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#7@296-327",
+        "quote": "Authorized users of the system;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.8"
+      ],
+      "id": "ss.f.13",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#8@330-360",
+        "quote": "Group and role membership; and"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.9"
+      ],
+      "id": "ss.f.14",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#9@363-485",
+        "quote": "Access authorizations (i.e., privileges) and [Assignment: organization-defined attributes (as required)] for each account;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.10"
+      ],
+      "id": "ss.f.15",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#10@486-593",
+        "quote": "Require approvals by [Assignment: organization-defined personnel or roles] for requests to create accounts;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.11"
+      ],
+      "id": "ss.f.16",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#11@594-749",
+        "quote": "Create, enable, modify, disable, and remove accounts in accordance with [Assignment: organization-defined policy, procedures, prerequisites,"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.12"
+      ],
+      "id": "ss.f.17",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#12@750-778",
+        "quote": "Monitor the use of accounts;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.14"
+      ],
+      "id": "ss.f.18",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#14@871-955",
+        "quote": "[Assignment: organization-defined time period] when accounts are no longer required;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.15"
+      ],
+      "id": "ss.f.19",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#15@958-1050",
+        "quote": "[Assignment: organization-defined time period] when users are terminated or transferred; and"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.16"
+      ],
+      "id": "ss.f.20",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#16@1053-1160",
+        "quote": "[Assignment: organization-defined time period] when system usage or need-to-know changes for an individual;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.18"
+      ],
+      "id": "ss.f.21",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#18@1204-1233",
+        "quote": "A valid access authorization;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.19"
+      ],
+      "id": "ss.f.22",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#19@1236-1262",
+        "quote": "Intended system usage; and"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.20"
+      ],
+      "id": "ss.f.23",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#20@1265-1325",
+        "quote": "[Assignment: organization-defined attributes (as required)];"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.21"
+      ],
+      "id": "ss.f.24",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#21@1326-1439",
+        "quote": "Review accounts for compliance with account management requirements [Assignment: organization-defined frequency];"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.22"
+      ],
+      "id": "ss.f.25",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#22@1440-1588",
+        "quote": "Establish and implement a process for changing shared or group account authenticators (if deployed) when"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.23"
+      ],
+      "id": "ss.f.26",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#23@1589-1674",
+        "quote": "Align account management processes with personnel termination and transfer processes."
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.44"
+      ],
+      "id": "ss.f.27",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#44@4649-4790",
+        "quote": "Enforce approved authorizations for logical access to information and system resources in accordance with applicable"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.49"
+      ],
+      "id": "ss.f.28",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#49@5558-5747",
+        "quote": "Employ the principle of least privilege, allowing only authorized accesses for users (or processes acting"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.55"
+      ],
+      "id": "ss.f.29",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#55@6357-6501",
+        "quote": "Uniquely identify and authenticate organizational users and associate that unique identification with processes acting on"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.70"
+      ],
+      "id": "ss.f.30",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#70@8465-8619",
+        "quote": "Verifying, as part of the initial authenticator distribution, the identity of the individual, group, role,"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.71"
+      ],
+      "id": "ss.f.31",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#71@8620-8713",
+        "quote": "Establishing initial authenticator content for any authenticators issued by the organization;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.72"
+      ],
+      "id": "ss.f.32",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#72@8714-8804",
+        "quote": "Ensuring that authenticators have sufficient strength of mechanism for their intended use;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.73"
+      ],
+      "id": "ss.f.33",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#73@8805-8984",
+        "quote": "Establishing and implementing administrative procedures for initial authenticator distribution, for lost or compromised or damaged"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.74"
+      ],
+      "id": "ss.f.34",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#74@8985-9036",
+        "quote": "Changing default authenticators prior to first use;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.75"
+      ],
+      "id": "ss.f.35",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#75@9037-9200",
+        "quote": "Changing or refreshing authenticators [Assignment: organization-defined time period by authenticator type] or when [Assignment: organization-defined"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.76"
+      ],
+      "id": "ss.f.36",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#76@9201-9280",
+        "quote": "Protecting authenticator content from unauthorized disclosure and modification;"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.77"
+      ],
+      "id": "ss.f.37",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#77@9281-9390",
+        "quote": "Requiring individuals to take, and having devices implement, specific controls to protect authenticators; and"
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.78"
+      ],
+      "id": "ss.f.38",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#78@9391-9484",
+        "quote": "Changing authenticators for group or role accounts when membership to those accounts changes."
+      }
+    },
+    {
+      "args": [
+        "ss.access",
+        "ss.c.access.90"
+      ],
+      "id": "ss.f.39",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.access",
+        "locator": "S.ss.access.txt#90@11292-11410",
+        "quote": "Uniquely identify and authenticate non-organizational users or processes acting on behalf of non-organizational users."
+      }
+    },
+    {
+      "args": [
+        "ss.isolation",
+        "ss.c.isolation.41"
+      ],
+      "id": "ss.f.40",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.isolation",
+        "locator": "S.ss.isolation.txt#41@5026-5131",
+        "quote": "As with any security settings, it's important to test and ensure that the system is"
+      }
+    },
+    {
+      "args": [
+        "ss.isolation",
+        "ss.c.isolation.48"
+      ],
+      "id": "ss.f.41",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.isolation",
+        "locator": "S.ss.isolation.txt#48@6118-6273",
+        "quote": "Care must be taken when developing schemas and row level policies to avoid “covert channel”"
+      }
+    },
+    {
+      "args": [
+        "ss.isolation",
+        "ss.c.isolation.55"
+      ],
+      "id": "ss.f.42",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.isolation",
+        "locator": "S.ss.isolation.txt#55@6880-7005",
+        "quote": "This is the simplest and best-performing case; when possible, it's best to design row security"
+      }
+    },
+    {
+      "args": [
+        "ss.isolation",
+        "ss.c.isolation.57"
+      ],
+      "id": "ss.f.43",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.isolation",
+        "locator": "S.ss.isolation.txt#57@7196-7317",
+        "quote": "Be aware however that such accesses can create race conditions that could allow information leakage"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.3"
+      ],
+      "id": "ss.f.44",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#3@76-145",
+        "quote": "To ensure data privacy, adhere to the principle of data minimization."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.4"
+      ],
+      "id": "ss.f.45",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#4@146-251",
+        "quote": "To minimize data, don't collect, keep, or use data that's not strictly necessary for your"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.5"
+      ],
+      "id": "ss.f.46",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#5@252-307",
+        "quote": "Where possible, use synthetic or fully anonymized data."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.9"
+      ],
+      "id": "ss.f.47",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#9@736-900",
+        "quote": "To de-identify your data and also preserve its utility, apply transformation methods like pseudonymization, de-identification,"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.11"
+      ],
+      "id": "ss.f.48",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#11@970-1089",
+        "quote": "To help protect resources from prolonged access or manipulation, use Cloud Storage features to control"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.14"
+      ],
+      "id": "ss.f.49",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#14@1256-1392",
+        "quote": "Treat all of the inputs to your AI systems as untrusted, regardless of whether the"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.15"
+      ],
+      "id": "ss.f.50",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#15@1393-1534",
+        "quote": "To help keep your AI systems secure and to ensure that they operate as intended,"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.18"
+      ],
+      "id": "ss.f.51",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#18@1672-1776",
+        "quote": "Treat prompts as a critical application component that has the same importance to security as"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.19"
+      ],
+      "id": "ss.f.52",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#19@1777-1905",
+        "quote": "Implement a defense-in-depth strategy that combines proactive design, automated screening, and disciplined lifecycle management."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.20"
+      ],
+      "id": "ss.f.53",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#20@1906-2051",
+        "quote": "To help secure your generative AI prompts, you must design them for security, screen them"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.22"
+      ],
+      "id": "ss.f.54",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#22@2151-2307",
+        "quote": "Structure prompts for clarity: Design and test all of your prompts by using Agent Studio"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.23"
+      ],
+      "id": "ss.f.55",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#23@2308-2360",
+        "quote": "Prompts need to have a clear, unambiguous structure."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.24"
+      ],
+      "id": "ss.f.56",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#24@2361-2443",
+        "quote": "Define a role, include few-shot examples, and give specific, bounded instructions."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.26"
+      ],
+      "id": "ss.f.57",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#26@2568-2751",
+        "quote": "Test the inputs for robustness and grounding: Test all of your systems proactively against unexpected,"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.27"
+      ],
+      "id": "ss.f.58",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#27@2752-2804",
+        "quote": "Use red team testing to simulate real-world attacks."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.28"
+      ],
+      "id": "ss.f.59",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#28@2805-2889",
+        "quote": "As a standard step in your Agent Platform Pipelines, automate your robustness tests."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.33"
+      ],
+      "id": "ss.f.60",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#33@3099-3195",
+        "quote": "Implement a layered defense: Use multiple defenses and never rely on a single defensive measure."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.36"
+      ],
+      "id": "ss.f.61",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#36@3467-3635",
+        "quote": "Sanitize and validate inputs: Before you incorporate external input or user-provided input into a prompt,"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.39"
+      ],
+      "id": "ss.f.62",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#39@3793-3948",
+        "quote": "Use comprehensive security services: Implement a dedicated, model-agnostic security service like Model Armor as a"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.41"
+      ],
+      "id": "ss.f.63",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#41@4068-4243",
+        "quote": "To help ensure that your models don't leak sensitive training data or intellectual property in"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.43"
+      ],
+      "id": "ss.f.64",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#43@4284-4399",
+        "quote": "Monitor and log interactions: Maintain detailed logs for all of the prompts and responses for"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.44"
+      ],
+      "id": "ss.f.65",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#44@4400-4543",
+        "quote": "Use Logging to audit these interactions, identify patterns of misuse, and detect attack vectors that"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.46"
+      ],
+      "id": "ss.f.66",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#46@4624-4717",
+        "quote": "Implement versioning for prompts: Treat all of your production prompts like application code."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.47"
+      ],
+      "id": "ss.f.67",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#47@4718-4872",
+        "quote": "Use a version control system like Git to create a complete history of changes, enforce"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.49"
+      ],
+      "id": "ss.f.68",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#49@4955-5069",
+        "quote": "Centralize prompt management: Use a central repository to store, manage, and deploy all of your"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.51"
+      ],
+      "id": "ss.f.69",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#51@5212-5391",
+        "quote": "Conduct regular audits and red team testing: Test your system's defenses continuously against known vulnerabilities,"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.52"
+      ],
+      "id": "ss.f.70",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#52@5392-5545",
+        "quote": "As an AI engineer, you must be proactive and red-team test your own application to"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.55"
+      ],
+      "id": "ss.f.71",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#55@5765-5963",
+        "quote": "You need to prepare your AI systems for post-authentication scenarios in which attackers bypass both"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.57"
+      ],
+      "id": "ss.f.72",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#57@6106-6205",
+        "quote": "Secure network and application layers: Establish a multi-layered defense for all of your AI assets."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.58"
+      ],
+      "id": "ss.f.73",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#58@6208-6362",
+        "quote": "To create a security perimeter that prevents data exfiltration of models from Model Registry or"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.59"
+      ],
+      "id": "ss.f.74",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#59@6363-6447",
+        "quote": "Always use dry run mode to validate the impact of a perimeter before you enforce"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.60"
+      ],
+      "id": "ss.f.75",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#60@6450-6509",
+        "quote": "To help protect web-based tools such as notebooks, use IAP."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.61"
+      ],
+      "id": "ss.f.76",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#61@6512-6615",
+        "quote": "To help secure all of the inference endpoints, use Apigee for enterprise-grade security and governance."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.63"
+      ],
+      "id": "ss.f.77",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#63@6683-6847",
+        "quote": "Watch for query pattern anomalies: For example, an attacker that probes a system for vulnerabilities"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.64"
+      ],
+      "id": "ss.f.78",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#64@6848-6917",
+        "quote": "Flag abnormal query patterns that don't reflect normal user behavior."
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.65"
+      ],
+      "id": "ss.f.79",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#65@6920-7110",
+        "quote": "Monitor the volume of requests: A sudden spike in query volume strongly indicates a denial-of-service"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.66"
+      ],
+      "id": "ss.f.80",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#66@7111-7211",
+        "quote": "Use rate limiting and throttling to control the volume of requests from a single IP"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.67"
+      ],
+      "id": "ss.f.81",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#67@7214-7324",
+        "quote": "Monitor and set alerts for geographic and temporal anomalies: Establish a baseline for normal access"
+      }
+    },
+    {
+      "args": [
+        "ss.ai",
+        "ss.c.ai.68"
+      ],
+      "id": "ss.f.82",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.ai",
+        "locator": "S.ss.ai.txt#68@7325-7411",
+        "quote": "Generate alerts for sudden activity from unusual geographic locations or at odd hours."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.7"
+      ],
+      "id": "ss.f.83",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#7@390-503",
+        "quote": "Therefore, you should ensure that the credentials being used within workflows have the least privileges"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.10"
+      ],
+      "id": "ss.f.84",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#10@632-729",
+        "quote": "You should therefore make sure that the GITHUB_TOKEN is granted the minimum required permissions."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.11"
+      ],
+      "id": "ss.f.85",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#11@730-853",
+        "quote": "It's good security practice to set the default permission for the GITHUB_TOKEN to read access"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.15"
+      ],
+      "id": "ss.f.86",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#15@1052-1121",
+        "quote": "Sensitive data should never be stored as plaintext in workflow files."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.16"
+      ],
+      "id": "ss.f.87",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#16@1122-1208",
+        "quote": "Mask all sensitive information that is not a GitHub secret by using ::add-mask::VALUE."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.22"
+      ],
+      "id": "ss.f.88",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#22@1565-1668",
+        "quote": "If an unredacted secret is sent to a workflow run log, you should delete the"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.24"
+      ],
+      "id": "ss.f.89",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#24@1734-1771",
+        "quote": "Never use structured data as a secret"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.27"
+      ],
+      "id": "ss.f.90",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#27@2110-2170",
+        "quote": "Instead, create individual secrets for each sensitive value."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.29"
+      ],
+      "id": "ss.f.91",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#29@2218-2416",
+        "quote": "If a secret is used to generate another sensitive value within a workflow, that generated"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.32"
+      ],
+      "id": "ss.f.92",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#32@2681-2806",
+        "quote": "If your secret is transformed in some way (such as Base64 or URL-encoded), be sure"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.34"
+      ],
+      "id": "ss.f.93",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#34@2841-2918",
+        "quote": "Audit how secrets are used, to help ensure they’re being handled as expected."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.37"
+      ],
+      "id": "ss.f.94",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#37@3160-3291",
+        "quote": "View the run logs for your workflow after testing valid/invalid inputs, and check that secrets"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.39"
+      ],
+      "id": "ss.f.95",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#39@3446-3555",
+        "quote": "As a result, it is good practice to manually review the workflow logs after testing"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.42"
+      ],
+      "id": "ss.f.96",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#42@3723-3801",
+        "quote": "Periodically review the registered secrets to confirm they are still required."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.43"
+      ],
+      "id": "ss.f.97",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#43@3802-3841",
+        "quote": "Remove those that are no longer needed."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.44"
+      ],
+      "id": "ss.f.98",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#44@3844-3944",
+        "quote": "Rotate secrets periodically to reduce the window of time during which a compromised secret is"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.52"
+      ],
+      "id": "ss.f.99",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#52@4515-4621",
+        "quote": "The recommended approach is to create a JavaScript action that processes the context value as"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.55"
+      ],
+      "id": "ss.f.100",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#55@4839-4988",
+        "quote": "For inline scripts, the preferred approach to handling untrusted input is to set the value"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.68"
+      ],
+      "id": "ss.f.101",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#68@6164-6257",
+        "quote": "To help mitigate the risk of an exposed token, consider restricting the assigned permissions."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.75"
+      ],
+      "id": "ss.f.102",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#75@7066-7137",
+        "quote": "The best measure is to lock your workflow dependencies with a lockfile."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.80"
+      ],
+      "id": "ss.f.103",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#80@7529-7568",
+        "quote": "Pin actions to a full-length commit SHA"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.81"
+      ],
+      "id": "ss.f.104",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#81@7569-7634",
+        "quote": "Pin references to actions to a commit SHA in your workflow files."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.83"
+      ],
+      "id": "ss.f.105",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#83@7806-7907",
+        "quote": "When selecting a SHA, you should verify it is from the action's repository and not"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.85"
+      ],
+      "id": "ss.f.106",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#85@8030-8080",
+        "quote": "Pin actions to a tag only if you trust the creator"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.86"
+      ],
+      "id": "ss.f.107",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#86@8081-8163",
+        "quote": "If you’d like to specify a tag, then be sure that you trust the action's"
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.89"
+      ],
+      "id": "ss.f.108",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#89@8508-8580",
+        "quote": "Regardless of your measures, always audit the source code of the action."
+      }
+    },
+    {
+      "args": [
+        "ss.cicd",
+        "ss.c.cicd.90"
+      ],
+      "id": "ss.f.109",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cicd",
+        "locator": "S.ss.cicd.txt#90@8581-8671",
+        "quote": "Ensure that the action is handling the content of your repository and secrets as expected."
+      }
+    },
+    {
+      "args": [
+        "ss.iac",
+        "ss.c.iac.6"
+      ],
+      "id": "ss.f.110",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.iac",
+        "locator": "S.ss.iac.txt#6@445-580",
+        "quote": "Change governance: Establish clear policies and procedures for change management, including approval processes and communication"
+      }
+    },
+    {
+      "args": [
+        "ss.iac",
+        "ss.c.iac.7"
+      ],
+      "id": "ss.f.111",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.iac",
+        "locator": "S.ss.iac.txt#7@583-702",
+        "quote": "Risk assessment: Identify potential risks associated with changes and mitigate them through risk management techniques."
+      }
+    },
+    {
+      "args": [
+        "ss.iac",
+        "ss.c.iac.8"
+      ],
+      "id": "ss.f.112",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.iac",
+        "locator": "S.ss.iac.txt#8@705-853",
+        "quote": "Testing and validation: Thoroughly test changes to ensure that they meet functional and performance requirements"
+      }
+    },
+    {
+      "args": [
+        "ss.iac",
+        "ss.c.iac.9"
+      ],
+      "id": "ss.f.113",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.iac",
+        "locator": "S.ss.iac.txt#9@856-1043",
+        "quote": "Controlled deployment: Implement changes in a controlled manner, ensuring that users are seamlessly transitioned to"
+      }
+    },
+    {
+      "args": [
+        "ss.iac",
+        "ss.c.iac.82"
+      ],
+      "id": "ss.f.114",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.iac",
+        "locator": "S.ss.iac.txt#82@9170-9297",
+        "quote": "To effectively integrate automated testing into your CI/CD pipelines, you must choose appropriate testing tools"
+      }
+    },
+    {
+      "args": [
+        "ss.iac",
+        "ss.c.iac.84"
+      ],
+      "id": "ss.f.115",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.iac",
+        "locator": "S.ss.iac.txt#84@9376-9548",
+        "quote": "You must also establish a clear testing strategy that outlines the types of tests to"
+      }
+    },
+    {
+      "args": [
+        "ss.telemetry",
+        "ss.c.telemetry.6"
+      ],
+      "id": "ss.f.116",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.telemetry",
+        "locator": "S.ss.telemetry.txt#6@361-450",
+        "quote": "To ask those questions about your system, your application must be properly instrumented."
+      }
+    },
+    {
+      "args": [
+        "ss.telemetry",
+        "ss.c.telemetry.7"
+      ],
+      "id": "ss.f.117",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.telemetry",
+        "locator": "S.ss.telemetry.txt#7@451-533",
+        "quote": "That is, the application code must emit signals such as traces, metrics, and logs."
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.3"
+      ],
+      "id": "ss.f.118",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#3@86-252",
+        "quote": "A core responsibility of the cloud operations team is to define service level objectives (SLOs)"
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.6"
+      ],
+      "id": "ss.f.119",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#6@355-509",
+        "quote": "SLOs must be specific, measurable, achievable, relevant, and time-bound (SMART), and they must reflect the"
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.15"
+      ],
+      "id": "ss.f.120",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#15@1286-1518",
+        "quote": "SLAs must include specific details about the services that are provided, the level of service"
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.18"
+      ],
+      "id": "ss.f.121",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#18@1722-1793",
+        "quote": "Use Cloud Monitoring and service level indicators (SLIs) to track SLOs."
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.24"
+      ],
+      "id": "ss.f.122",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#24@2471-2660",
+        "quote": "To get real-time visibility into the health and performance of your cloud environment, we recommend"
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.29"
+      ],
+      "id": "ss.f.123",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#29@3273-3473",
+        "quote": "To ensure comprehensive monitoring, monitor important metrics that align with system health indicators such as"
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.30"
+      ],
+      "id": "ss.f.124",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#30@3474-3523",
+        "quote": "You must also consider business-specific metrics."
+      }
+    },
+    {
+      "args": [
+        "ss.readiness",
+        "ss.c.readiness.42"
+      ],
+      "id": "ss.f.125",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.readiness",
+        "locator": "S.ss.readiness.txt#42@4897-5015",
+        "quote": "Test performance: Use load testing services to simulate real-world traffic patterns and stress-test your applications."
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.4"
+      ],
+      "id": "ss.f.126",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#4@213-375",
+        "quote": "Standardize cost calculation and budgeting: Use a consistent method to determine the full costs of"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.5"
+      ],
+      "id": "ss.f.127",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#5@376-508",
+        "quote": "Establish clear and standardized budgeting processes that align with your organization's goals and enable proactive"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.6"
+      ],
+      "id": "ss.f.128",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#6@511-710",
+        "quote": "Use standardized cost management and visibility tools: Use appropriate tools that provide real-time insights into"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.9"
+      ],
+      "id": "ss.f.129",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#9@983-1090",
+        "quote": "Implement a cost allocation system: Allocate a portion of the overall cloud budget to each"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.11"
+      ],
+      "id": "ss.f.130",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#11@1253-1368",
+        "quote": "Promote transparency: Encourage teams to discuss cost implications during the design and decision-making processes."
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.12"
+      ],
+      "id": "ss.f.131",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#12@1369-1470",
+        "quote": "Create a safe and supportive environment for sharing ideas and concerns related to cost optimization."
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.14"
+      ],
+      "id": "ss.f.132",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#14@1571-1733",
+        "quote": "If your organization has restrictions on sharing raw cost data due to business concerns, explore"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.21"
+      ],
+      "id": "ss.f.133",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#21@2389-2479",
+        "quote": "Use automation tools like Terraform to enforce labeling on every resource that is created."
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.30"
+      ],
+      "id": "ss.f.134",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#30@3189-3371",
+        "quote": "To ensure that cost reports provide relevant and actionable information without overwhelming recipients with unnecessary"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.39"
+      ],
+      "id": "ss.f.135",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#39@4512-4690",
+        "quote": "Use a visualization tool like Data Studio to connect to the analytics database to build"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.40"
+      ],
+      "id": "ss.f.136",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#40@4693-4872",
+        "quote": "Multicloud cost reports: For multicloud deployments, you need a unified view of costs across all"
+      }
+    },
+    {
+      "args": [
+        "ss.cost",
+        "ss.c.cost.41"
+      ],
+      "id": "ss.f.137",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.ss.cost",
+        "locator": "S.ss.cost.txt#41@4873-5027",
+        "quote": "Use tools like BigQuery to centralize and analyze cost data from multiple cloud providers, and"
+      }
+    }
+  ],
+  "kind": "software-service",
+  "kindRank": 10
+}

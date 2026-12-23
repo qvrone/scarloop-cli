@@ -1,0 +1,11 @@
+{
+  "extends": "../../../libs/agent-runtime/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../..",
+    "noEmit": true,
+    "typeRoots": ["../../../node_modules/@types"],
+    "types": ["node"],
+    "paths": { "zod": ["../../../node_modules/zod/index.d.ts"] }
+  },
+  "include": ["local-runtime.ts", "front-chain.ts", "steps.ts"]
+}

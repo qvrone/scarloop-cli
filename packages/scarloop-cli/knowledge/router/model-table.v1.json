@@ -1,0 +1,11 @@
+{
+  "version": "model-table.v1",
+  "rows": [
+    {"id": "m.s.claude", "size": "small", "family": "claude", "choices": [{"class": "haiku"}]},
+    {"id": "m.s.agy", "size": "small", "family": "antigravity", "choices": [{"id": "gemini-4-argon-low"}]},
+    {"id": "m.m.claude", "size": "medium", "family": "claude", "choices": [{"class": "sonnet"}]},
+    {"id": "m.m.agy", "size": "medium", "family": "antigravity", "choices": [{"id": "claude-sonnet-5-5-medium"}]},
+    {"id": "m.l.claude", "size": "large", "family": "claude", "choices": [{"class": "opus"}]},
+    {"id": "m.l.agy", "size": "large", "family": "antigravity", "choices": [{"id": "claude-opus-5-5-high"}]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Release pin for the shipped procedures: the loader refuses a file whose sha256 differs. A person changes these in a release, with the file.",
+  "files": {
+    "bugfix.json": "5811821978f47374c3a0d397679777715eed79df7942d70acdeba8bec8a71b20",
+    "rootcause.json": "d24632451e71e44c223ab9d41f83fb9a0b9a1dd269d6746aad96dd966cf7794c",
+    "triage.json": "b6005293e3b9c0ac153714a3e3712b76cbe4a6de3ef88248c4f3432d97c7b890",
+    "bridge.json": "8ab65cd21c1b45e9346a758550326b92db7a1ed77d08a5c1291a13c86bc8f61c",
+    "sources.json": "39d663334714548d6db21c069715b2d96b9a8ff286c591f949d1997b78ef75a9"
+  }
+}

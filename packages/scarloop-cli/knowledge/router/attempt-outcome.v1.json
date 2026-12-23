@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "name": "attempt-outcome.v1",
+  "source": "A22 draft 10, 3.10.1 (e) table attempt-outcome.v1, review minor N3; first hit wins; the last row is the catch-all",
+  "codes": {
+    "SIGNIN_STALE": "harness", "AGENTS_BUSY": "harness", "PLANNER_OPEN": "harness", "BAD_REQUEST": "harness", "BODY_TOO_LARGE": "harness", "AUDIT_UNAVAILABLE": "harness",
+    "MODEL_NOT_OFFERED": "not_offered", "MODEL_NOT_CONFIRMED": "not_offered",
+    "NOT_INSTALLED": "not_installed",
+    "SESSION_REFUSED": "agent", "AGENT_EXITED": "agent", "PROMPT_ERROR": "agent", "LINE_TOO_LONG": "agent", "UNKNOWN": "agent",
+    "CANCELLED": "cancelled",
+    "TIMEOUT": "timeout"
+  },
+  "harnessTexts": {
+    "SIGNIN_STALE": "stopped: sign in again",
+    "AGENTS_BUSY": "stopped: 3 agents are already running, try again later",
+    "PLANNER_OPEN": "stopped: a planner session is open: close it and try again",
+    "BODY_TOO_LARGE": "stopped: the request was too large",
+    "AUDIT_UNAVAILABLE": "stopped: the harness could not write its audit record"
+  },
+  "limitPatterns": {
+    "o.r4": [],
+    "o.r4b": []
+  },
+  "rows": [
+    {"id": "o.r1", "when": {"interrupted": true}, "outcome": "cancelled", "next": "stop", "judged": false, "text": "cancelled: the run was stopped; files it already changed can be put back with scarloop undo --list"},
+    {"id": "o.r2", "when": {"status": 0}, "outcome": "no_harness", "next": "stop", "judged": false, "text": "stopped: the harness is not running: run scarloop start"},
+    {"id": "o.r2c", "when": {"codeKind": "harness"}, "outcome": "no_harness", "next": "stop", "judged": false, "text": "stopped: the harness refused the run ({status}, {code}): {error}"},
+    {"id": "o.r2u", "when": {"codeKind": "unknown"}, "outcome": "no_harness", "next": "stop", "judged": false, "text": "stopped: the harness refused the run ({status}, {code}): {error}"},
+    {"id": "o.r3", "when": {"codeKind": "not_offered"}, "outcome": "not_offered", "next": "next_choice", "judged": false, "text": "{family} does not offer {model} ({code}); next choice"},
+    {"id": "o.r3b", "when": {"codeKind": "not_installed"}, "outcome": "not_installed", "next": "skip_family", "judged": false, "text": "{family} is not installed on this computer"},
+    {"id": "o.r4", "when": {"limitText12": true}, "outcome": "limited", "next": "switch_family", "judged": false, "text": "{family} looks limited; switching agent at the same size"},
+    {"id": "o.r4b", "when": {"limitText3": true}, "outcome": "limited_task", "next": "switch_family", "judged": false, "text": "{family} looks limited in this task; switching agent at the same size"},
+    {"id": "o.r5", "when": {"thrown": true}, "outcome": "refused", "next": "stop", "judged": false, "text": "stopped: the run broke: {error}"},
+    {"id": "o.r5c", "when": {"codeKind": {"in": ["agent", "cancelled"]}}, "outcome": "refused", "next": "stop", "judged": false, "text": "stopped: the run was refused ({status}, {code}): {error}"},
+    {"id": "o.r5t", "when": {"codeKind": "timeout", "started": false}, "outcome": "refused", "next": "stop", "judged": false, "text": "stopped: the run was refused ({status}, {code}): {error}"},
+    {"id": "o.r5d", "when": {"denyHit": true}, "outcome": "refused", "next": "stop", "judged": false, "text": "{deny}"},
+    {"id": "o.r5s", "when": {"status": 200, "started": false}, "outcome": "refused", "next": "stop", "judged": false, "text": "stopped: the harness sent no started event (old harness?)"},
+    {"id": "o.r5r", "when": {"editRefused": true, "checkPassed": {"ne": true}}, "outcome": "edit_refused", "next": "stop", "judged": false, "text": "stopped: {refused} edit(s) were refused (by you or by a rule); a bigger model would be refused too. Answer yes to the edits, or pass --auto"},
+    {"id": "o.r6", "when": {"stopReason": {"ne": "end_turn"}}, "outcome": "not_finished", "next": "up", "judged": true, "text": "run ended {stopReason}"},
+    {"id": "o.r7", "when": {"checkGiven": true, "checkPassed": false}, "outcome": "check_failed", "next": "up", "judged": true, "text": "check failed (exit {exit})"},
+    {"id": "o.r8", "when": {"checkGiven": false, "noChange": true}, "outcome": "unclear", "next": "stop", "judged": true, "text": "finished, nothing changed, not checked"},
+    {"id": "o.r9", "when": {"checkGiven": false}, "outcome": "unchecked", "next": "stop", "judged": true, "text": "finished, not checked: no --check given"},
+    {"id": "o.r9p", "when": {"checkGiven": true, "precheckPassed": true, "checkPassed": true}, "outcome": "unchecked", "next": "stop", "judged": true, "text": "finished; your check already passed before the run, so it proves nothing"},
+    {"id": "o.r10", "when": {"checkGiven": true, "checkPassed": true, "precheckPassed": false, "noChange": false}, "outcome": "passed", "next": "done", "judged": true, "text": "done: your check passes now"},
+    {"id": "o.r10n", "when": {}, "outcome": "unclear", "next": "stop", "judged": true, "text": "your check changed its answer but the run changed nothing"}
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "kind": "cq-slope",
+ "kindRank": 23,
+ "scale": "scheme",
+ "covers": "One step will lead, step by step, to something bad, so we avoid the first step.",
+ "check_def": {
+  "cq.ss.c1": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.ss.c2": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.ss.c3": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.ss.cend": { "behaviour": "every question of this argument is answered or waived", "evidence_kind": "answer", "predicate": "all_closed" }
+ },
+ "facts": [
+  { "id": "cq.ss.fact_key.ss_p_chain", "rel": "fact_key", "args": ["ss_p_chain"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.fact_key.ss_p_avoid", "rel": "fact_key", "args": ["ss_p_avoid"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.fact_key.ss_a_steps", "rel": "fact_key", "args": ["ss_a_steps"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.fact_key.ss_a_no_brake", "rel": "fact_key", "args": ["ss_a_no_brake"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.fact_key.ss_a_end_bad", "rel": "fact_key", "args": ["ss_a_end_bad"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.fact_key.ss_ok_1", "rel": "fact_key", "args": ["ss_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.fact_key.ss_ok_2", "rel": "fact_key", "args": ["ss_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.fact_key.ss_ok_3", "rel": "fact_key", "args": ["ss_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.external.ss_p_chain", "rel": "external", "args": ["ss_p_chain"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.external.ss_p_avoid", "rel": "external", "args": ["ss_p_avoid"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.external.ss_a_steps", "rel": "external", "args": ["ss_a_steps"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.external.ss_a_no_brake", "rel": "external", "args": ["ss_a_no_brake"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.external.ss_a_end_bad", "rel": "external", "args": ["ss_a_end_bad"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_of.q1", "rel": "phase_of", "args": ["cq.ss.q1", "cq-slope", 1], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_of.q2", "rel": "phase_of", "args": ["cq.ss.q2", "cq-slope", 2], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_of.q3", "rel": "phase_of", "args": ["cq.ss.q3", "cq-slope", 3], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_of.end", "rel": "phase_of", "args": ["cq.ss.end", "cq-slope", 4], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.q1.ss_p_chain", "rel": "phase_when", "args": ["cq.ss.q1", "ss_p_chain"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.q1.ss_p_avoid", "rel": "phase_when", "args": ["cq.ss.q1", "ss_p_avoid"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.q2.ss_p_chain", "rel": "phase_when", "args": ["cq.ss.q2", "ss_p_chain"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.q2.ss_p_avoid", "rel": "phase_when", "args": ["cq.ss.q2", "ss_p_avoid"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.q3.ss_p_chain", "rel": "phase_when", "args": ["cq.ss.q3", "ss_p_chain"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.q3.ss_p_avoid", "rel": "phase_when", "args": ["cq.ss.q3", "ss_p_avoid"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.end.ss_p_chain", "rel": "phase_when", "args": ["cq.ss.end", "ss_p_chain"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.phase_when.end.ss_p_avoid", "rel": "phase_when", "args": ["cq.ss.end", "ss_p_avoid"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.needs.q1.ss_a_steps", "rel": "needs", "args": ["cq.ss.q1", "ss_a_steps"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.needs.q2.ss_a_no_brake", "rel": "needs", "args": ["cq.ss.q2", "ss_a_no_brake"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.needs.q2.ss_ok_1", "rel": "needs", "args": ["cq.ss.q2", "ss_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.needs.q3.ss_a_end_bad", "rel": "needs", "args": ["cq.ss.q3", "ss_a_end_bad"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.makes.q1.ss_ok_1", "rel": "makes", "args": ["cq.ss.q1", "ss_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.makes.q2.ss_ok_2", "rel": "makes", "args": ["cq.ss.q2", "ss_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.makes.q3.ss_ok_3", "rel": "makes", "args": ["cq.ss.q3", "ss_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.needs.end.ss_ok_1", "rel": "needs", "args": ["cq.ss.end", "ss_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.needs.end.ss_ok_2", "rel": "needs", "args": ["cq.ss.end", "ss_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.needs.end.ss_ok_3", "rel": "needs", "args": ["cq.ss.end", "ss_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.check.q1", "rel": "check", "args": ["cq.ss.q1", "cq.ss.c1"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.check.q2", "rel": "check", "args": ["cq.ss.q2", "cq.ss.c2"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.check.q3", "rel": "check", "args": ["cq.ss.q3", "cq.ss.c3"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.ss.check.end", "rel": "check", "args": ["cq.ss.end", "cq.ss.cend"], "src": { "id": "P.cq-walton2008", "locator": "scheme slippery slope; Scarloop wording v1", "quote": "", "basis": "practitioner" } }
+ ],
+ "texts": {
+  "says": {
+   "cq.ss.q1": "each step is named",
+   "cq.ss.q2": "nothing would stop the chain",
+   "cq.ss.q3": "the end is really bad",
+   "cq.ss.end": "the argument from slippery slope stands"
+  },
+  "ask_text": {
+   "ss_p_chain": "Does this choice rest on one step leading to worse steps later? yes/no",
+   "ss_p_avoid": "Is stopping that chain early the reason for the choice? yes/no",
+   "ss_a_steps": "Can you name each step and why it would follow from the one before? yes/no",
+   "ss_a_no_brake": "Once started, is the chain impossible to stop before the end? yes/no",
+   "ss_a_end_bad": "Is the end of the chain clearly worse than where you are now? yes/no"
+  }
+ }
+}

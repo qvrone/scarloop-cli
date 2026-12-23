@@ -1,0 +1,345 @@
+{
+  "_source": "Recorded 2026-11-09 from /opt/homebrew/bin/agent-desktop 1.2.0 (vercel-labs/agent-desktop, Apache-2.0) over `agent-desktop mcp` stdio: initialize, tools/list, tools/call. Trimmed: full tool-name list kept; inputSchema kept only for the tools Scarloop calls. Accessibility was NOT granted, so the snapshot envelope is the PERM_DENIED error. Tool names, schemas and envelopes are interface facts of the binary, not vendored code.",
+  "serverInfo": {
+    "name": "agent-desktop",
+    "version": "1.2.0"
+  },
+  "protocolVersionRequested": "2025-06-18",
+  "envelopeVersion": "2.6",
+  "toolNames": [
+    "desktop_snapshot",
+    "desktop_find",
+    "desktop_screenshot",
+    "desktop_get",
+    "desktop_is",
+    "desktop_click",
+    "desktop_double_click",
+    "desktop_triple_click",
+    "desktop_right_click",
+    "desktop_type",
+    "desktop_set_value",
+    "desktop_clear",
+    "desktop_focus",
+    "desktop_select",
+    "desktop_toggle",
+    "desktop_check",
+    "desktop_uncheck",
+    "desktop_expand",
+    "desktop_collapse",
+    "desktop_scroll",
+    "desktop_scroll_to",
+    "desktop_press",
+    "desktop_key_down",
+    "desktop_key_up",
+    "desktop_hover",
+    "desktop_drag",
+    "desktop_mouse_move",
+    "desktop_mouse_click",
+    "desktop_mouse_down",
+    "desktop_mouse_up",
+    "desktop_mouse_wheel",
+    "desktop_launch",
+    "desktop_close_app",
+    "desktop_list_windows",
+    "desktop_list_displays",
+    "desktop_list_apps",
+    "desktop_focus_window",
+    "desktop_resize_window",
+    "desktop_move_window",
+    "desktop_minimize",
+    "desktop_maximize",
+    "desktop_restore",
+    "desktop_list_surfaces",
+    "desktop_open_system_surface",
+    "desktop_list_notifications",
+    "desktop_dismiss_notification",
+    "desktop_dismiss_all_notifications",
+    "desktop_notification_action",
+    "desktop_clipboard_get",
+    "desktop_clipboard_set",
+    "desktop_clipboard_clear",
+    "desktop_wait",
+    "desktop_status",
+    "desktop_permissions",
+    "desktop_version",
+    "desktop_batch",
+    "desktop_skills_list",
+    "desktop_skills_get",
+    "desktop_skills_path",
+    "desktop_session_start",
+    "desktop_session_end",
+    "desktop_session_list",
+    "desktop_session_gc",
+    "desktop_cursor_overlay_enable",
+    "desktop_cursor_overlay_disable",
+    "desktop_trace_show",
+    "desktop_trace_export"
+  ],
+  "tools": [
+    {
+      "description": "agent-desktop snapshot: Capture accessibility tree as structured JSON with @ref IDs",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "app": {
+            "description": "Filter to application by name",
+            "type": "string"
+          },
+          "compact": {
+            "description": "Collapse single-child unnamed nodes to reduce tree depth",
+            "type": "boolean"
+          },
+          "force_electron_a11y": {
+            "description": "Assume Chromium renderer accessibility is forced (skips activation guidance)",
+            "type": "boolean"
+          },
+          "include_bounds": {
+            "description": "Include element bounds (x, y, width, height)",
+            "type": "boolean"
+          },
+          "interactive_only": {
+            "description": "Include interactive elements only",
+            "type": "boolean"
+          },
+          "max_depth": {
+            "default": 10,
+            "description": "Maximum tree depth (default 10)",
+            "type": "integer"
+          },
+          "root": {
+            "description": "Start traversal from this ref instead of window root",
+            "type": "string"
+          },
+          "skeleton": {
+            "description": "Shallow overview with children_count on truncated containers",
+            "type": "boolean"
+          },
+          "surface": {
+            "default": "window",
+            "description": "Surface to snapshot",
+            "enum": [
+              "window",
+              "focused",
+              "menu",
+              "menubar",
+              "sheet",
+              "popover",
+              "alert",
+              "desktop",
+              "taskbar",
+              "system-tray",
+              "quick-settings",
+              "notification-center",
+              "toolbar",
+              "dock",
+              "spotlight",
+              "menu-bar-extras",
+              "system-tray-overflow",
+              "start-menu",
+              "action-center"
+            ],
+            "type": "string"
+          },
+          "timeout_ms": {
+            "description": "Observation deadline in milliseconds (default 3000; raise for slow Chromium settles)",
+            "type": "integer"
+          },
+          "window_id": {
+            "description": "Scope to a single window ID (from list-windows)",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "desktop_snapshot"
+    },
+    {
+      "description": "agent-desktop click: Click element via accessibility press action",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ref_id": {
+            "description": "Qualified ref from snapshot (@<snapshot_id>:eN)",
+            "type": "string"
+          },
+          "timeout_ms": {
+            "default": 5000,
+            "description": "Maximum ref-resolution and transient-actionability wait in milliseconds; terminal failures return immediately",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ref_id"
+        ],
+        "type": "object"
+      },
+      "name": "desktop_click"
+    },
+    {
+      "description": "agent-desktop set-value: Set element value directly via accessibility attribute",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ref_id": {
+            "description": "Qualified ref from snapshot (@<snapshot_id>:eN)",
+            "type": "string"
+          },
+          "timeout_ms": {
+            "default": 5000,
+            "description": "Maximum ref-resolution and transient-actionability wait in milliseconds; terminal failures return immediately",
+            "type": "integer"
+          },
+          "value": {
+            "description": "Value to set",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref_id"
+        ],
+        "type": "object"
+      },
+      "name": "desktop_set_value"
+    },
+    {
+      "description": "agent-desktop select: Select an option in a list or dropdown",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ref_id": {
+            "description": "Qualified ref from snapshot (@<snapshot_id>:eN)",
+            "type": "string"
+          },
+          "timeout_ms": {
+            "default": 5000,
+            "description": "Maximum ref-resolution and transient-actionability wait in milliseconds; terminal failures return immediately",
+            "type": "integer"
+          },
+          "value": {
+            "description": "Option to select",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref_id",
+          "value"
+        ],
+        "type": "object"
+      },
+      "name": "desktop_select"
+    },
+    {
+      "description": "agent-desktop check: Set checkbox or switch to checked state (idempotent)",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ref_id": {
+            "description": "Qualified ref from snapshot (@<snapshot_id>:eN)",
+            "type": "string"
+          },
+          "timeout_ms": {
+            "default": 5000,
+            "description": "Maximum ref-resolution and transient-actionability wait in milliseconds; terminal failures return immediately",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ref_id"
+        ],
+        "type": "object"
+      },
+      "name": "desktop_check"
+    },
+    {
+      "description": "agent-desktop uncheck: Set checkbox or switch to unchecked state (idempotent)",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "ref_id": {
+            "description": "Qualified ref from snapshot (@<snapshot_id>:eN)",
+            "type": "string"
+          },
+          "timeout_ms": {
+            "default": 5000,
+            "description": "Maximum ref-resolution and transient-actionability wait in milliseconds; terminal failures return immediately",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ref_id"
+        ],
+        "type": "object"
+      },
+      "name": "desktop_uncheck"
+    },
+    {
+      "description": "agent-desktop permissions: Check nested permission states: accessibility/screen_recording/automation each return {state,...}",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "guide": {
+            "description": "Open System Settings with an on-screen guide for granting the missing permissions (macOS)",
+            "type": "boolean"
+          },
+          "request": {
+            "description": "Request missing permissions in the bounded isolated helper",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "desktop_permissions"
+    },
+    {
+      "description": "agent-desktop version: Show version, target architecture, and OS",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "desktop_version"
+    }
+  ],
+  "envelopes": {
+    "version_ok": {
+      "command": "version",
+      "data": {
+        "os": "macos",
+        "target": "aarch64",
+        "version": "1.2.0"
+      },
+      "ok": true,
+      "version": "2.6"
+    },
+    "snapshot_perm_denied": {
+      "command": "snapshot",
+      "error": {
+        "code": "PERM_DENIED",
+        "disposition": {
+          "delivery": "not_delivered",
+          "retry": "safe"
+        },
+        "message": "Accessibility permission not granted",
+        "suggestion": "Run agent-desktop permissions --guide. It opens System Settings > Privacy & Security > Accessibility (Device Control and Data Access on macOS 27 and later) with a guide that shows which app to drag into the list: the app that launches agent-desktop, such as Terminal, iTerm, or Codex. If macOS lists the built binary separately, add that binary too."
+      },
+      "ok": false,
+      "version": "2.6"
+    }
+  },
+  "unknownArgumentRejection": {
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "agent-desktop",
+        "version": "1.2.0"
+      }
+    },
+    "content": [
+      {
+        "text": "Unknown argument 'ref' for desktop_click. Known arguments: ref_id, timeout_ms",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "resultType": "complete"
+  }
+}

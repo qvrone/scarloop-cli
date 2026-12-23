@@ -1,0 +1,68 @@
+{
+ "kind": "cq-precedent",
+ "kindRank": 15,
+ "scale": "scheme",
+ "covers": "We did it this way before, so we do it again.",
+ "check_def": {
+  "cq.pr.c1": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.pr.c2": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.pr.c3": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.pr.cend": { "behaviour": "every question of this argument is answered or waived", "evidence_kind": "answer", "predicate": "all_closed" }
+ },
+ "facts": [
+  { "id": "cq.pr.fact_key.pr_p_before", "rel": "fact_key", "args": ["pr_p_before"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.fact_key.pr_p_rule", "rel": "fact_key", "args": ["pr_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.fact_key.pr_a_same", "rel": "fact_key", "args": ["pr_a_same"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.fact_key.pr_a_went_well", "rel": "fact_key", "args": ["pr_a_went_well"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.fact_key.pr_a_unchanged", "rel": "fact_key", "args": ["pr_a_unchanged"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.fact_key.pr_ok_1", "rel": "fact_key", "args": ["pr_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.fact_key.pr_ok_2", "rel": "fact_key", "args": ["pr_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.fact_key.pr_ok_3", "rel": "fact_key", "args": ["pr_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.external.pr_p_before", "rel": "external", "args": ["pr_p_before"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.external.pr_p_rule", "rel": "external", "args": ["pr_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.external.pr_a_same", "rel": "external", "args": ["pr_a_same"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.external.pr_a_went_well", "rel": "external", "args": ["pr_a_went_well"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.external.pr_a_unchanged", "rel": "external", "args": ["pr_a_unchanged"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_of.q1", "rel": "phase_of", "args": ["cq.pr.q1", "cq-precedent", 1], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_of.q2", "rel": "phase_of", "args": ["cq.pr.q2", "cq-precedent", 2], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_of.q3", "rel": "phase_of", "args": ["cq.pr.q3", "cq-precedent", 3], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_of.end", "rel": "phase_of", "args": ["cq.pr.end", "cq-precedent", 4], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.q1.pr_p_before", "rel": "phase_when", "args": ["cq.pr.q1", "pr_p_before"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.q1.pr_p_rule", "rel": "phase_when", "args": ["cq.pr.q1", "pr_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.q2.pr_p_before", "rel": "phase_when", "args": ["cq.pr.q2", "pr_p_before"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.q2.pr_p_rule", "rel": "phase_when", "args": ["cq.pr.q2", "pr_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.q3.pr_p_before", "rel": "phase_when", "args": ["cq.pr.q3", "pr_p_before"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.q3.pr_p_rule", "rel": "phase_when", "args": ["cq.pr.q3", "pr_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.end.pr_p_before", "rel": "phase_when", "args": ["cq.pr.end", "pr_p_before"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.phase_when.end.pr_p_rule", "rel": "phase_when", "args": ["cq.pr.end", "pr_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.needs.q1.pr_a_same", "rel": "needs", "args": ["cq.pr.q1", "pr_a_same"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.needs.q2.pr_a_went_well", "rel": "needs", "args": ["cq.pr.q2", "pr_a_went_well"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.needs.q3.pr_a_unchanged", "rel": "needs", "args": ["cq.pr.q3", "pr_a_unchanged"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.needs.q3.pr_ok_1", "rel": "needs", "args": ["cq.pr.q3", "pr_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.makes.q1.pr_ok_1", "rel": "makes", "args": ["cq.pr.q1", "pr_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.makes.q2.pr_ok_2", "rel": "makes", "args": ["cq.pr.q2", "pr_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.makes.q3.pr_ok_3", "rel": "makes", "args": ["cq.pr.q3", "pr_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.needs.end.pr_ok_1", "rel": "needs", "args": ["cq.pr.end", "pr_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.needs.end.pr_ok_2", "rel": "needs", "args": ["cq.pr.end", "pr_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.needs.end.pr_ok_3", "rel": "needs", "args": ["cq.pr.end", "pr_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.check.q1", "rel": "check", "args": ["cq.pr.q1", "cq.pr.c1"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.check.q2", "rel": "check", "args": ["cq.pr.q2", "cq.pr.c2"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.check.q3", "rel": "check", "args": ["cq.pr.q3", "cq.pr.c3"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.pr.check.end", "rel": "check", "args": ["cq.pr.end", "cq.pr.cend"], "src": { "id": "P.cq-walton2008", "locator": "scheme precedent; Scarloop wording v1", "quote": "", "basis": "practitioner" } }
+ ],
+ "texts": {
+  "says": {
+   "cq.pr.q1": "the situation is the same",
+   "cq.pr.q2": "last time went well",
+   "cq.pr.q3": "nothing has changed since",
+   "cq.pr.end": "the argument from precedent stands"
+  },
+  "ask_text": {
+   "pr_p_before": "Does this choice repeat what you chose in an earlier, similar moment? yes/no",
+   "pr_p_rule": "Is that earlier choice the reason for choosing the same now? yes/no",
+   "pr_a_same": "Is the situation now the same as then, in what matters? yes/no",
+   "pr_a_went_well": "Did last time's choice turn out well, by a result you can point to? yes/no",
+   "pr_a_unchanged": "Have tools, people and limits stayed the same since then? yes/no"
+  }
+ }
+}

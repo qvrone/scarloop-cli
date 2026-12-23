@@ -1,0 +1,23 @@
+{
+ "sources": [
+  {
+   "id": "P.a7-practice",
+   "short": "A7 practice notes",
+   "title": "A7 draft 6 section 4 (practitioner clusters J2 and J3, read 2026-11-17; no third-party text is stored)",
+   "url": "docs/program/algorithms/A7-procedure-reasoner.md",
+   "fetched_on": "2026-11-19",
+   "file": "none",
+   "sha256": "none"
+  },
+  {
+   "id": "C.catalogue",
+   "short": "Scarloop tool catalogue",
+   "title": "Scarloop's own tool rows (capability inventory, work_* and code tools)",
+   "url": "docs/program/capability-inventory.generated.json",
+   "fetched_on": "2026-11-19",
+   "file": "none",
+   "sha256": "none"
+  }
+ ],
+ "pending": []
+}

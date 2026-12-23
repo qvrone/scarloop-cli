@@ -1,0 +1,12 @@
+{
+  "version": "size-table.v1",
+  "rows": [
+    {"id": "s.r1", "size": "large", "may_drop": false, "all": [["risk_cues", "nonempty"]]},
+    {"id": "s.r2", "size": "large", "may_drop": false, "all": [["risky_path", "==", true]]},
+    {"id": "s.r3", "size": "large", "may_drop": true, "all": [], "any": [["named_paths", ">", 5], ["chars", ">", 4000]]},
+    {"id": "s.r4", "size": "medium", "may_drop": true, "all": [["named_paths", ">=", 2], ["named_paths", "<=", 5]]},
+    {"id": "s.r5", "size": "medium", "may_drop": true, "all": [["dirty_files", ">", 20]]},
+    {"id": "s.r6", "size": "small", "may_drop": false, "all": [["small_words", "nonempty"], ["named_paths", "==", 1], ["scope_words", "empty"], ["chars", "<=", 400]]},
+    {"id": "s.r8", "size": "medium", "may_drop": true, "all": []}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "note": "Release pin for the shipped step procedures: the loader refuses a file whose sha256 differs. A person changes these in a release, with the file.",
+  "files": {
+    "bridge.json": "8ab65cd21c1b45e9346a758550326b92db7a1ed77d08a5c1291a13c86bc8f61c",
+    "sources.json": "960df7ee04920b314f5994a83274fb39fee432b7a61d7658fb2001b0671a5060",
+    "ssp.isolation.json": "2d59ec3e4604932857f0fd7d0a679b29d8e9421d0c6ddae0e6ac4e41d5794253"
+  }
+}

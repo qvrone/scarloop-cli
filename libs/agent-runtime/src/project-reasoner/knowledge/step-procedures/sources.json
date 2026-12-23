@@ -1,0 +1,26 @@
+{
+ "sources": [
+  {
+   "id": "S.ss.isolation",
+   "short": "PostgreSQL 19 documentation",
+   "title": "5.10. Row Security Policies",
+   "url": "https://www.postgresql.org/docs/19/ddl-rowsecurity.html",
+   "fetched_on": "2026-11-24",
+   "file": "S.ss.isolation.txt",
+   "sha256": "39e569518b2f72f2539b7600b280c6cbb57bf5d77ef45d0948d32e405d63d7f2",
+   "attribution": "Source: PostgreSQL 19 documentation, \"Row Security Policies\" (https://www.postgresql.org/docs/19/ddl-rowsecurity.html), the PostgreSQL Global Development Group, under the PostgreSQL Licence; the notice it asks for is kept in notices/postgresql-LICENSE.txt. Changes: text extracted.",
+   "licence": "PostgreSQL",
+   "notice_file": "notices/postgresql-LICENSE.txt"
+  },
+  {
+   "id": "C.catalogue",
+   "short": "Scarloop tool catalogue",
+   "title": "Scarloop's own tool rows (capability inventory, work_* and code tools)",
+   "url": "docs/program/capability-inventory.generated.json",
+   "fetched_on": "2026-11-19",
+   "file": "none",
+   "sha256": "none"
+  }
+ ],
+ "pending": []
+}

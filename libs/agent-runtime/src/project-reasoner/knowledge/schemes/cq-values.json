@@ -1,0 +1,67 @@
+{
+ "kind": "cq-values",
+ "kindRank": 21,
+ "scale": "scheme",
+ "covers": "The choice follows from something we value.",
+ "check_def": {
+  "cq.va.c1": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.va.c2": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.va.c3": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.va.cend": { "behaviour": "every question of this argument is answered or waived", "evidence_kind": "answer", "predicate": "all_closed" }
+ },
+ "facts": [
+  { "id": "cq.va.fact_key.va_p_value", "rel": "fact_key", "args": ["va_p_value"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.fact_key.va_p_follows", "rel": "fact_key", "args": ["va_p_follows"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.fact_key.va_a_shared", "rel": "fact_key", "args": ["va_a_shared"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.fact_key.va_a_serves", "rel": "fact_key", "args": ["va_a_serves"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.fact_key.va_a_no_break", "rel": "fact_key", "args": ["va_a_no_break"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.fact_key.va_ok_1", "rel": "fact_key", "args": ["va_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.fact_key.va_ok_2", "rel": "fact_key", "args": ["va_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.fact_key.va_ok_3", "rel": "fact_key", "args": ["va_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.external.va_p_value", "rel": "external", "args": ["va_p_value"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.external.va_p_follows", "rel": "external", "args": ["va_p_follows"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.external.va_a_shared", "rel": "external", "args": ["va_a_shared"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.external.va_a_serves", "rel": "external", "args": ["va_a_serves"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.external.va_a_no_break", "rel": "external", "args": ["va_a_no_break"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_of.q1", "rel": "phase_of", "args": ["cq.va.q1", "cq-values", 1], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_of.q2", "rel": "phase_of", "args": ["cq.va.q2", "cq-values", 2], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_of.q3", "rel": "phase_of", "args": ["cq.va.q3", "cq-values", 3], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_of.end", "rel": "phase_of", "args": ["cq.va.end", "cq-values", 4], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.q1.va_p_value", "rel": "phase_when", "args": ["cq.va.q1", "va_p_value"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.q1.va_p_follows", "rel": "phase_when", "args": ["cq.va.q1", "va_p_follows"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.q2.va_p_value", "rel": "phase_when", "args": ["cq.va.q2", "va_p_value"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.q2.va_p_follows", "rel": "phase_when", "args": ["cq.va.q2", "va_p_follows"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.q3.va_p_value", "rel": "phase_when", "args": ["cq.va.q3", "va_p_value"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.q3.va_p_follows", "rel": "phase_when", "args": ["cq.va.q3", "va_p_follows"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.end.va_p_value", "rel": "phase_when", "args": ["cq.va.end", "va_p_value"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.phase_when.end.va_p_follows", "rel": "phase_when", "args": ["cq.va.end", "va_p_follows"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.needs.q1.va_a_shared", "rel": "needs", "args": ["cq.va.q1", "va_a_shared"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.needs.q2.va_a_serves", "rel": "needs", "args": ["cq.va.q2", "va_a_serves"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.needs.q3.va_a_no_break", "rel": "needs", "args": ["cq.va.q3", "va_a_no_break"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.makes.q1.va_ok_1", "rel": "makes", "args": ["cq.va.q1", "va_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.makes.q2.va_ok_2", "rel": "makes", "args": ["cq.va.q2", "va_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.makes.q3.va_ok_3", "rel": "makes", "args": ["cq.va.q3", "va_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.needs.end.va_ok_1", "rel": "needs", "args": ["cq.va.end", "va_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.needs.end.va_ok_2", "rel": "needs", "args": ["cq.va.end", "va_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.needs.end.va_ok_3", "rel": "needs", "args": ["cq.va.end", "va_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.check.q1", "rel": "check", "args": ["cq.va.q1", "cq.va.c1"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.check.q2", "rel": "check", "args": ["cq.va.q2", "cq.va.c2"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.check.q3", "rel": "check", "args": ["cq.va.q3", "cq.va.c3"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.va.check.end", "rel": "check", "args": ["cq.va.end", "cq.va.cend"], "src": { "id": "P.cq-walton2008", "locator": "scheme values; Scarloop wording v1", "quote": "", "basis": "practitioner" } }
+ ],
+ "texts": {
+  "says": {
+   "cq.va.q1": "the value is shared",
+   "cq.va.q2": "it serves the value best",
+   "cq.va.q3": "no other value is broken",
+   "cq.va.end": "the argument from values stands"
+  },
+  "ask_text": {
+   "va_p_value": "Does this choice rest on something you value, such as fairness or quality? yes/no",
+   "va_p_follows": "Do you see the choice as following from that value? yes/no",
+   "va_a_shared": "Do the people this choice affects hold the same value? yes/no",
+   "va_a_serves": "Does this choice serve that value better than the other options do? yes/no",
+   "va_a_no_break": "Does it keep every other value you hold, with none broken? yes/no"
+  }
+ }
+}

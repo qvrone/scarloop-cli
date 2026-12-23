@@ -1,0 +1,808 @@
+{
+  "kind": "ml-model",
+  "kindRank": 1,
+  "covers": "covers framing and data extraction through preparation, training, evaluation, validation, serving, and monitoring",
+  "check_def": {
+    "ml.c.frame_criteria": {
+      "behaviour": "business use case and measurable success criteria are documented",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "ml.c.frame_goals": {
+      "behaviour": "data mining problem definition and success criteria are specified",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "ml.c.schema": {
+      "behaviour": "input data complies with the expected feature schema",
+      "evidence": "exit0",
+      "shape": "schema_valid"
+    },
+    "ml.c.split_disjoint": {
+      "behaviour": "train and test ids do not overlap",
+      "evidence": "exit0",
+      "shape": "sets_disjoint"
+    },
+    "ml.c.privacy": {
+      "behaviour": "the data pipeline enforces privacy controls on sensitive data",
+      "evidence": "exit0",
+      "shape": "privacy_checked"
+    },
+    "ml.c.spec_review": {
+      "behaviour": "model specification is reviewed and checked in to a repository",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "ml.c.reproducible": {
+      "behaviour": "training twice on the same data produces identical models",
+      "evidence": "exit0",
+      "shape": "metric_ge_threshold"
+    },
+    "ml.c.simpler_baseline": {
+      "behaviour": "candidate model is compared against a simple baseline model",
+      "evidence": "exit0",
+      "shape": "metric_ge_baseline"
+    },
+    "ml.c.slices": {
+      "behaviour": "model quality is sufficient on all important data slices",
+      "evidence": "exit0",
+      "shape": "metric_ge_threshold"
+    },
+    "ml.c.baseline_beat": {
+      "behaviour": "new model beats the baseline on the held-out set",
+      "evidence": "exit0",
+      "shape": "metric_ge_baseline"
+    },
+    "ml.c.quality_validated": {
+      "behaviour": "model quality is validated before attempting to serve it",
+      "evidence": "exit0",
+      "shape": "metric_ge_threshold"
+    },
+    "ml.c.segment_consistency": {
+      "behaviour": "model performance is consistent across data segments",
+      "evidence": "exit0",
+      "shape": "metric_ge_threshold"
+    },
+    "ml.c.infra_compat": {
+      "behaviour": "model is tested for deployment infrastructure compatibility and prediction API consistency",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "ml.c.canary": {
+      "behaviour": "model is tested via a canary process before entering production serving",
+      "evidence": "exit0",
+      "shape": "canary_passes"
+    },
+    "ml.c.rollback": {
+      "behaviour": "serving model can be quickly and safely rolled back to a previous version",
+      "evidence": "exit0",
+      "shape": "rollback_runs"
+    },
+    "ml.c.data_invariants": {
+      "behaviour": "data invariants hold in training and serving inputs",
+      "evidence": "exit0",
+      "shape": "metric_ge_threshold"
+    },
+    "ml.c.feature_parity": {
+      "behaviour": "training and serving features compute the same values",
+      "evidence": "exit0",
+      "shape": "sets_disjoint"
+    },
+    "ml.c.serving_quality": {
+      "behaviour": "model has not experienced a regression in prediction quality on served data",
+      "evidence": "exit0",
+      "shape": "metric_ge_baseline"
+    }
+  },
+  "facts": [
+    {
+      "id": "ml.k.fkey.success_criteria",
+      "rel": "fact_key",
+      "args": ["success_criteria"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.raw_data",
+      "rel": "fact_key",
+      "args": ["raw_data"],
+      "src": {
+        "id": "S.crispdm",
+        "locator": "Section II, Data preparation",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.use_case_defined",
+      "rel": "fact_key",
+      "args": ["use_case_defined"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.labeled_data",
+      "rel": "fact_key",
+      "args": ["labeled_data"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "ML pipeline triggers",
+        "quote": "New, labeled data is systematically available for the ML system",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.heldout_split",
+      "rel": "fact_key",
+      "args": ["heldout_split"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 3",
+        "quote": "split the data into training, validation, and test sets",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.trained_model",
+      "rel": "fact_key",
+      "args": ["trained_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 4",
+        "quote": "The output of this step is a trained model.",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.baseline_model",
+      "rel": "fact_key",
+      "args": ["baseline_model"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section III, Model 5",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.holdout_metrics",
+      "rel": "fact_key",
+      "args": ["holdout_metrics"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 5",
+        "quote": "The output of this step is a set of metrics",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.validated_model",
+      "rel": "fact_key",
+      "args": ["validated_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 7",
+        "quote": "The validated model is deployed to a target environment",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.served_model",
+      "rel": "fact_key",
+      "args": ["served_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 7",
+        "quote": "deployed to a target environment to serve predictions",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.monitoring_active",
+      "rel": "fact_key",
+      "args": ["monitoring_active"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 8",
+        "quote": "The model predictive performance is monitored",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.fkey.handles_pii",
+      "rel": "fact_key",
+      "args": ["handles_pii"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section II, Data 5",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.ext.success_criteria",
+      "rel": "external",
+      "args": ["success_criteria"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "after you define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.ext.handles_pii",
+      "rel": "external",
+      "args": ["handles_pii"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section II, Data 5",
+        "quote": "",
+        "basis": "inferred",
+        "inferred_from": ["ml.k.fkey.handles_pii"]
+      }
+    },
+    {
+      "id": "ml.k.phase.frame",
+      "rel": "phase_of",
+      "args": ["ml.frame", "ml-model", 1],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.phase.acquire",
+      "rel": "phase_of",
+      "args": ["ml.acquire", "ml-model", 2],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 1",
+        "quote": "Data extraction: You select and integrate the relevant data",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.phase.prepare",
+      "rel": "phase_of",
+      "args": ["ml.prepare", "ml-model", 3],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 3",
+        "quote": "Data preparation: The data is prepared for the ML task.",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.phase.train",
+      "rel": "phase_of",
+      "args": ["ml.train", "ml-model", 4],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 4",
+        "quote": "Model training: The data scientist implements different algorithms",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.phase.evaluate",
+      "rel": "phase_of",
+      "args": ["ml.evaluate", "ml-model", 5],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 5",
+        "quote": "Model evaluation: The model is evaluated on a holdout test set",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.phase.validate",
+      "rel": "phase_of",
+      "args": ["ml.validate", "ml-model", 6],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 6",
+        "quote": "Model validation: The model is confirmed to be adequate for deployment",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.phase.serve",
+      "rel": "phase_of",
+      "args": ["ml.serve", "ml-model", 7],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 7",
+        "quote": "Model serving: The validated model is deployed to a target environment",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.phase.monitor",
+      "rel": "phase_of",
+      "args": ["ml.monitor", "ml-model", 8],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 8",
+        "quote": "Model monitoring: The model predictive performance is monitored",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.dep.acquire_frame",
+      "rel": "dep",
+      "args": ["ml.acquire", "ml.frame"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "after you define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.dep.validate_evaluate",
+      "rel": "dep",
+      "args": ["ml.validate", "ml.evaluate"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "MLOps level 1, Model validation",
+        "quote": "You evaluate and validate the model before it's promoted to production.",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.dep.serve_validate",
+      "rel": "dep",
+      "args": ["ml.serve", "ml.validate"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section IV, Infra 4",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.dep.monitor_serve",
+      "rel": "dep",
+      "args": ["ml.monitor", "ml.serve"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section V, Monitor 7",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.criteria",
+      "rel": "needs",
+      "args": ["ml.frame", "success_criteria"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.makes.use_case",
+      "rel": "makes",
+      "args": ["ml.frame", "use_case_defined"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.use_case",
+      "rel": "needs",
+      "args": ["ml.acquire", "use_case_defined"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "after you define the business use case and establish the success criteria",
+        "basis": "inferred",
+        "inferred_from": ["ml.k.dep.acquire_frame", "ml.k.makes.use_case"]
+      }
+    },
+    {
+      "id": "ml.k.makes.labels",
+      "rel": "makes",
+      "args": ["ml.acquire", "labeled_data"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 1 and ML pipeline triggers",
+        "quote": "select and integrate the relevant data from various data sources",
+        "basis": "inferred",
+        "inferred_from": ["ml.k.phase.acquire", "ml.k.fkey.labeled_data"]
+      }
+    },
+    {
+      "id": "ml.k.needs.heldout",
+      "rel": "needs",
+      "args": ["ml.train", "heldout_split"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 3",
+        "quote": "split the data into training, validation, and test sets",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.makes.split",
+      "rel": "makes",
+      "args": ["ml.prepare", "heldout_split"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 3",
+        "quote": "split the data into training, validation, and test sets",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.labels",
+      "rel": "needs",
+      "args": ["ml.prepare", "labeled_data"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "step 3 and step 5 (holdout test set)",
+        "quote": "evaluated on a holdout test set",
+        "basis": "inferred",
+        "inferred_from": ["ml.k.needs.heldout"]
+      }
+    },
+    {
+      "id": "ml.k.makes.trained_model",
+      "rel": "makes",
+      "args": ["ml.train", "trained_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 4",
+        "quote": "The output of this step is a trained model.",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.makes.baseline_model",
+      "rel": "makes",
+      "args": ["ml.train", "baseline_model"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section III, Model 5",
+        "quote": "",
+        "basis": "inferred",
+        "inferred_from": ["ml.k.phase.train", "ml.k.check.simpler_baseline"]
+      }
+    },
+    {
+      "id": "ml.k.needs.eval_model",
+      "rel": "needs",
+      "args": ["ml.evaluate", "trained_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 5",
+        "quote": "The model is evaluated on a holdout test set",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.eval_split",
+      "rel": "needs",
+      "args": ["ml.evaluate", "heldout_split"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 5",
+        "quote": "The model is evaluated on a holdout test set",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.makes.holdout_metrics",
+      "rel": "makes",
+      "args": ["ml.evaluate", "holdout_metrics"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 5",
+        "quote": "The output of this step is a set of metrics",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.val_metrics",
+      "rel": "needs",
+      "args": ["ml.validate", "holdout_metrics"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "MLOps level 1, Model validation",
+        "quote": "Comparing the evaluation metric values produced by your newly trained model",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.val_baseline",
+      "rel": "needs",
+      "args": ["ml.validate", "baseline_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 6",
+        "quote": "its predictive performance is better than a certain baseline",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.makes.validated_model",
+      "rel": "makes",
+      "args": ["ml.validate", "validated_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 6",
+        "quote": "The model is confirmed to be adequate for deployment",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.serve_validated",
+      "rel": "needs",
+      "args": ["ml.serve", "validated_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 7",
+        "quote": "The validated model is deployed to a target environment",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.makes.served_model",
+      "rel": "makes",
+      "args": ["ml.serve", "served_model"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 7",
+        "quote": "deployed to a target environment to serve predictions",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.needs.monitor_served",
+      "rel": "needs",
+      "args": ["ml.monitor", "served_model"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section V, Monitor 7",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.makes.monitoring_active",
+      "rel": "makes",
+      "args": ["ml.monitor", "monitoring_active"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 8",
+        "quote": "The model predictive performance is monitored",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.frame_criteria",
+      "rel": "check",
+      "args": ["ml.frame", "ml.c.frame_criteria"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, intro",
+        "quote": "define the business use case and establish the success criteria",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.frame_goals",
+      "rel": "check",
+      "args": ["ml.frame", "ml.c.frame_goals"],
+      "src": {
+        "id": "S.crispdm",
+        "locator": "Section II, Business understanding",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.schema",
+      "rel": "check",
+      "args": ["ml.acquire", "ml.c.schema"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section II, Data 1",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.split_disjoint",
+      "rel": "check",
+      "args": ["ml.prepare", "ml.c.split_disjoint"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 3",
+        "quote": "split the data into training, validation, and test sets",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.privacy",
+      "rel": "check",
+      "args": ["ml.prepare", "ml.c.privacy"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section II, Data 5",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.cwhen.privacy_pii",
+      "rel": "check_when",
+      "args": ["ml.c.privacy", "handles_pii"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section II, Data 5",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.spec_review",
+      "rel": "check",
+      "args": ["ml.train", "ml.c.spec_review"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section III, Model 1",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.reproducible",
+      "rel": "check",
+      "args": ["ml.train", "ml.c.reproducible"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section IV, Infra 1",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.simpler_baseline",
+      "rel": "check",
+      "args": ["ml.train", "ml.c.simpler_baseline"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section III, Model 5",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.slices",
+      "rel": "check",
+      "args": ["ml.evaluate", "ml.c.slices"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Model 6",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.baseline_beat",
+      "rel": "check",
+      "args": ["ml.validate", "ml.c.baseline_beat"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "Data science steps for ML, step 6",
+        "quote": "its predictive performance is better than a certain baseline",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.quality_validated",
+      "rel": "check",
+      "args": ["ml.validate", "ml.c.quality_validated"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section IV, Infra 4",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.segment_consistency",
+      "rel": "check",
+      "args": ["ml.validate", "ml.c.segment_consistency"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "MLOps level 1, Model validation",
+        "quote": "performance of the model is consistent on various segments",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.infra_compat",
+      "rel": "check",
+      "args": ["ml.validate", "ml.c.infra_compat"],
+      "src": {
+        "id": "S.googlemlops",
+        "locator": "MLOps level 1, Model validation",
+        "quote": "including infrastructure compatibility and consistency with the prediction service API",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.canary",
+      "rel": "check",
+      "args": ["ml.serve", "ml.c.canary"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section IV, Infra 6",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.rollback",
+      "rel": "check",
+      "args": ["ml.serve", "ml.c.rollback"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section IV, Infra 7",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.data_invariants",
+      "rel": "check",
+      "args": ["ml.monitor", "ml.c.data_invariants"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section V, Monitor 2",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.feature_parity",
+      "rel": "check",
+      "args": ["ml.monitor", "ml.c.feature_parity"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section V, Monitor 3",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ml.k.check.serving_quality",
+      "rel": "check",
+      "args": ["ml.monitor", "ml.c.serving_quality"],
+      "src": {
+        "id": "S.mltestscore",
+        "locator": "Section V, Table IV, Monitor 7",
+        "quote": "",
+        "basis": "stated"
+      }
+    }
+  ]
+}

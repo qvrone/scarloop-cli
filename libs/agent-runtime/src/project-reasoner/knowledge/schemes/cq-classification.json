@@ -1,0 +1,68 @@
+{
+ "kind": "cq-classification",
+ "kindRank": 25,
+ "scale": "scheme",
+ "covers": "We call it by a name, and the name decides how we treat it.",
+ "check_def": {
+  "cq.vc.c1": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.vc.c2": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.vc.c3": { "behaviour": "your answer to this question is recorded, or you waived it with a reason", "evidence_kind": "answer", "predicate": "answered" },
+  "cq.vc.cend": { "behaviour": "every question of this argument is answered or waived", "evidence_kind": "answer", "predicate": "all_closed" }
+ },
+ "facts": [
+  { "id": "cq.vc.fact_key.vc_p_label", "rel": "fact_key", "args": ["vc_p_label"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.fact_key.vc_p_rule", "rel": "fact_key", "args": ["vc_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.fact_key.vc_a_meets", "rel": "fact_key", "args": ["vc_a_meets"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.fact_key.vc_a_clear", "rel": "fact_key", "args": ["vc_a_clear"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.fact_key.vc_a_rule_fits", "rel": "fact_key", "args": ["vc_a_rule_fits"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.fact_key.vc_ok_1", "rel": "fact_key", "args": ["vc_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.fact_key.vc_ok_2", "rel": "fact_key", "args": ["vc_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.fact_key.vc_ok_3", "rel": "fact_key", "args": ["vc_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.external.vc_p_label", "rel": "external", "args": ["vc_p_label"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.external.vc_p_rule", "rel": "external", "args": ["vc_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.external.vc_a_meets", "rel": "external", "args": ["vc_a_meets"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.external.vc_a_clear", "rel": "external", "args": ["vc_a_clear"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.external.vc_a_rule_fits", "rel": "external", "args": ["vc_a_rule_fits"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_of.q1", "rel": "phase_of", "args": ["cq.vc.q1", "cq-classification", 1], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_of.q2", "rel": "phase_of", "args": ["cq.vc.q2", "cq-classification", 2], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_of.q3", "rel": "phase_of", "args": ["cq.vc.q3", "cq-classification", 3], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_of.end", "rel": "phase_of", "args": ["cq.vc.end", "cq-classification", 4], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.q1.vc_p_label", "rel": "phase_when", "args": ["cq.vc.q1", "vc_p_label"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.q1.vc_p_rule", "rel": "phase_when", "args": ["cq.vc.q1", "vc_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.q2.vc_p_label", "rel": "phase_when", "args": ["cq.vc.q2", "vc_p_label"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.q2.vc_p_rule", "rel": "phase_when", "args": ["cq.vc.q2", "vc_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.q3.vc_p_label", "rel": "phase_when", "args": ["cq.vc.q3", "vc_p_label"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.q3.vc_p_rule", "rel": "phase_when", "args": ["cq.vc.q3", "vc_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.end.vc_p_label", "rel": "phase_when", "args": ["cq.vc.end", "vc_p_label"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.phase_when.end.vc_p_rule", "rel": "phase_when", "args": ["cq.vc.end", "vc_p_rule"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.needs.q1.vc_a_meets", "rel": "needs", "args": ["cq.vc.q1", "vc_a_meets"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.needs.q2.vc_a_clear", "rel": "needs", "args": ["cq.vc.q2", "vc_a_clear"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.needs.q3.vc_a_rule_fits", "rel": "needs", "args": ["cq.vc.q3", "vc_a_rule_fits"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.needs.q3.vc_ok_1", "rel": "needs", "args": ["cq.vc.q3", "vc_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.makes.q1.vc_ok_1", "rel": "makes", "args": ["cq.vc.q1", "vc_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.makes.q2.vc_ok_2", "rel": "makes", "args": ["cq.vc.q2", "vc_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.makes.q3.vc_ok_3", "rel": "makes", "args": ["cq.vc.q3", "vc_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.needs.end.vc_ok_1", "rel": "needs", "args": ["cq.vc.end", "vc_ok_1"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.needs.end.vc_ok_2", "rel": "needs", "args": ["cq.vc.end", "vc_ok_2"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.needs.end.vc_ok_3", "rel": "needs", "args": ["cq.vc.end", "vc_ok_3"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.check.q1", "rel": "check", "args": ["cq.vc.q1", "cq.vc.c1"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.check.q2", "rel": "check", "args": ["cq.vc.q2", "cq.vc.c2"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.check.q3", "rel": "check", "args": ["cq.vc.q3", "cq.vc.c3"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } },
+  { "id": "cq.vc.check.end", "rel": "check", "args": ["cq.vc.end", "cq.vc.cend"], "src": { "id": "P.cq-walton2008", "locator": "scheme verbal classification; Scarloop wording v1", "quote": "", "basis": "practitioner" } }
+ ],
+ "texts": {
+  "says": {
+   "cq.vc.q1": "it meets the name",
+   "cq.vc.q2": "it is not a border case",
+   "cq.vc.q3": "the rule for the name fits here",
+   "cq.vc.end": "the argument from verbal classification stands"
+  },
+  "ask_text": {
+   "vc_p_label": "Does this choice rest on calling something by a name, such as small or urgent? yes/no",
+   "vc_p_rule": "Does that name decide how you handle it? yes/no",
+   "vc_a_meets": "Does it meet the plain meaning of that name, by a test others would use too? yes/no",
+   "vc_a_clear": "Is it clearly inside the name, not near the edge of it? yes/no",
+   "vc_a_rule_fits": "Does the usual rule for that name make sense for this case too? yes/no"
+  }
+ }
+}

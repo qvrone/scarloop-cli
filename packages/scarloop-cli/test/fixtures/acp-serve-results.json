@@ -1,0 +1,2724 @@
+{
+ "recordedBy": "test/tools/record-acp-serve-fixtures.mjs (scratch harnesses, scripted providers, zero model)",
+ "cases": {
+  "verified": {
+   "status": 200,
+   "body": {
+    "runId": "6b56e088-3787-451a-8fb1-a0224f00a67f",
+    "state": "VERIFIED",
+    "writable": true,
+    "mode": "auto",
+    "answer": "Wrote a.txt. Scarloop verdict: VERIFIED\n\nRun record: 1 change confirmed.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "verified",
+     "effects": 1,
+     "verified": 1,
+     "unverified": 0,
+     "notDone": 0
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "VERIFIED",
+      "ruleId": "local_files.allow_file_write",
+      "ruleVersion": 1,
+      "readbackDigest": "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7",
+      "reason": null,
+      "auditDigest": "72de2992bb7d7f0aa4008446e16bc1551518388f2a60be1b1edc64092c9d261b"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "a.txt",
+       "state": "VERIFIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-1"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "PENDING",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "a.txt",
+     "reason": null,
+     "callId": "70b67ed4-587b-473d-9dd8-df5e109080e3",
+     "path": "a.txt"
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "VERIFIED",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "a.txt",
+     "reason": null,
+     "callId": "70b67ed4-587b-473d-9dd8-df5e109080e3",
+     "path": "a.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "a"
+       }
+      ],
+      "more": 0
+     }
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "Wrote a.txt. Scarloop verdict: VERIFIED\n"
+    }
+   ]
+  },
+  "read": {
+   "status": 200,
+   "body": {
+    "runId": "482c43ad-3bf6-46a8-8f97-520b0706bce0",
+    "state": "NO_EFFECTS",
+    "writable": true,
+    "mode": "read",
+    "answer": "It says hello.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "no_effects",
+     "effects": 0,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 0
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.read",
+      "state": "READ",
+      "ruleId": "tables.allow_rest",
+      "ruleVersion": 13,
+      "readbackDigest": null,
+      "reason": null,
+      "auditDigest": "eb8f38e42d2496144c3a8f5812adeece27b6f1286025bd9390cfbc09397af7d2"
+     }
+    ],
+    "world": {
+     "steps": [],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 0
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": {
+     "checked": true,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-2"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "step",
+     "tool": "file.read",
+     "state": "READ",
+     "ruleId": "tables.allow_rest",
+     "ruleVersion": 13,
+     "label": "README.md",
+     "reason": null,
+     "callId": "dc802852-d9ef-4021-9321-d6f908c7b872",
+     "path": "README.md"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "It says hello.\n"
+    }
+   ]
+  },
+  "no_effects": {
+   "status": 200,
+   "body": {
+    "runId": "741ebac3-1f54-4443-8e9e-87985cbaf097",
+    "state": "NO_EFFECTS",
+    "writable": true,
+    "mode": "ask",
+    "answer": "Nothing to do.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "no_effects",
+     "effects": 0,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 0
+    },
+    "error": null,
+    "toolCalls": [],
+    "world": {
+     "steps": [],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 0
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 1,
+     "completionTokens": 1,
+     "totalTokens": 2
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-3"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "text",
+     "delta": "Nothing to do.\n"
+    }
+   ]
+  },
+  "refused_person": {
+   "status": 200,
+   "body": {
+    "runId": "a255cf28-e0d3-4097-9148-5d73f46e905e",
+    "state": "REFUSED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "You said no.\n\nRun record: 1 change refused.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.PERSON_DECLINED",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "the person said no (ask before changes)",
+      "auditDigest": "7a3ddab952f6469c8b124bebb6f2a4ed649b1c2dd3d267d5f3c2e8efab1f5c61"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "b.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-4"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "f5a34e1d-9005-4031-a459-f080ceb19ad1",
+     "askId": "f5a34e1d-9005-4031-a459-f080ceb19ad1",
+     "tool": "file.write",
+     "label": "b.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "b"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "b.txt",
+      "content": "b\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.PERSON_DECLINED",
+     "ruleVersion": 0,
+     "label": "b.txt",
+     "reason": "the person said no (ask before changes)",
+     "callId": "f3002d70-7e6f-4ea8-bb8d-83e5d46c4a65",
+     "path": "b.txt",
+     "askId": "f5a34e1d-9005-4031-a459-f080ceb19ad1"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "You said no.\n"
+    }
+   ]
+  },
+  "denied_rule": {
+   "status": 200,
+   "body": {
+    "runId": "6502440d-0cb0-4e8e-aee9-e582bd5e019f",
+    "state": "REFUSED",
+    "writable": true,
+    "mode": "auto",
+    "answer": "Could not.\n\nRun record: 1 change failed.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.ARGS_INVALID",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "Invalid arguments for file.write: OUTSIDE_PROJECT: ../outside.txt is outside the project folder",
+      "auditDigest": "a037c835330d3feff06796d18b7d8e7b428b5b445c872037092a930a1d63c246"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "../outside.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-5"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.ARGS_INVALID",
+     "ruleVersion": 0,
+     "label": "../outside.txt",
+     "reason": "Invalid arguments for file.write: OUTSIDE_PROJECT: ../outside.txt is outside the project folder",
+     "callId": "202c2d82-1bbd-40c0-8c9d-94f19f44d3bc",
+     "path": "../outside.txt"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "Could not.\n"
+    }
+   ]
+  },
+  "cancelled": {
+   "status": 200,
+   "body": {
+    "runId": "8bbf3c86-b9cc-4266-a897-09d16157e11d",
+    "state": "CANCELLED",
+    "writable": true,
+    "mode": "ask",
+    "answer": null,
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "cancelled",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.PERSON_DECLINED",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "the run was cancelled before an answer, counted as no (ask before changes; cancelled)",
+      "auditDigest": "94ce9bdcbdb09f4726c01280b7349cb0455f5fdd7614a2df1c63fe038b803ebd"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "c.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 1,
+     "completionTokens": 1,
+     "totalTokens": 2
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-6"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "4021ee50-a717-4bc7-806e-a649473372c6",
+     "askId": "4021ee50-a717-4bc7-806e-a649473372c6",
+     "tool": "file.write",
+     "label": "c.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "c"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "c.txt",
+      "content": "c\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.PERSON_DECLINED",
+     "ruleVersion": 0,
+     "label": "c.txt",
+     "reason": "the run was cancelled before an answer, counted as no (ask before changes; cancelled)",
+     "callId": "c2a75445-8eff-41ef-9a95-151b444f48ca",
+     "path": "c.txt",
+     "askId": "4021ee50-a717-4bc7-806e-a649473372c6"
+    }
+   ]
+  },
+  "front_cannot": {
+   "status": 200,
+   "body": {
+    "runId": "948f13a9-3295-4368-8890-d0c43689e991",
+    "state": "REFUSED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "Not found among the 28 tools this harness lists, by the needs the AI wrote for: \"connect the mail and reply\" (scored on this message alone).\nChecked: web yes; 0 MCP tools (0 trusted); ACP agents installed: opencode, claude, codex, antigravity; 43 cloud connectors (not verified connected).\nMissing: mail_read (outside, read)\nMissing: mail_send (outside, write)\nNearest:\n  Gmail connector (Qvrone cloud workspace, not verified connected): 6 read tools; write: create_draft\n  Zoho (CRM, Books, Invoice, Inventory, Mail) connector (Qvrone cloud workspace, not verified connected): 3 read tools; write: ZohoCRM_createLeadsRecords, ZohoCRM_updateLeadsRecord, ZohoBooks_create_invoice, ZohoBooks_remind_customer_for_invoice_payment, ZohoBooks_generate_invoice_payment_link\n  scarloop mcp add <name> <command...>, trust each tool, then restart\nI did nothing. Send the same message again within 10 minutes to run it anyway.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": {
+     "readBack": "needs: mail_read (outside, read, account yes), mail_send (outside, write, account yes)",
+     "status": "not_proven",
+     "because": [
+      "mail_read: not found among the tools this harness lists",
+      "mail_send: not found among the tools this harness lists"
+     ],
+     "revisions": 0,
+     "usedKept": []
+    },
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": null,
+    "runOutcome": null,
+    "error": null,
+    "toolCalls": [],
+    "world": {
+     "steps": [],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 0
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 399000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": null,
+    "usage": {
+     "promptTokens": 700,
+     "completionTokens": 300,
+     "totalTokens": 1000
+    },
+    "front": {
+     "verdict": "cannot",
+     "why": null,
+     "kind": "work",
+     "goal": {
+      "v": 1,
+      "kind": "work",
+      "summary": "connect the mail and reply",
+      "needs": [
+       {
+        "facet": "mail_read",
+        "why": "the request needs it",
+        "reach": "outside",
+        "effect": "read",
+        "account": true,
+        "by": []
+       },
+       {
+        "facet": "mail_send",
+        "why": "the request needs it",
+        "reach": "outside",
+        "effect": "write",
+        "account": true,
+        "by": []
+       }
+      ],
+      "success": [
+       "the mail is connected"
+      ]
+     },
+     "blocked": [
+      "mail_read",
+      "mail_send"
+     ],
+     "unavailable": [],
+     "unverified": [],
+     "unknownIds": [],
+     "mismatch": [],
+     "unclassified": [],
+     "checked": {
+      "web": true,
+      "tools": 28,
+      "mcp": 0,
+      "trusted": 0,
+      "off": 0,
+      "acp": [
+       "opencode",
+       "claude",
+       "codex",
+       "antigravity"
+      ],
+      "connectors": 43
+     },
+     "ctx": false,
+     "estimated": false,
+     "provider": {
+      "name": "scripted",
+      "model": "scripted"
+     },
+     "chainInfo": {
+      "rule": "C-all-blocked",
+      "clauses": 39,
+      "us": 6.6403330000002825
+     },
+     "providerCalls": 1,
+     "doorMs": 19,
+     "line": null
+    },
+    "keptAwake": false,
+    "answeredBy": "scripted/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-7"
+    },
+    {
+     "type": "stage",
+     "name": "door"
+    },
+    {
+     "type": "text",
+     "delta": "Not found among the 28 tools this harness lists, by the needs the AI wrote for: \"connect the mail and reply\" (scored on this message alone).\n"
+    },
+    {
+     "type": "text",
+     "delta": "Checked: web yes; 0 MCP tools (0 trusted); ACP agents installed: opencode, claude, codex, antigravity; 43 cloud connectors (not verified connected).\n"
+    },
+    {
+     "type": "text",
+     "delta": "Missing: mail_read (outside, read)\n"
+    },
+    {
+     "type": "text",
+     "delta": "Missing: mail_send (outside, write)\n"
+    },
+    {
+     "type": "text",
+     "delta": "Nearest:\n"
+    },
+    {
+     "type": "text",
+     "delta": "  Gmail connector (Qvrone cloud workspace, not verified connected): 6 read tools; write: create_draft\n"
+    },
+    {
+     "type": "text",
+     "delta": "  Zoho (CRM, Books, Invoice, Inventory, Mail) connector (Qvrone cloud workspace, not verified connected): 3 read tools; write: ZohoCRM_createLeadsRecords, ZohoCRM_updateLeadsRecord, ZohoBooks_create_invoice, ZohoBooks_remind_customer_for_invoice_payment, ZohoBooks_generate_invoice_payment_link\n"
+    },
+    {
+     "type": "text",
+     "delta": "  scarloop mcp add <name> <command...>, trust each tool, then restart\n"
+    },
+    {
+     "type": "text",
+     "delta": "I did nothing. Send the same message again within 10 minutes to run it anyway.\n"
+    }
+   ]
+  },
+  "stale_write": {
+   "status": 200,
+   "body": {
+    "runId": "7ed59fd4-db9b-4cee-8bd4-01be2e883efe",
+    "state": "REFUSED",
+    "writable": false,
+    "mode": "auto",
+    "answer": "done\n\nRun record: 1 change refused.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.SESSION_NOT_FRESH",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "your sign-in is not fresh, so nothing was written. Looking at files still works. If this computer is offline, writes work again by themselves when it is back; if it stays like this, run `scarloop login`.",
+      "auditDigest": "e8cd4e8e7ca2fd9af30542fe45de9e65c632f4c5b68b7947b2203b22e20b964c"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "a.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-8"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.SESSION_NOT_FRESH",
+     "ruleVersion": 0,
+     "label": "a.txt",
+     "reason": "your sign-in is not fresh, so nothing was written. Looking at files still works. If this computer is offline, writes work again by themselves when it is back; if it stays like this, run `scarloop login`.",
+     "callId": "377e5796-809f-4e34-a259-e1d2ecae33d5",
+     "path": "a.txt"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ]
+  },
+  "uncertain": {
+   "status": 200,
+   "body": {
+    "runId": "fba2dbb4-5d31-4738-8d39-b1319416d1a0",
+    "state": "UNCERTAIN",
+    "writable": true,
+    "mode": "auto",
+    "answer": "done\n\nRun record: 1 change not confirmed by read-back.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "unverified",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 1,
+     "notDone": 0
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "mcp__fx__send",
+      "state": "UNCERTAIN",
+      "ruleId": "local_mcp.trusted_mcp__fx__send",
+      "ruleVersion": 1,
+      "readbackDigest": null,
+      "reason": null,
+      "auditDigest": "c65f4cc125f0dd2a80872c3df75f547f5ca177508fbb35ef7cb66d5db54f0b5e"
+     }
+    ],
+    "world": {
+     "steps": [],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 0
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": {
+     "checked": true,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 3,
+     "completionTokens": 3,
+     "totalTokens": 6
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-9"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "step",
+     "tool": "mcp__fx__send",
+     "state": "PENDING",
+     "ruleId": "local_mcp.trusted_mcp__fx__send",
+     "ruleVersion": 1,
+     "label": null,
+     "reason": null,
+     "callId": "b0486124-764a-4fcf-b462-c0d35300f7a6"
+    },
+    {
+     "type": "step",
+     "tool": "mcp__fx__send",
+     "state": "UNCERTAIN",
+     "ruleId": "local_mcp.trusted_mcp__fx__send",
+     "ruleVersion": 1,
+     "label": null,
+     "reason": null,
+     "callId": "b0486124-764a-4fcf-b462-c0d35300f7a6"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 3
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ]
+  },
+  "limit_spend": {
+   "status": 200,
+   "body": {
+    "runId": "4f2e6a6f-5cd3-4cbd-a6e6-cb960be30817",
+    "state": "STOPPED",
+    "writable": true,
+    "mode": "auto",
+    "answer": null,
+    "stoppedBy": "the token limit",
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "max_spend",
+    "runOutcome": {
+     "state": "no_effects",
+     "effects": 0,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 0
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.read",
+      "state": "READ",
+      "ruleId": "tables.allow_rest",
+      "ruleVersion": 13,
+      "readbackDigest": null,
+      "reason": null,
+      "auditDigest": "cd3384fdab82d50442a237549890579a295d39653a14e42aac2a9b5bb90d38c0"
+     }
+    ],
+    "world": {
+     "steps": [],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 0
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 1,
+     "completionTokens": 1,
+     "totalTokens": 50000000
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-10"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "step",
+     "tool": "file.read",
+     "state": "READ",
+     "ruleId": "tables.allow_rest",
+     "ruleVersion": 13,
+     "label": "README.md",
+     "reason": null,
+     "callId": "86f0511f-7c12-496e-a50f-896f97429b90",
+     "path": "README.md"
+    }
+   ]
+  },
+  "audit_failed_run": {
+   "status": 503,
+   "body": {
+    "error": "the run audit could not be written; the harness refuses runs until restart"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-11"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    }
+   ]
+  },
+  "signed_out_run": {
+   "status": 200,
+   "body": {
+    "runId": "3b907946-d404-46c1-be26-07654c68ab47",
+    "state": "CANCELLED",
+    "writable": true,
+    "mode": "ask",
+    "answer": null,
+    "stoppedBy": "you are signed out, so nothing was written and this task is stopping. Run `scarloop login`, then start the task again.",
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "cancelled",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.SESSION_NOT_FRESH",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "you are signed out, so nothing was written and this task is stopping. Run `scarloop login`, then start the task again.",
+      "auditDigest": "ff6e874267dfc4c69150b1bd383c462b51150e195074cb27b17401cc8e309ce2"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "b.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 1,
+     "completionTokens": 1,
+     "totalTokens": 2
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-12"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "18ea39c7-bce1-40c7-b09b-482ee4f580c8",
+     "askId": "18ea39c7-bce1-40c7-b09b-482ee4f580c8",
+     "tool": "file.write",
+     "label": "b.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "b"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "b.txt",
+      "content": "b\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.SESSION_NOT_FRESH",
+     "ruleVersion": 0,
+     "label": "b.txt",
+     "reason": "you are signed out, so nothing was written and this task is stopping. Run `scarloop login`, then start the task again.",
+     "callId": "e83d7278-5fbc-43be-ab37-c57b267ef322",
+     "path": "b.txt",
+     "askId": "18ea39c7-bce1-40c7-b09b-482ee4f580c8"
+    }
+   ]
+  },
+  "asked_yes": {
+   "status": 200,
+   "body": {
+    "runId": "0322bb3e-228f-49fa-b14b-34a6f2b456f8",
+    "state": "VERIFIED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "done\n\nRun record: 1 change confirmed.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "verified",
+     "effects": 1,
+     "verified": 1,
+     "unverified": 0,
+     "notDone": 0
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "VERIFIED",
+      "ruleId": "local_files.allow_file_write",
+      "ruleVersion": 1,
+      "readbackDigest": "3bb2abb69ebb27fbfe63c7639624c6ec5e331b841a5bc8c3ebc10b9285e90877",
+      "reason": null,
+      "auditDigest": "58aeb32463656bf169dc50ed723524709dbfa8ecabfadf0f28b7f38ee96c8621"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "y.txt",
+       "state": "VERIFIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-13"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "6e6731eb-79f9-4a69-aec8-639752698f6f",
+     "askId": "6e6731eb-79f9-4a69-aec8-639752698f6f",
+     "tool": "file.write",
+     "label": "y.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "y"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "y.txt",
+      "content": "y\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "PENDING",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "y.txt",
+     "reason": null,
+     "callId": "971ee6bd-563b-4cfd-8fe7-d75c833fab19",
+     "path": "y.txt",
+     "askId": "6e6731eb-79f9-4a69-aec8-639752698f6f"
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "VERIFIED",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "y.txt",
+     "reason": null,
+     "callId": "971ee6bd-563b-4cfd-8fe7-d75c833fab19",
+     "path": "y.txt",
+     "askId": "6e6731eb-79f9-4a69-aec8-639752698f6f",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "y"
+       }
+      ],
+      "more": 0
+     }
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ],
+   "landed": true
+  },
+  "asked_client_error": {
+   "status": 200,
+   "body": {
+    "runId": "543eb704-0f07-4b44-a26a-b357e7f1cd1d",
+    "state": "REFUSED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "done\n\nRun record: 1 change refused.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.PERSON_DECLINED",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "the client could not ask the person, counted as no (ask before changes; client_error)",
+      "auditDigest": "cb0aeea55e0d46d675e8b5c17d8d007076bb7b1864539a2f8c26023e97cfefc5"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "e.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-14"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "160c7d75-8c9b-4f7d-9a84-d3b7a241c01d",
+     "askId": "160c7d75-8c9b-4f7d-9a84-d3b7a241c01d",
+     "tool": "file.write",
+     "label": "e.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "e"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "e.txt",
+      "content": "e\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.PERSON_DECLINED",
+     "ruleVersion": 0,
+     "label": "e.txt",
+     "reason": "the client could not ask the person, counted as no (ask before changes; client_error)",
+     "callId": "3d014278-6449-4fb5-87d5-c07a9034073c",
+     "path": "e.txt",
+     "askId": "160c7d75-8c9b-4f7d-9a84-d3b7a241c01d"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ],
+   "landed": false
+  },
+  "asked_timeout": {
+   "status": 200,
+   "body": {
+    "runId": "1ab429ac-0f1b-4d42-97f7-51d92cc63035",
+    "state": "REFUSED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "done\n\nRun record: 1 change refused.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.PERSON_DECLINED",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "no answer in time, counted as no (ask before changes; no_answer)",
+      "auditDigest": "d2c14e51b5716c89588377cf7aee53a283aa34dca2fd403c49f154c16163bb8b"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "t.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-15"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "22772d39-3f52-4c4c-9ef0-d00f542d82eb",
+     "askId": "22772d39-3f52-4c4c-9ef0-d00f542d82eb",
+     "tool": "file.write",
+     "label": "t.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "t"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "t.txt",
+      "content": "t\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.PERSON_DECLINED",
+     "ruleVersion": 0,
+     "label": "t.txt",
+     "reason": "no answer in time, counted as no (ask before changes; no_answer)",
+     "callId": "c8e4c4d0-e5d4-4721-9820-d73577d7e02a",
+     "path": "t.txt",
+     "askId": "22772d39-3f52-4c4c-9ef0-d00f542d82eb"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ],
+   "landed": false
+  },
+  "asked_two": {
+   "status": 200,
+   "body": {
+    "runId": "fd75be50-9fda-4726-bef6-4666d36fce10",
+    "state": "VERIFIED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "done\n\nRun record: 2 changes confirmed.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "verified",
+     "effects": 2,
+     "verified": 2,
+     "unverified": 0,
+     "notDone": 0
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "VERIFIED",
+      "ruleId": "local_files.allow_file_write",
+      "ruleVersion": 1,
+      "readbackDigest": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "reason": null,
+      "auditDigest": "f1ce73fe600dfde39d9a22a8bfbbb73cceca3696b0a7e38dfd7845d9bd8bff2b"
+     },
+     {
+      "tool": "file.write",
+      "state": "VERIFIED",
+      "ruleId": "local_files.allow_file_write",
+      "ruleVersion": 1,
+      "readbackDigest": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "reason": null,
+      "auditDigest": "0dc6cf18b40cab9f72da8328dc69c321782f00ccac1b3b46422a0015298cab1a"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "one.txt",
+       "state": "VERIFIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      },
+      {
+       "tool": "file.write",
+       "label": "two.txt",
+       "state": "VERIFIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 2
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 0,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-16"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "1ea50037-653f-4e45-949c-2863faaedd8d",
+     "askId": "1ea50037-653f-4e45-949c-2863faaedd8d",
+     "tool": "file.write",
+     "label": "one.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "1"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "one.txt",
+      "content": "1\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "PENDING",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "one.txt",
+     "reason": null,
+     "callId": "21ec18ab-28a8-44cb-bee9-2e351613aa69",
+     "path": "one.txt",
+     "askId": "1ea50037-653f-4e45-949c-2863faaedd8d"
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "VERIFIED",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "one.txt",
+     "reason": null,
+     "callId": "21ec18ab-28a8-44cb-bee9-2e351613aa69",
+     "path": "one.txt",
+     "askId": "1ea50037-653f-4e45-949c-2863faaedd8d",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "1"
+       }
+      ],
+      "more": 0
+     }
+    },
+    {
+     "type": "ask",
+     "id": "d081d527-45a1-4072-9aca-46b073e1d4a6",
+     "askId": "d081d527-45a1-4072-9aca-46b073e1d4a6",
+     "tool": "file.write",
+     "label": "two.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "2"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "two.txt",
+      "content": "2\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "PENDING",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "two.txt",
+     "reason": null,
+     "callId": "774522e5-789a-423e-b1c0-485dc42e0d2e",
+     "path": "two.txt",
+     "askId": "d081d527-45a1-4072-9aca-46b073e1d4a6"
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "VERIFIED",
+     "ruleId": "local_files.allow_file_write",
+     "ruleVersion": 1,
+     "label": "two.txt",
+     "reason": null,
+     "callId": "774522e5-789a-423e-b1c0-485dc42e0d2e",
+     "path": "two.txt",
+     "askId": "d081d527-45a1-4072-9aca-46b073e1d4a6",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "2"
+       }
+      ],
+      "more": 0
+     }
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ],
+   "landed": {
+    "one.txt": true,
+    "two.txt": true
+   }
+  },
+  "asked_secret": {
+   "status": 200,
+   "body": {
+    "runId": "3853dd7e-413f-474d-bb19-083a3cada7f2",
+    "state": "REFUSED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "done\n\nRun record: 1 change refused.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.GUARD_OUTBOUND_SECRET",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "GUARD_OUTBOUND_SECRET: bearer_token@$.content[15,46) text (rule redact.bearer_token), bearer_token@$json[42,73) json (rule redact.bearer_token); file.write was not sent.",
+      "auditDigest": "cb7b9017c0750071b38b2b88a6f196f9cbcfcda3993a1c82b390d904c4c720cf"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "s.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-17"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.GUARD_OUTBOUND_SECRET",
+     "ruleVersion": 0,
+     "label": "s.txt",
+     "reason": "GUARD_OUTBOUND_SECRET: bearer_token@$.content[15,46) text (rule redact.bearer_token), bearer_token@$json[42,73) json (rule redact.bearer_token); file.write was not sent.",
+     "callId": "a161d6e3-fc1c-4c0c-ba3e-e5523e56fa72",
+     "path": "s.txt"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ],
+   "landed": false
+  },
+  "asked_yes_after_stale": {
+   "status": 200,
+   "body": {
+    "runId": "252133d6-970b-42d4-82c6-49ff6ba8980e",
+    "state": "REFUSED",
+    "writable": true,
+    "mode": "ask",
+    "answer": "done\n\nRun record: 1 change refused.",
+    "stoppedBy": null,
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "completed",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.SESSION_NOT_FRESH",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "your sign-in is not fresh, so nothing was written. Looking at files still works. If this computer is offline, writes work again by themselves when it is back; if it stays like this, run `scarloop login`.",
+      "auditDigest": "7297d96e86eb42c950747e02fc16da89846a93fa8f6aeb85466fff7eb08bb5a8"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "st.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 2,
+     "completionTokens": 2,
+     "totalTokens": 4
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-18"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "2409e5c4-c3b8-45a3-b49b-5bdf905ea78f",
+     "askId": "2409e5c4-c3b8-45a3-b49b-5bdf905ea78f",
+     "tool": "file.write",
+     "label": "st.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "st"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "st.txt",
+      "content": "st\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.SESSION_NOT_FRESH",
+     "ruleVersion": 0,
+     "label": "st.txt",
+     "reason": "your sign-in is not fresh, so nothing was written. Looking at files still works. If this computer is offline, writes work again by themselves when it is back; if it stays like this, run `scarloop login`.",
+     "callId": "4dc8d58a-8ac0-413b-a3d8-a1af1e8e6a48",
+     "path": "st.txt",
+     "askId": "2409e5c4-c3b8-45a3-b49b-5bdf905ea78f"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 2
+    },
+    {
+     "type": "text",
+     "delta": "done\n"
+    }
+   ],
+   "stateAtAnswer": "STALE",
+   "landed": false
+  },
+  "asked_yes_after_signed_out": {
+   "status": 200,
+   "body": {
+    "runId": "53ea9dde-4cfa-4a8f-852b-d2360c4f1427",
+    "state": "CANCELLED",
+    "writable": true,
+    "mode": "ask",
+    "answer": null,
+    "stoppedBy": "you are signed out, so nothing was written and this task is stopping. Run `scarloop login`, then start the task again.",
+    "obligations": [],
+    "goal": null,
+    "rules": null,
+    "tools": null,
+    "quietCommands": 0,
+    "endReason": "cancelled",
+    "runOutcome": {
+     "state": "not_done",
+     "effects": 1,
+     "verified": 0,
+     "unverified": 0,
+     "notDone": 1
+    },
+    "error": null,
+    "toolCalls": [
+     {
+      "tool": "file.write",
+      "state": "DENIED",
+      "ruleId": "gateway.SESSION_NOT_FRESH",
+      "ruleVersion": 0,
+      "readbackDigest": null,
+      "reason": "you are signed out, so nothing was written and this task is stopping. Run `scarloop login`, then start the task again.",
+      "auditDigest": "5ca3117e03ecfac8b255b022d111efd4422a2d37ce300eea911d1fb6363e6966"
+     }
+    ],
+    "world": {
+     "steps": [
+      {
+       "tool": "file.write",
+       "label": "so.txt",
+       "state": "DENIED",
+       "predicted": false,
+       "confidence": null,
+       "confident": false,
+       "matched": null,
+       "mismatches": []
+      }
+     ],
+     "predicted": 0,
+     "confident": 0,
+     "matched": 0,
+     "lowConfidence": 0,
+     "unpredicted": 1
+    },
+    "model": "deepseekv4.1-flash-1017",
+    "budget": {
+     "maxTokens": 400000
+    },
+    "instructions": [],
+    "instructionNotes": [],
+    "instructionsWalk": "on",
+    "instructionsRule": "read through the gate and quoted into the task as data",
+    "instructionsOwn": null,
+    "agentFiles": {
+     "switch": "on",
+     "offered": [],
+     "notOffered": [],
+     "problems": [],
+     "used": []
+    },
+    "skills": {
+     "instructions": [],
+     "tools": [],
+     "problems": []
+    },
+    "refusedIntents": 1,
+    "readCheck": {
+     "checked": false,
+     "unfounded": 0,
+     "missing": 0
+    },
+    "usage": {
+     "promptTokens": 1,
+     "completionTokens": 1,
+     "totalTokens": 2
+    },
+    "keptAwake": false,
+    "answeredBy": "s/deepseekv4.1-flash-1017"
+   },
+   "events": [
+    {
+     "type": "run",
+     "cancelToken": "fixture-cancel-token-19"
+    },
+    {
+     "type": "stage",
+     "name": "model",
+     "round": 1
+    },
+    {
+     "type": "ask",
+     "id": "13b21657-129c-4a3d-847f-1ed1d7f33647",
+     "askId": "13b21657-129c-4a3d-847f-1ed1d7f33647",
+     "tool": "file.write",
+     "label": "so.txt",
+     "diff": {
+      "created": true,
+      "added": 1,
+      "removed": 0,
+      "rows": [
+       {
+        "kind": "+",
+        "n": 1,
+        "text": "so"
+       }
+      ],
+      "more": 0
+     },
+     "rule": "ask_or_act.ask_rest@1",
+     "args": {
+      "path": "so.txt",
+      "content": "so\n",
+      "workspaceId": "11111111-1111-4111-8111-111111111111",
+      "workspace_id": "11111111-1111-4111-8111-111111111111"
+     }
+    },
+    {
+     "type": "step",
+     "tool": "file.write",
+     "state": "DENIED",
+     "ruleId": "gateway.SESSION_NOT_FRESH",
+     "ruleVersion": 0,
+     "label": "so.txt",
+     "reason": "you are signed out, so nothing was written and this task is stopping. Run `scarloop login`, then start the task again.",
+     "callId": "924dce6c-6ab3-42a9-92d4-7194a2acdcf1",
+     "path": "so.txt",
+     "askId": "13b21657-129c-4a3d-847f-1ed1d7f33647"
+    }
+   ],
+   "landed": false
+  }
+ },
+ "health": {
+  "READY": {
+   "status": 200,
+   "body": {
+    "state": "READY",
+    "deviceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "workspaceId": "11111111-1111-4111-8111-111111111111",
+    "lastHeartbeatOkAt": 1000000,
+    "keys": {
+     "SARVAM_API_KEY": false,
+     "ANTHROPIC_API_KEY": false,
+     "OPENAI_COMPAT_API_KEY": false
+    },
+    "pid": 23351,
+    "startedAt": 1000000,
+    "inFlight": 0,
+    "sessions": {
+     "running": 0,
+     "idle": 0
+    },
+    "assignedWork": {
+     "on": false,
+     "busy": false
+    },
+    "jobs": []
+   }
+  },
+  "STALE": {
+   "status": 200,
+   "body": {
+    "state": "STALE",
+    "deviceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "workspaceId": "11111111-1111-4111-8111-111111111111",
+    "lastHeartbeatOkAt": 1000000,
+    "keys": {
+     "SARVAM_API_KEY": false,
+     "ANTHROPIC_API_KEY": false,
+     "OPENAI_COMPAT_API_KEY": false
+    },
+    "pid": 23351,
+    "startedAt": 1000000,
+    "inFlight": 0,
+    "sessions": {
+     "running": 0,
+     "idle": 0
+    },
+    "assignedWork": {
+     "on": false,
+     "busy": false
+    },
+    "jobs": []
+   }
+  },
+  "AUDIT_FAILED": {
+   "status": 200,
+   "body": {
+    "state": "AUDIT_FAILED",
+    "deviceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "workspaceId": "11111111-1111-4111-8111-111111111111",
+    "lastHeartbeatOkAt": 1000000,
+    "keys": {
+     "SARVAM_API_KEY": false,
+     "ANTHROPIC_API_KEY": false,
+     "OPENAI_COMPAT_API_KEY": false
+    },
+    "pid": 23351,
+    "startedAt": 1000000,
+    "inFlight": 0,
+    "sessions": {
+     "running": 0,
+     "idle": 0
+    },
+    "assignedWork": {
+     "on": false,
+     "busy": false
+    },
+    "jobs": []
+   }
+  },
+  "SIGNED_OUT": {
+   "status": 200,
+   "body": {
+    "state": "SIGNED_OUT",
+    "deviceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "workspaceId": "11111111-1111-4111-8111-111111111111",
+    "lastHeartbeatOkAt": 1000000,
+    "keys": {
+     "SARVAM_API_KEY": false,
+     "ANTHROPIC_API_KEY": false,
+     "OPENAI_COMPAT_API_KEY": false
+    },
+    "pid": 23351,
+    "startedAt": 1000000,
+    "inFlight": 1,
+    "sessions": {
+     "running": 0,
+     "idle": 0
+    },
+    "assignedWork": {
+     "on": false,
+     "busy": false
+    },
+    "jobs": []
+   }
+  },
+  "STALE_AT_ASK": {
+   "status": 200,
+   "body": {
+    "state": "STALE",
+    "deviceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "workspaceId": "11111111-1111-4111-8111-111111111111",
+    "lastHeartbeatOkAt": 1000000,
+    "keys": {
+     "SARVAM_API_KEY": false,
+     "ANTHROPIC_API_KEY": false,
+     "OPENAI_COMPAT_API_KEY": false
+    },
+    "pid": 23351,
+    "startedAt": 1000000,
+    "inFlight": 1,
+    "sessions": {
+     "running": 0,
+     "idle": 0
+    },
+    "assignedWork": {
+     "on": false,
+     "busy": false
+    },
+    "jobs": []
+   }
+  },
+  "SIGNED_OUT_AT_ASK": {
+   "status": 200,
+   "body": {
+    "state": "SIGNED_OUT",
+    "deviceId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "workspaceId": "11111111-1111-4111-8111-111111111111",
+    "lastHeartbeatOkAt": 1000000,
+    "keys": {
+     "SARVAM_API_KEY": false,
+     "ANTHROPIC_API_KEY": false,
+     "OPENAI_COMPAT_API_KEY": false
+    },
+    "pid": 23351,
+    "startedAt": 1000000,
+    "inFlight": 1,
+    "sessions": {
+     "running": 0,
+     "idle": 0
+    },
+    "assignedWork": {
+     "on": false,
+     "busy": false
+    },
+    "jobs": []
+   }
+  }
+ }
+}

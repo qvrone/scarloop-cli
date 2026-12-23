@@ -1,0 +1,195 @@
+{
+  "sources": [
+    {
+      "id": "S.googlemlops",
+      "title": "Google Cloud Architecture Center — MLOps: Continuous delivery and automation pipelines in machine learning",
+      "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+      "fetched_on": "2026-11-18",
+      "file": "S.googlemlops.txt",
+      "sha256": "bc6e32e22eafd4da37c5b38f809081720989d25df2b8e63969a1f3c8120f1d26",
+      "short": "Google MLOps"
+    },
+    {
+      "id": "S.mltestscore",
+      "title": "Breck, Cai, Nielsen, Salib, Sculley — The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction (IEEE Big Data 2017)",
+      "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4156.pdf",
+      "fetched_on": "2026-11-18",
+      "file": "S.mltestscore.txt",
+      "sha256": "878a2dc0a8069992c8f3023ccace47fb124e31fd0013b67c5b3d05b0923c4eb4",
+      "short": "ML Test Score"
+    },
+    {
+      "id": "S.crispdm",
+      "title": "Chapman et al. — CRISP-DM 1.0: Step-by-step data mining guide (2000)",
+      "url": "https://www.kde.cs.uni-kassel.de/wp-content/uploads/lehre/ws2012-13/kdd/files/CRISPWP-0800.pdf",
+      "fetched_on": "2026-11-18",
+      "file": "S.crispdm.txt",
+      "sha256": "656dbcd5a2dafa676e76b724d8a2932717b7af9fb042d42c3d630ce3854f947c",
+      "short": "CRISP-DM"
+    },
+    {
+      "id": "S.anthropicevals",
+      "title": "Anthropic Claude Docs — Define your success criteria / Build evaluations (Develop test cases)",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "fetched_on": "2026-11-18",
+      "file": "S.anthropicevals.txt",
+      "sha256": "6987626f01f78b358cf396f53fce5f86d2d2c8c0c8d56ea677679f063dbb5c99",
+      "short": "Anthropic evals"
+    },
+    {
+      "id": "S.openaievals",
+      "title": "OpenAI Platform Docs — Working with evals / Evaluation best practices",
+      "url": "https://platform.openai.com/docs/guides/evals",
+      "fetched_on": "2026-11-18",
+      "file": "S.openaievals.txt",
+      "sha256": "e6fd257310b9561c536231371b2eec5ffdeb0e95a78fa5a161d9765c9b50136c",
+      "short": "OpenAI evals"
+    },
+    {
+      "id": "S.ss.access",
+      "short": "NIST SP 800-53 Rev 5.2.0",
+      "title": "NIST SP 800-53 Rev 5.2.0",
+      "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.access.txt",
+      "sha256": "ece6c1ab57b31463aa5d13a2a87111777b71ee9456ed2af1aad5e7900c445687",
+      "attribution": "Source: NIST SP 800-53 Rev. 5.2.0, Security and Privacy Controls for Information Systems and Organizations, OSCAL catalog (usnistgov/oscal-content at commit f0de6d8d8c059d374f15e0ae07508d82e370fc1d), controls AC-2, AC-3, AC-6, IA-2, IA-5, IA-8. Dedicated to the public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Republished courtesy of the National Institute of Standards and Technology. Changes: text extracted, selected controls only.",
+      "licence": "CC0-1.0"
+    },
+    {
+      "id": "S.ss.isolation",
+      "short": "PostgreSQL 19 documentation",
+      "title": "5.10. Row Security Policies",
+      "url": "https://www.postgresql.org/docs/19/ddl-rowsecurity.html",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.isolation.txt",
+      "sha256": "39e569518b2f72f2539b7600b280c6cbb57bf5d77ef45d0948d32e405d63d7f2",
+      "attribution": "Source: PostgreSQL 19 documentation, \"Row Security Policies\" (https://www.postgresql.org/docs/19/ddl-rowsecurity.html), the PostgreSQL Global Development Group, under the PostgreSQL Licence; the notice it asks for is kept in notices/postgresql-LICENSE.txt. Changes: text extracted.",
+      "licence": "PostgreSQL",
+      "notice_file": "notices/postgresql-LICENSE.txt"
+    },
+    {
+      "id": "S.ss.ai",
+      "short": "Google Cloud Architecture Framework",
+      "title": "AI and ML perspective: Security",
+      "url": "https://cloud.google.com/architecture/framework/perspectives/ai-ml/security",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.ai.txt",
+      "sha256": "a83d7ee186d5a023e210fdaf887cd1d1f835981494af4c97f4312a4847a2efa2",
+      "attribution": "Portions of this page are reproduced from work created and shared by Google and used according to terms described in the Creative Commons 4.0 Attribution License. Source: Google Cloud Architecture Framework, \"AI and ML perspective: Security\" (https://cloud.google.com/architecture/framework/perspectives/ai-ml/security), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: text extracted, selected sections only, list lead-ins joined to their items. Google has not reviewed or endorsed this use.",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "S.ss.cicd",
+      "short": "GitHub Docs",
+      "title": "Secure use reference",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.cicd.txt",
+      "sha256": "dc97447d4c32df816e9e568438dc8cbb986ea07e6a5d9e61bc2db3ddba02fb23",
+      "attribution": "Source: GitHub Docs, \"Secure use reference\" (https://docs.github.com/en/actions/reference/security/secure-use; licensed copy: github/docs content/actions/reference/security/secure-use.md at commit fa03f00dcd9fdcb13e6964774118b2d4df4dba95), by GitHub, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: text extracted, selected sections only, list lead-ins joined to their items. GitHub has not reviewed or endorsed this use.",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "S.ss.iac",
+      "short": "Google Cloud Architecture Framework",
+      "title": "Automate and manage change",
+      "url": "https://cloud.google.com/architecture/framework/operational-excellence/automate-and-manage-change",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.iac.txt",
+      "sha256": "0ae1cf36ce7fa8097e63720494d274d3609935cb28117a2abcc7799558590423",
+      "attribution": "Portions of this page are reproduced from work created and shared by Google and used according to terms described in the Creative Commons 4.0 Attribution License. Source: Google Cloud Architecture Framework, \"Automate and manage change\" (https://cloud.google.com/architecture/framework/operational-excellence/automate-and-manage-change), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: text extracted, selected sections only, list lead-ins joined to their items. Google has not reviewed or endorsed this use.",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "S.ss.telemetry",
+      "short": "OpenTelemetry documentation",
+      "title": "Observability primer",
+      "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.telemetry.txt",
+      "sha256": "33c9ff7fc2b777c48ac275679aaa58dd72931e8d63483a31cc84fe91508fa9d6",
+      "attribution": "Source: OpenTelemetry documentation, \"Observability primer\" (https://opentelemetry.io/docs/concepts/observability-primer/), by the OpenTelemetry Authors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: text extracted, selected sections only, list lead-ins joined to their items. The OpenTelemetry project has not reviewed or endorsed this use.",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "S.ss.readiness",
+      "short": "Google Cloud Architecture Framework",
+      "title": "Ensure operational readiness and performance using CloudOps",
+      "url": "https://cloud.google.com/architecture/framework/operational-excellence/operational-readiness-and-performance-using-cloudops",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.readiness.txt",
+      "sha256": "5956b5303628ea4a040874aba3f8dc7f9e3ebf4d6f737e49a346ecb633273b10",
+      "attribution": "Portions of this page are reproduced from work created and shared by Google and used according to terms described in the Creative Commons 4.0 Attribution License. Source: Google Cloud Architecture Framework, \"Ensure operational readiness and performance using CloudOps\" (https://cloud.google.com/architecture/framework/operational-excellence/operational-readiness-and-performance-using-cloudops), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: text extracted, selected sections only, list lead-ins joined to their items. Google has not reviewed or endorsed this use.",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "S.ss.cost",
+      "short": "Google Cloud Architecture Framework",
+      "title": "Foster a culture of cost awareness",
+      "url": "https://cloud.google.com/architecture/framework/cost-optimization/foster-culture-cost-awareness",
+      "fetched_on": "2026-11-24",
+      "file": "S.ss.cost.txt",
+      "sha256": "09b059f5ad4a37f4e37863fc8e89255e1f431ccf0dd8cb7ebbd44ed732ee18d5",
+      "attribution": "Portions of this page are reproduced from work created and shared by Google and used according to terms described in the Creative Commons 4.0 Attribution License. Source: Google Cloud Architecture Framework, \"Foster a culture of cost awareness\" (https://cloud.google.com/architecture/framework/cost-optimization/foster-culture-cost-awareness), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: text extracted, selected sections only, list lead-ins joined to their items. Google has not reviewed or endorsed this use.",
+      "licence": "CC-BY-4.0"
+    },
+    {
+      "id": "S.gsm.discovery",
+      "short": "GOV.UK Service Manual",
+      "title": "How the discovery phase works",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+      "fetched_on": "2026-11-24",
+      "file": "S.gsm.discovery.txt",
+      "sha256": "a19e51c7d96ee72f101b55e32a3d848018cc906f2cdf5272742c0abe2d29c577",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+    },
+    {
+      "id": "S.gsm.alpha",
+      "short": "GOV.UK Service Manual",
+      "title": "How the alpha phase works",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works",
+      "fetched_on": "2026-11-24",
+      "file": "S.gsm.alpha.txt",
+      "sha256": "86f0fd20df1596f65af01e93da711b9e79d0e6298281bb0a9f8c485d34c57361",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+    },
+    {
+      "id": "S.gsm.beta",
+      "short": "GOV.UK Service Manual",
+      "title": "How the beta phase works",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works",
+      "fetched_on": "2026-11-24",
+      "file": "S.gsm.beta.txt",
+      "sha256": "92a81d8b0451584b151ccf08ab631c87b491d6738a15f185d558e3b338e3ae8f",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+    },
+    {
+      "id": "S.gsm.live",
+      "short": "GOV.UK Service Manual",
+      "title": "How the live phase works",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works",
+      "fetched_on": "2026-11-24",
+      "file": "S.gsm.live.txt",
+      "sha256": "eea95c036de858352b6479fb3bb0996dd87d15a2455af1192d8a3bc05449af7c",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
+    }
+  ],
+  "pending": [
+    {
+      "id": "llm.review",
+      "kind": "llm-app",
+      "reason": "The fetched Anthropic and OpenAI evaluation guides cover defining success criteria, developing test cases, grading, and prompt iteration, but do not define a standalone pre-release privacy/safety review phase with an exit check."
+    },
+    {
+      "id": "llm.release",
+      "kind": "llm-app",
+      "reason": "The fetched Anthropic evaluation guide mentions 'Ship polished prompt' only as the final bullet of the prompt engineering cycle without deployment, rollout, or rollback milestone checks."
+    },
+    {
+      "id": "llm.monitor",
+      "kind": "llm-app",
+      "reason": "Neither the fetched Anthropic evaluation guide nor the OpenAI evals guide provides production monitoring checks or drift criteria for live LLM traffic."
+    }
+  ]
+}

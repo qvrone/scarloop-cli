@@ -1,0 +1,20 @@
+# Cargo workspace root. One lockfile, one target dir for every Rust crate.
+#
+# Members today on this branch: scarloop-index, scarloop-sandbox, scarloop-logic (the Datalog crate, added 2026-11-11: it had
+# been merged without this line, so its addon could not build and reach.spec failed). Later members (not yet built):
+# scarloop-swarm-core, scarloop-mission, scarloop-supervisor, scarloop-verify.
+[workspace]
+resolver = "2"
+members = ["crates/scarloop-index", "crates/scarloop-sandbox", "crates/scarloop-logic"]
+
+# Profiles are only honoured at the workspace root, so they moved here from the
+# member manifests. scarloop-index had lto + codegen-units=1 (heavy on an 8 GB Mac);
+# scarloop-sandbox had strip=true. lto is workspace-wide and cannot be set per
+# package, so scarloop-sandbox now also builds with LTO (behaviour unchanged);
+# strip stays per package so the napi addon keeps its symbols as before.
+[profile.release]
+lto = true
+codegen-units = 1
+
+[profile.release.package.scarloop-sandbox]
+strip = true

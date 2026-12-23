@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "name": "limit-patterns.v1",
+  "source": "A22 draft 10, 3.10.1 (f): the DESIGN example patterns; whole tokens, case-insensitive, never a model",
+  "verified": "no real message of claude or agy has been seen yet (UNVERIFIED)",
+  "patterns": [
+    {"id": "usage_limit", "regex": "\\busage limit\\b"},
+    {"id": "rate_limit", "regex": "\\brate limit\\b[\\s\\S]{0,20}?\\b(?:reached|exceeded|hit)\\b"},
+    {"id": "quota", "regex": "\\bquota\\b[\\s\\S]{0,20}?\\b(?:exceeded|exhausted)\\b|\\b(?:exceeded|exhausted)\\b[\\s\\S]{0,20}?\\bquota\\b"},
+    {"id": "limit_will_reset", "regex": "\\blimit will reset\\b"},
+    {"id": "resource_exhausted", "regex": "\\bRESOURCE_EXHAUSTED\\b"},
+    {"id": "http_429", "regex": "\\b(?:error|status|code|too many requests)\\b[\\s\\S]{0,20}?\\b429\\b|\\b429\\b[\\s\\S]{0,20}?\\b(?:error|status|code|too many requests)\\b"}
+  ]
+}

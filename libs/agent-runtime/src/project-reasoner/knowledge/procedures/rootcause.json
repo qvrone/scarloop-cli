@@ -1,0 +1,847 @@
+{
+ "kind": "rootcause",
+ "kindRank": 5,
+ "scale": "procedure",
+ "covers": "fix a bug whose cause is unclear: reproduce, list causes, isolate one, fix, prove",
+ "check_def": {
+  "rc.c.red": {
+   "behaviour": "a test that exercises the symptom fails before the source changes",
+   "evidence_kind": "history",
+   "predicate": "test_fail_before_change"
+  },
+  "rc.c.hyps": {
+   "behaviour": "at least two different files or functions were read while forming hypotheses",
+   "evidence_kind": "datalog",
+   "goal": "read(F), read(G), F != G"
+  },
+  "rc.c.cause": {
+   "behaviour": "the file or function named as the cause was read",
+   "evidence_kind": "datalog",
+   "goal": "read(F)"
+  },
+  "rc.c.changed": {
+   "behaviour": "a source file (not a test) changed",
+   "evidence_kind": "datalog",
+   "goal": "changed(F)"
+  },
+  "rc.c.green": {
+   "behaviour": "the project's test command exits 0 after the last change",
+   "evidence_kind": "datalog",
+   "goal": "ran(C, 0), repo_test_cmd(C)"
+  },
+  "rc.c.noleak": {
+   "behaviour": "the diff holds no key, token or .env pattern",
+   "evidence_kind": "probe",
+   "predicate": "secret_scan"
+  }
+ },
+ "facts": [
+  {
+   "id": "rc.fact_key.1",
+   "rel": "fact_key",
+   "args": [
+    "symptom"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.2",
+   "rel": "fact_key",
+   "args": [
+    "test_cmd"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.3",
+   "rel": "fact_key",
+   "args": [
+    "rc_red_test"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.4",
+   "rel": "fact_key",
+   "args": [
+    "rc_hyps"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.5",
+   "rel": "fact_key",
+   "args": [
+    "rc_cause"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.6",
+   "rel": "fact_key",
+   "args": [
+    "rc_patch"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.7",
+   "rel": "fact_key",
+   "args": [
+    "rc_green"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.8",
+   "rel": "fact_key",
+   "args": [
+    "handles_credentials"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.fact_key.9",
+   "rel": "fact_key",
+   "args": [
+    "cause_unclear"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.phase_of.1",
+   "rel": "phase_of",
+   "args": [
+    "rc.red",
+    "rootcause",
+    1
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.phase_of.2",
+   "rel": "phase_of",
+   "args": [
+    "rc.hypothesise",
+    "rootcause",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.phase_of.3",
+   "rel": "phase_of",
+   "args": [
+    "rc.isolate",
+    "rootcause",
+    3
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.phase_of.4",
+   "rel": "phase_of",
+   "args": [
+    "rc.fix",
+    "rootcause",
+    4
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.phase_of.5",
+   "rel": "phase_of",
+   "args": [
+    "rc.green",
+    "rootcause",
+    5
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.6",
+   "rel": "needs",
+   "args": [
+    "rc.red",
+    "symptom"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.7",
+   "rel": "needs",
+   "args": [
+    "rc.red",
+    "test_cmd"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.8",
+   "rel": "needs",
+   "args": [
+    "rc.hypothesise",
+    "rc_red_test"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.9",
+   "rel": "needs",
+   "args": [
+    "rc.isolate",
+    "rc_hyps"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.10",
+   "rel": "needs",
+   "args": [
+    "rc.fix",
+    "rc_cause"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.11",
+   "rel": "needs",
+   "args": [
+    "rc.fix",
+    "rc_red_test"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.12",
+   "rel": "needs",
+   "args": [
+    "rc.green",
+    "rc_patch"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.needs.13",
+   "rel": "needs",
+   "args": [
+    "rc.green",
+    "test_cmd"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.makes.14",
+   "rel": "makes",
+   "args": [
+    "rc.red",
+    "rc_red_test"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.makes.15",
+   "rel": "makes",
+   "args": [
+    "rc.hypothesise",
+    "rc_hyps"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.makes.16",
+   "rel": "makes",
+   "args": [
+    "rc.isolate",
+    "rc_cause"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.makes.17",
+   "rel": "makes",
+   "args": [
+    "rc.fix",
+    "rc_patch"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.makes.18",
+   "rel": "makes",
+   "args": [
+    "rc.green",
+    "rc_green"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.check.19",
+   "rel": "check",
+   "args": [
+    "rc.red",
+    "rc.c.red"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.check.20",
+   "rel": "check",
+   "args": [
+    "rc.hypothesise",
+    "rc.c.hyps"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.check.21",
+   "rel": "check",
+   "args": [
+    "rc.isolate",
+    "rc.c.cause"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.check.22",
+   "rel": "check",
+   "args": [
+    "rc.fix",
+    "rc.c.changed"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.check.23",
+   "rel": "check",
+   "args": [
+    "rc.green",
+    "rc.c.green"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.check.24",
+   "rel": "check",
+   "args": [
+    "rc.green",
+    "rc.c.noleak"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.check_when.25",
+   "rel": "check_when",
+   "args": [
+    "rc.c.noleak",
+    "handles_credentials"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.external.26",
+   "rel": "external",
+   "args": [
+    "symptom"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.external.27",
+   "rel": "external",
+   "args": [
+    "test_cmd"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.serves.28",
+   "rel": "serves",
+   "args": [
+    "rootcause",
+    "fix_bug"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.refines.29",
+   "rel": "refines",
+   "args": [
+    "rootcause",
+    "bugfix"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.app_when.30",
+   "rel": "app_when",
+   "args": [
+    "rootcause",
+    "cause_unclear"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.goal_of.31",
+   "rel": "goal_of",
+   "args": [
+    "rootcause",
+    "rc_green"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.need_cap.32",
+   "rel": "need_cap",
+   "args": [
+    "rootcause",
+    "shell_run"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "rc.blames.33",
+   "rel": "blames",
+   "args": [
+    "rc.c.green",
+    "rc.fix"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.doubts.34",
+   "rel": "doubts",
+   "args": [
+    "rc.fix",
+    "rc_cause"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.doubts.35",
+   "rel": "doubts",
+   "args": [
+    "rc.isolate",
+    "rc_hyps"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.retry_cap.36",
+   "rel": "retry_cap",
+   "args": [
+    "rc.fix",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.retry_cap.37",
+   "rel": "retry_cap",
+   "args": [
+    "rc.isolate",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.retry_cap.38",
+   "rel": "retry_cap",
+   "args": [
+    "rc.hypothesise",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.retry_cap.39",
+   "rel": "retry_cap",
+   "args": [
+    "rc.red",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.retry_cap.40",
+   "rel": "retry_cap",
+   "args": [
+    "rc.green",
+    2
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.uses.41",
+   "rel": "uses",
+   "args": [
+    "rc.red",
+    "shell_run"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "rc.uses.42",
+   "rel": "uses",
+   "args": [
+    "rc.isolate",
+    "code.search"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "rc.uses.43",
+   "rel": "uses",
+   "args": [
+    "rc.green",
+    "shell_run"
+   ],
+   "src": {
+    "id": "C.catalogue",
+    "locator": "capability-inventory work_* rows and code tools",
+    "quote": "",
+    "basis": "catalogue"
+   }
+  },
+  {
+   "id": "rc.keeps.44",
+   "rel": "keeps",
+   "args": [
+    "rc.c.red",
+    "bf.c.red"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.keeps.45",
+   "rel": "keeps",
+   "args": [
+    "rc.c.cause",
+    "bf.c.cause"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.keeps.46",
+   "rel": "keeps",
+   "args": [
+    "rc.c.changed",
+    "bf.c.changed"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.keeps.47",
+   "rel": "keeps",
+   "args": [
+    "rc.c.green",
+    "bf.c.green"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  },
+  {
+   "id": "rc.keeps.48",
+   "rel": "keeps",
+   "args": [
+    "rc.c.noleak",
+    "bf.c.noleak"
+   ],
+   "src": {
+    "id": "P.a7-practice",
+    "locator": "A7 draft 6 section 4 (practitioner clusters J2, J3)",
+    "quote": "",
+    "basis": "practitioner"
+   }
+  }
+ ],
+ "texts": {
+  "says": {
+   "rc.red": "write a test that fails because of the bug",
+   "rc.hypothesise": "list the possible causes",
+   "rc.isolate": "narrow them to the one real cause",
+   "rc.fix": "change the source at the cause",
+   "rc.green": "run the tests"
+  },
+  "ask_text": {
+   "symptom": "What goes wrong? Say what you see.",
+   "test_cmd": "Does the project have a test command? yes/no",
+   "handles_credentials": "Does the code involved handle passwords, tokens or keys? yes/no",
+   "cause_unclear": "Do you not know where the bug is? yes/no"
+  }
+ }
+}

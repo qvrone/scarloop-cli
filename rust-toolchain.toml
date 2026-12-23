@@ -1,0 +1,6 @@
+# Pinned so every crate builds with the same compiler locally and in CI. Bump deliberately, in its own commit, with
+# `cargo test --workspace` green.
+[toolchain]
+channel = "1.94.0"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,520 @@
+{
+  "kind": "llm-app",
+  "kindRank": 2,
+  "covers": "covers success criteria to evaluation-driven iteration; privacy and safety review, release and monitoring are not covered",
+  "check_def": {
+    "llm.c.measurable_criteria": {
+      "behaviour": "success criteria are specific and measurable with quantitative metrics or qualitative scales",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "llm.c.multidimensional_criteria": {
+      "behaviour": "evaluation criteria cover multiple dimensions of application quality",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "llm.c.task_specific_evals": {
+      "behaviour": "evaluation set mirrors the real-world task distribution",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "llm.c.edge_cases": {
+      "behaviour": "evaluation set includes edge cases such as malformed, empty, or adversarial inputs",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "llm.c.prompt_built": {
+      "behaviour": "preliminary prompt and system configuration execute on test inputs",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "llm.c.automated_grading": {
+      "behaviour": "evaluation questions and outputs are structured for automated grading",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "llm.c.grader_differs": {
+      "behaviour": "LLM grader model differs from the model that generated the evaluated output",
+      "evidence": "exit0",
+      "shape": "sets_disjoint"
+    },
+    "llm.c.clear_rubric": {
+      "behaviour": "LLM grader uses a detailed, empirical rubric and fixed output scale",
+      "evidence": "exit0",
+      "shape": "file_exists"
+    },
+    "llm.c.heldout_eval_pass": {
+      "behaviour": "refined prompt meets target threshold on held-out evaluation set",
+      "evidence": "exit0",
+      "shape": "metric_ge_threshold"
+    }
+  },
+  "facts": [
+    {
+      "id": "llm.k.fkey.task_definition",
+      "rel": "fact_key",
+      "args": ["task_definition"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria, Relevant",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.fkey.eval_criteria",
+      "rel": "fact_key",
+      "args": ["eval_criteria"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria, Measurable",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.fkey.eval_set",
+      "rel": "fact_key",
+      "args": ["eval_set"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.fkey.prompt_candidate",
+      "rel": "fact_key",
+      "args": ["prompt_candidate"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.fkey.uses_llm_grader",
+      "rel": "fact_key",
+      "args": ["uses_llm_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Grade your evaluations, LLM-based grading",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.fkey.grading_rubric",
+      "rel": "fact_key",
+      "args": ["grading_rubric"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Tips for LLM-based grading",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.fkey.automated_grader",
+      "rel": "fact_key",
+      "args": ["automated_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Eval design principles",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.fkey.validated_prompt",
+      "rel": "fact_key",
+      "args": ["validated_prompt"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.ext.task_definition",
+      "rel": "external",
+      "args": ["task_definition"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria, Relevant",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.ext.uses_llm_grader",
+      "rel": "external",
+      "args": ["uses_llm_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Grade your evaluations",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.ext.grading_rubric",
+      "rel": "external",
+      "args": ["grading_rubric"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Tips for LLM-based grading",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.phase.criteria",
+      "rel": "phase_of",
+      "args": ["llm.criteria", "llm-app", 1],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria, Specific",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.phase.evalset",
+      "rel": "phase_of",
+      "args": ["llm.evalset", "llm-app", 2],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, intro",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.phase.build",
+      "rel": "phase_of",
+      "args": ["llm.build", "llm-app", 3],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.phase.grade",
+      "rel": "phase_of",
+      "args": ["llm.grade", "llm-app", 4],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Eval design principles",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.phase.iterate",
+      "rel": "phase_of",
+      "args": ["llm.iterate", "llm-app", 5],
+      "src": {
+        "id": "S.openaievals",
+        "locator": "Working with evals, three steps",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.dep.evalset_criteria",
+      "rel": "dep",
+      "args": ["llm.evalset", "llm.criteria"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, intro",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.dep.iterate_grade",
+      "rel": "dep",
+      "args": ["llm.iterate", "llm.grade"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.needs.task_definition",
+      "rel": "needs",
+      "args": ["llm.criteria", "task_definition"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria, Relevant",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.makes.eval_criteria",
+      "rel": "makes",
+      "args": ["llm.criteria", "eval_criteria"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria, Measurable",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.needs.eval_criteria",
+      "rel": "needs",
+      "args": ["llm.evalset", "eval_criteria"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, intro",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.makes.eval_set",
+      "rel": "makes",
+      "args": ["llm.evalset", "eval_set"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.needs.build_eval_set",
+      "rel": "needs",
+      "args": ["llm.build", "eval_set"],
+      "src": {
+        "id": "S.openaievals",
+        "locator": "Working with evals, three steps",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.makes.prompt_candidate",
+      "rel": "makes",
+      "args": ["llm.build", "prompt_candidate"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.needs.grade_eval_set",
+      "rel": "needs",
+      "args": ["llm.grade", "eval_set"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Eval design principles",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.needs.grade_prompt",
+      "rel": "needs",
+      "args": ["llm.grade", "prompt_candidate"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "inferred",
+        "inferred_from": ["llm.k.phase.build", "llm.k.phase.grade"]
+      }
+    },
+    {
+      "id": "llm.k.nwhen.grade_rubric",
+      "rel": "needs_when",
+      "args": ["llm.grade", "grading_rubric", "uses_llm_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Example: LLM-based grading",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.makes.grader",
+      "rel": "makes",
+      "args": ["llm.grade", "automated_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Grade your evaluations, LLM-based grading",
+        "quote": "",
+        "basis": "inferred",
+        "inferred_from": ["llm.k.phase.grade", "llm.k.check.automated_grading"]
+      }
+    },
+    {
+      "id": "llm.k.needs.iterate_prompt",
+      "rel": "needs",
+      "args": ["llm.iterate", "prompt_candidate"],
+      "src": {
+        "id": "S.openaievals",
+        "locator": "Working with evals, three steps",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.needs.iterate_grader",
+      "rel": "needs",
+      "args": ["llm.iterate", "automated_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "inferred",
+        "inferred_from": ["llm.k.phase.grade", "llm.k.phase.iterate"]
+      }
+    },
+    {
+      "id": "llm.k.makes.validated_prompt",
+      "rel": "makes",
+      "args": ["llm.iterate", "validated_prompt"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.measurable_criteria",
+      "rel": "check",
+      "args": ["llm.criteria", "llm.c.measurable_criteria"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria, Measurable",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.multidimensional",
+      "rel": "check",
+      "args": ["llm.criteria", "llm.c.multidimensional_criteria"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define your success criteria",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.task_specific",
+      "rel": "check",
+      "args": ["llm.evalset", "llm.c.task_specific_evals"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Eval design principles",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.edge_cases",
+      "rel": "check",
+      "args": ["llm.evalset", "llm.c.edge_cases"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Eval design principles",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.prompt_built",
+      "rel": "check",
+      "args": ["llm.build", "llm.c.prompt_built"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.automated_grading",
+      "rel": "check",
+      "args": ["llm.grade", "llm.c.automated_grading"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Eval design principles",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.grader_differs",
+      "rel": "check",
+      "args": ["llm.grade", "llm.c.grader_differs"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Example evals, LLM-based Likert scale",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.cwhen.grader_differs_llm",
+      "rel": "check_when",
+      "args": ["llm.c.grader_differs", "uses_llm_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Example evals, LLM-based Likert scale",
+        "quote": "",
+        "basis": "inferred",
+        "inferred_from": ["llm.k.check.grader_differs", "llm.k.fkey.uses_llm_grader"]
+      }
+    },
+    {
+      "id": "llm.k.check.clear_rubric",
+      "rel": "check",
+      "args": ["llm.grade", "llm.c.clear_rubric"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Tips for LLM-based grading",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.cwhen.clear_rubric_llm",
+      "rel": "check_when",
+      "args": ["llm.c.clear_rubric", "uses_llm_grader"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Tips for LLM-based grading",
+        "quote": "",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "llm.k.check.heldout_eval_pass",
+      "rel": "check",
+      "args": ["llm.iterate", "llm.c.heldout_eval_pass"],
+      "src": {
+        "id": "S.anthropicevals",
+        "locator": "Define success criteria and build evaluations, cycle diagram",
+        "quote": "",
+        "basis": "stated"
+      }
+    }
+  ]
+}

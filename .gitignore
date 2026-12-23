@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+/release-out/
+*.node
+.DS_Store
+.env
+.env.*

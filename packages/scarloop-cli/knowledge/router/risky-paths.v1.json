@@ -1,0 +1,8 @@
+{
+  "version": "risky-paths.v1",
+  "path_parts": ["migrations", "migration", "infra", "terraform", "k8s", "security", "auth", "secrets"],
+  "path_prefixes": [".github/workflows/"],
+  "names": ["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "Cargo.lock", "poetry.lock", "Gemfile.lock", "go.sum", ".gitlab-ci.yml", "Jenkinsfile", "Dockerfile"],
+  "name_prefixes": [".env", "id_"],
+  "extensions": [".sql", ".pem", ".key"]
+}

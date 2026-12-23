@@ -1,0 +1,17 @@
+{
+  "version": "2026-10-27-owner-list",
+  "currency": "USD",
+  "prices": {
+    "sarvam-105b": { "inputMicrosPerMTok": 187500, "outputMicrosPerMTok": 750000 },
+    "sarvam-105b-conversations": { "inputMicrosPerMTok": 187500, "outputMicrosPerMTok": 750000 },
+    "deepseekv4.1-flash": { "inputMicrosPerMTok": 312500, "outputMicrosPerMTok": 1312500 },
+    "deepseekv4.1-flash-1017": { "inputMicrosPerMTok": 175000, "outputMicrosPerMTok": 687500 },
+    "gemma4": { "inputMicrosPerMTok": 437500, "outputMicrosPerMTok": 1125000 },
+    "glm5.3": { "inputMicrosPerMTok": 1575000, "outputMicrosPerMTok": 4875000 },
+    "claude-haiku-5-5": { "inputMicrosPerMTok": 100000, "outputMicrosPerMTok": 500000 },
+    "claude-sonnet-5-5": { "inputMicrosPerMTok": 2000000, "outputMicrosPerMTok": 10000000 },
+    "claude-opus-5-5": { "inputMicrosPerMTok": 4000000, "outputMicrosPerMTok": 20000000 },
+    "claude-fable-5-1": { "inputMicrosPerMTok": 10000000, "outputMicrosPerMTok": 50000000 },
+    "acp:claude": { "inputMicrosPerMTok": 1, "outputMicrosPerMTok": 1, "note": "person's own subscription, nominal, no money moves" }
+  }
+}

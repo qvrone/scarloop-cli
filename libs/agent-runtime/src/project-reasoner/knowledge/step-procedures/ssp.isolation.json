@@ -1,0 +1,124 @@
+{
+ "kind": "ssp-isolation",
+ "kindRank": 11,
+ "scale": "step-procedure",
+ "covers": "how to make one table tenant-isolated in Postgres: a red test, the row-security migration, a green run on a throwaway database, a guard broken on purpose, then the real migrate",
+ "check_def": {
+  "sspi.c.red": { "behaviour": "the new test fails before the migration is written", "evidence_kind": "history", "predicate": "test_fail_before_change" },
+  "sspi.c.enable": { "behaviour": "the migration turns row security on for the table", "evidence_kind": "probe", "predicate": "file_matches", "args": ["{migrations_dir}/*.sql", "rls_enable"] },
+  "sspi.c.force": { "behaviour": "the migration forces row security on the table owner too (checked as text only)", "evidence_kind": "probe", "predicate": "file_matches", "args": ["{migrations_dir}/*.sql", "rls_force"] },
+  "sspi.c.policy": { "behaviour": "the migration creates a policy with a USING condition", "evidence_kind": "probe", "predicate": "file_matches", "args": ["{migrations_dir}/*.sql", "policy_using"] },
+  "sspi.c.green": { "behaviour": "the new test failed before the migration and passes after it", "evidence_kind": "probe", "predicate": "test_red_then_green", "args": ["{test_file}"] },
+  "sspi.c.ran": { "behaviour": "the test command ran on a throwaway database and exited 0", "evidence_kind": "probe", "predicate": "command_ran_ok", "args": ["db.scratch_test {test_cmd}"] },
+  "sspi.c.guard": { "behaviour": "the test fails with row security removed and passes again once it is restored", "evidence_kind": "probe", "predicate": "guard_sabotage", "args": ["{test_file}", "drop_enable"] },
+  "sspi.c.applied": { "behaviour": "the project's migrate command ran and exited 0", "evidence_kind": "probe", "predicate": "command_ran_ok", "args": ["{migrate_cmd}"] }
+ },
+ "patterns": {
+  "rls_enable": "^\\s*ALTER\\s+TABLE\\s+\\S+\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY",
+  "rls_force": "^\\s*ALTER\\s+TABLE\\s+\\S+\\s+FORCE\\s+ROW\\s+LEVEL\\s+SECURITY",
+  "policy_using": "^\\s*CREATE\\s+POLICY\\s+\\S+\\s+ON\\s+\\S+[\\s\\S]*?\\bUSING\\s*\\("
+ },
+ "sabotages": {
+  "drop_enable": { "file_glob": "{migration_file}", "remove_pattern": "rls_enable" }
+ },
+ "facts": [
+  { "id": "sspi.proc_for.1", "rel": "proc_for", "args": ["ss.isolation", "ssp-isolation"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.phase_of.1", "rel": "phase_of", "args": ["ssp.isolation.red", "ssp-isolation", 1], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.phase_of.2", "rel": "phase_of", "args": ["ssp.isolation.policy", "ssp-isolation", 2], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.phase_of.3", "rel": "phase_of", "args": ["ssp.isolation.green", "ssp-isolation", 3], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.phase_of.4", "rel": "phase_of", "args": ["ssp.isolation.guard", "ssp-isolation", 4], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.phase_of.5", "rel": "phase_of", "args": ["ssp.isolation.apply", "ssp-isolation", 5], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.slot.1", "rel": "slot", "args": ["test_file", "code", "new_test_file"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.slot.2", "rel": "slot", "args": ["table", "code", "create_table_names"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.slot.3", "rel": "slot", "args": ["tenant_column", "code", "table_columns"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.slot.4", "rel": "slot", "args": ["migrations_dir", "code", "migrations_dir"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.slot.5", "rel": "slot", "args": ["next_migration", "code", "next_migration"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.slot.6", "rel": "slot", "args": ["test_cmd", "code", "test_cmd"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.slot.7", "rel": "slot", "args": ["migration_file", "code", "run_written_migration"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.slot.8", "rel": "slot", "args": ["migrate_cmd", "code", "migrate_cmd"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.action.1", "rel": "action", "args": ["ssp.isolation.red", 1, "file.write", "{test_file}", "test_file"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "it's important to test and ensure that the system is behaving as expected", "basis": "stated" } },
+  { "id": "sspi.action.2", "rel": "action", "args": ["ssp.isolation.policy", 1, "file.write", "{migrations_dir}/{next_migration}_rls_{table}.sql", "migrations_dir,next_migration,table"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "row security is enabled on a table (with ALTER TABLE ... ENABLE ROW LEVEL SECURITY)", "basis": "stated" } },
+  { "id": "sspi.action.3", "rel": "action", "args": ["ssp.isolation.green", 1, "db.scratch_test", "{test_cmd}", "test_cmd"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "it's important to test and ensure that the system is behaving as expected", "basis": "stated" } },
+  { "id": "sspi.action.4", "rel": "action", "args": ["ssp.isolation.guard", 1, "file.edit", "{migration_file}", "migration_file"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "If no policy exists for the table, a default-deny policy is used", "basis": "stated" } },
+  { "id": "sspi.action.5", "rel": "action", "args": ["ssp.isolation.guard", 2, "db.scratch_test", "{test_cmd}", "test_cmd"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "it's important to test and ensure that the system is behaving as expected", "basis": "stated" } },
+  { "id": "sspi.action.6", "rel": "action", "args": ["ssp.isolation.guard", 3, "file.edit", "{migration_file}", "migration_file"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "If no policy exists for the table, a default-deny policy is used", "basis": "stated" } },
+  { "id": "sspi.action.7", "rel": "action", "args": ["ssp.isolation.guard", 4, "db.scratch_test", "{test_cmd}", "test_cmd"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "it's important to test and ensure that the system is behaving as expected", "basis": "stated" } },
+  { "id": "sspi.action.8", "rel": "action", "args": ["ssp.isolation.apply", 1, "shell.run", "{migrate_cmd}", "migrate_cmd"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "adding policies to a table, is always the privilege of the table owner only", "basis": "stated" } },
+  { "id": "sspi.action.9", "rel": "action", "args": ["ssp.isolation.red", 2, "db.scratch_test", "{test_cmd}", "test_cmd"], "src": { "id": "S.ss.isolation", "locator": "5.10 Row Security Policies", "quote": "it's important to test and ensure that the system is behaving as expected", "basis": "stated" } },
+
+  { "id": "sspi.action_why.1", "rel": "action_why", "args": ["ssp.isolation.red", "the test proves tenant B reads none of tenant A's rows, and A still reads its own"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.action_why.2", "rel": "action_why", "args": ["ssp.isolation.policy", "with row security on and one policy, each tenant sees only its own rows"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.action_why.3", "rel": "action_why", "args": ["ssp.isolation.green", "the test must pass on a real database with the migration applied"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.action_why.4", "rel": "action_why", "args": ["ssp.isolation.guard", "a guard is only real if the test fails when the guard is broken"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.action_why.5", "rel": "action_why", "args": ["ssp.isolation.apply", "the project's own migrate command connects as the table owner, who may add policies"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.pre.1", "rel": "pre", "args": ["ssp.isolation.red", "slot_filled", "table"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.pre.2", "rel": "pre", "args": ["ssp.isolation.red", "slot_filled", "tenant_column"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.pre.3", "rel": "pre", "args": ["ssp.isolation.policy", "phase_done", "ssp.isolation.red"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.pre.4", "rel": "pre", "args": ["ssp.isolation.policy", "slot_filled", "tenant_column"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.pre.5", "rel": "pre", "args": ["ssp.isolation.green", "tool_available", "db.scratch_test"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.pre.6", "rel": "pre", "args": ["ssp.isolation.guard", "phase_done", "ssp.isolation.green"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.pre.7", "rel": "pre", "args": ["ssp.isolation.apply", "phase_done", "ssp.isolation.guard"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.pre.8", "rel": "pre", "args": ["ssp.isolation.apply", "person_yes", "apply the migration to your real database (this cannot be undone here)"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.stop_when.1", "rel": "stop_when", "args": ["ssp.isolation.green", "if a migration does not apply, stop and show its error"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.stop_when.2", "rel": "stop_when", "args": ["ssp.isolation.apply", "if the command asks for a password, stop and say so"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.fact_key.1", "rel": "fact_key", "args": ["sspi_red_test"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.fact_key.2", "rel": "fact_key", "args": ["sspi_migration"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.fact_key.3", "rel": "fact_key", "args": ["sspi_green"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.fact_key.4", "rel": "fact_key", "args": ["sspi_guarded"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.fact_key.5", "rel": "fact_key", "args": ["sspi_applied"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.makes.1", "rel": "makes", "args": ["ssp.isolation.red", "sspi_red_test"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.makes.2", "rel": "makes", "args": ["ssp.isolation.policy", "sspi_migration"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.makes.3", "rel": "makes", "args": ["ssp.isolation.green", "sspi_green"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.makes.4", "rel": "makes", "args": ["ssp.isolation.guard", "sspi_guarded"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.makes.5", "rel": "makes", "args": ["ssp.isolation.apply", "sspi_applied"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.needs.1", "rel": "needs", "args": ["ssp.isolation.policy", "sspi_red_test"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.needs.2", "rel": "needs", "args": ["ssp.isolation.green", "sspi_migration"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.needs.3", "rel": "needs", "args": ["ssp.isolation.guard", "sspi_green"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.needs.4", "rel": "needs", "args": ["ssp.isolation.apply", "sspi_guarded"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.serves.1", "rel": "serves", "args": ["ssp-isolation", "ssp_isolation"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.goal_of.1", "rel": "goal_of", "args": ["ssp-isolation", "sspi_applied"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.check.1", "rel": "check", "args": ["ssp.isolation.red", "sspi.c.red"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.check.2", "rel": "check", "args": ["ssp.isolation.policy", "sspi.c.enable"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.check.3", "rel": "check", "args": ["ssp.isolation.policy", "sspi.c.force"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.check.4", "rel": "check", "args": ["ssp.isolation.policy", "sspi.c.policy"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.check.5", "rel": "check", "args": ["ssp.isolation.green", "sspi.c.green"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.check.6", "rel": "check", "args": ["ssp.isolation.green", "sspi.c.ran"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.check.7", "rel": "check", "args": ["ssp.isolation.guard", "sspi.c.guard"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.check.8", "rel": "check", "args": ["ssp.isolation.apply", "sspi.c.applied"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.blames.1", "rel": "blames", "args": ["sspi.c.red", "ssp.isolation.red"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.blames.2", "rel": "blames", "args": ["sspi.c.enable", "ssp.isolation.policy"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.blames.3", "rel": "blames", "args": ["sspi.c.force", "ssp.isolation.policy"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.blames.4", "rel": "blames", "args": ["sspi.c.policy", "ssp.isolation.policy"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.blames.5", "rel": "blames", "args": ["sspi.c.green", "ssp.isolation.green"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.blames.6", "rel": "blames", "args": ["sspi.c.ran", "ssp.isolation.green"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.blames.7", "rel": "blames", "args": ["sspi.c.guard", "ssp.isolation.guard"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.blames.8", "rel": "blames", "args": ["sspi.c.applied", "ssp.isolation.apply"], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+
+  { "id": "sspi.retry_cap.1", "rel": "retry_cap", "args": ["ssp.isolation.red", 2], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.retry_cap.2", "rel": "retry_cap", "args": ["ssp.isolation.policy", 2], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.retry_cap.3", "rel": "retry_cap", "args": ["ssp.isolation.green", 2], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.retry_cap.4", "rel": "retry_cap", "args": ["ssp.isolation.guard", 2], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } },
+  { "id": "sspi.retry_cap.5", "rel": "retry_cap", "args": ["ssp.isolation.apply", 2], "src": { "id": "C.catalogue", "locator": "A33 step procedure ssp.isolation", "quote": "", "basis": "catalogue" } }
+ ],
+ "texts": {
+  "ask_text": {},
+  "says": {
+   "ssp.isolation.red": "write a test where one tenant tries to read another tenant's row",
+   "ssp.isolation.policy": "write the migration that turns row security on, forces it, and adds the policy",
+   "ssp.isolation.green": "run the tests against a throwaway database and see them pass",
+   "ssp.isolation.guard": "break the guard on purpose, see the test fail, then put it back",
+   "ssp.isolation.apply": "apply the migration to the real database, only after you type yes"
+  }
+ }
+}

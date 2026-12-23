@@ -1,0 +1,1363 @@
+[
+  {
+    "unit": "U10b",
+    "id": "U10b-a",
+    "guard": "the fake-os independent display read counts only desktop_click calls in the fake server's log (a snapshot is not a press)",
+    "file": "packages/scarloop-cli/scripts/prove-desktop-cli.mjs",
+    "find": "if (m?.method === 'tools/call' && m.params?.name === 'desktop_click') n += 1;",
+    "replace": "if (m?.method === 'tools/call') n += 1;",
+    "cwd": "packages/scarloop-cli",
+    "cmd": ["node", "--import", "./test/temp-root.mjs", "--test", "test/prove-desktop-cli.test.mjs"],
+    "expectRed": true
+  },
+  {
+    "unit": "U10b",
+    "id": "U10b-b",
+    "guard": "the fake-os scenario keeps the start display for the governed snapshot turn plus the act's reads before the press",
+    "file": "packages/scarloop-cli/scripts/prove-desktop-cli.mjs",
+    "find": "const before = 1 + FAKE_READS_BEFORE_PRESS;",
+    "replace": "const before = FAKE_READS_BEFORE_PRESS;",
+    "cwd": "packages/scarloop-cli",
+    "cmd": ["node", "--import", "./test/temp-root.mjs", "--test", "test/prove-desktop-cli.test.mjs"],
+    "expectRed": true
+  },
+  {
+    "unit": "U10b",
+    "id": "U10b-c",
+    "guard": "the fake Calculator display is exactly one more 1 per click from 0",
+    "file": "packages/scarloop-cli/scripts/prove-desktop-cli.mjs",
+    "find": "for (let i = 0; i < clicks; i += 1) d = nextDisplay(d);",
+    "replace": "for (let i = 1; i < clicks; i += 1) d = nextDisplay(d);",
+    "cwd": "packages/scarloop-cli",
+    "cmd": ["node", "--import", "./test/temp-root.mjs", "--test", "test/prove-desktop-cli.test.mjs"],
+    "expectRed": true
+  },
+  {
+    "unit": "U1",
+    "id": "U1-a",
+    "guard": "the shared rule shape refuses an empty allowedElementNames list (the CLI's empty-list refusal rests on it)",
+    "file": "libs/agent-runtime/src/computer-use/desktop-rules-shape.ts",
+    "find": "allowedElementNames: z.array(elementText).min(1).max(500).optional(),",
+    "replace": "allowedElementNames: z.array(elementText).min(0).max(500).optional(),",
+    "cwd": "libs/agent-runtime",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/computer-use/desktop-rules-shape.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U1",
+    "id": "U1-b",
+    "guard": "the default snapshot depth is 40 (Linear-style nested controls sit past level 12)",
+    "file": "libs/agent-runtime/src/computer-use/adapters/agent-desktop-config.ts",
+    "find": "export const AGENT_DESKTOP_DEFAULT_SNAPSHOT_DEPTH = 40;",
+    "replace": "export const AGENT_DESKTOP_DEFAULT_SNAPSHOT_DEPTH = 12;",
+    "cwd": "libs/agent-runtime",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/computer-use/adapters/agent-desktop-config.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U1",
+    "id": "U1-c",
+    "guard": "the version probes accept only the exact line `agent-desktop <version>` (async and sync share the one regex)",
+    "file": "libs/agent-runtime/src/computer-use/adapters/agent-desktop-config.ts",
+    "find": "const VERSION_LINE = /^agent-desktop (\\S+)\\s*$/;",
+    "replace": "const VERSION_LINE = /agent-desktop (\\S+)/;",
+    "cwd": "libs/agent-runtime",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/computer-use/adapters/agent-desktop-config.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U1",
+    "id": "U1-d1",
+    "guard": "the backend re-exports the library's probe (one implementation)",
+    "file": "apps/backend-api/src/modules/agent/agent-desktop.registration.ts",
+    "find": "  probeAgentDesktopVersion,\n};",
+    "replace": "};",
+    "cwd": "apps/backend-api",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/modules/agent/agent-desktop-config.reexport.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U1",
+    "id": "U1-d2",
+    "guard": "the backend's agentDesktopSnapshotDepth is the library's own function, not another value",
+    "file": "apps/backend-api/src/modules/agent/agent-desktop.registration.ts",
+    "find": "  agentDesktopSnapshotDepth,\n  probeAgentDesktopVersion,\n};",
+    "replace": "  agentDesktopSettle as agentDesktopSnapshotDepth,\n  probeAgentDesktopVersion,\n};",
+    "cwd": "apps/backend-api",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/modules/agent/agent-desktop-config.reexport.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U1",
+    "id": "U1-e",
+    "guard": "the async probe kills a binary that does not answer in time",
+    "file": "libs/agent-runtime/src/computer-use/adapters/agent-desktop-config.ts",
+    "find": "{ encoding: 'utf8', timeout: timeoutMs, maxBuffer: 64 * 1024, windowsHide: true }",
+    "replace": "{ encoding: 'utf8', maxBuffer: 64 * 1024, windowsHide: true }",
+    "cwd": "libs/agent-runtime",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/computer-use/adapters/agent-desktop-config.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U2",
+    "id": "U2-a",
+    "guard": "F2 tier 1 (I2a): a person-only target by ref is refused DESKTOP_PERSON_ONLY before any approval card (checkPersonOnly made to return null)",
+    "file": "libs/agent-runtime/src/tools/agent-desktop-act.tool.ts",
+    "find": "const personOnly = checkPersonOnly(args.verb, element);",
+    "replace": "const personOnly = null as ReturnType<typeof checkPersonOnly>;",
+    "cwd": "libs/agent-runtime",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/computer-use/adapters/agent-desktop.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U2",
+    "id": "U2-b1",
+    "guard": "F2 tier 1 (I2a): checkRefResolves hands the resolved element back; its pre-U2 shape (returns nothing) skips the person-only check",
+    "file": "libs/agent-runtime/src/tools/agent-desktop-act.tool.ts",
+    "find": "  return target.element;",
+    "replace": "  return undefined;",
+    "cwd": "libs/agent-runtime",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/computer-use/adapters/agent-desktop.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U2",
+    "id": "U2-b2",
+    "guard": "F2 tier 1 (I2a): no early return on ref in front of the person-only check (only tier 2, element undefined, skips it)",
+    "file": "libs/agent-runtime/src/tools/agent-desktop-act.tool.ts",
+    "find": "  if (element === undefined) return;",
+    "replace": "  if (element === undefined || args.ref !== undefined) return;",
+    "cwd": "libs/agent-runtime",
+    "cmd": [
+      "npx",
+      "vitest",
+      "run",
+      "src/computer-use/adapters/agent-desktop.spec.ts"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3a",
+    "id": "U3a-a",
+    "guard": "I9: every deny-list entry is matched (one entry, Disk Utility, deleted from the data file; the test holds its own copy)",
+    "file": "packages/scarloop-cli/src/desktop-deny.mjs",
+    "find": "  'Disk Utility',\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-deny.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3a",
+    "id": "U3a-b",
+    "guard": "I2f/I39b: every consent word is refused (proceed deleted from CONSENT_NAMES; the test holds its own copy)",
+    "file": "packages/scarloop-cli/src/desktop-deny.mjs",
+    "find": "  'proceed',\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-deny.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3a",
+    "id": "U3a-c",
+    "guard": "I34: desktop files are 0600 whatever the umask (the chmod of the temp file dropped; umask 0277 leaves 0400)",
+    "file": "packages/scarloop-cli/src/desktop-store.mjs",
+    "find": "        fs.chmodSync(tmp, FILE_MODE);\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-store.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3a",
+    "id": "U3a-d",
+    "guard": "I7c/I37: a rules file or config.json is read only when its bytes hash to the latest signed digest (compare skipped)",
+    "file": "packages/scarloop-cli/src/desktop-store.mjs",
+    "find": "if (typeof expected !== 'string' || expected.replace(/^sha256:/, '') !== actual) fail(code,",
+    "replace": "if (false) fail(code,",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-store.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3a",
+    "id": "U3a-e",
+    "guard": "I7: a rules file whose app or workspaceId differs from the request is unreadable (identity compare skipped)",
+    "file": "packages/scarloop-cli/src/desktop-store.mjs",
+    "find": "if (v.app !== app || v.workspaceId !== workspaceId) fail(",
+    "replace": "if (false) fail(",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-store.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3a",
+    "id": "U3a-f",
+    "guard": "I35 nested bundle (R5-m4): the host walk records the outermost .app, not the innermost helper",
+    "file": "packages/scarloop-cli/src/desktop-host.mjs",
+    "find": "const at = command.indexOf(BUNDLE_MARK);",
+    "replace": "const at = command.lastIndexOf(BUNDLE_MARK);",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-host.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-a",
+    "guard": "I3e: the config and rules writes need the live watcher's secret (check removed: a bare post writes and signs)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "if (!desktopWatcher.verify(secret)) return desktopRefusal(403,",
+    "replace": "if (false) return desktopRefusal(403,",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-b",
+    "guard": "I3e: enable is refused CONSENT_REQUIRED unless the body says consented:true (check removed)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "if (body.consented !== true) return desktopRefusal(409, 'CONSENT_REQUIRED',",
+    "replace": "if (false) return desktopRefusal(409, 'CONSENT_REQUIRED',",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-b2",
+    "guard": "I3e/I39b: a consent word is refused CONSENT_NAME at the route, with no override (check removed)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "if (isConsentName(element)) return desktopRefusal(",
+    "replace": "if (false) return desktopRefusal(",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-c",
+    "guard": "I3e/I39b: a NEVER_ALONE name is refused RISKY_NAME unless allowRiskyName:true (check removed)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "if (risky && body.allowRiskyName !== true) return desktopRefusal(",
+    "replace": "if (false) return desktopRefusal(",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-d",
+    "guard": "I37: signedDigest is rebuilt at boot from the verified chain (rebuild skipped: a restarted harness refuses every untouched file)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "if (v.ok) for (const [k, d] of found) signedDigests.set(k, d);",
+    "replace": "if (false) for (const [k, d] of found) signedDigests.set(k, d);",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-e",
+    "guard": "I51: a failed rule change signs a code token only (the thrown message, which names the app, copied into the line as recordGrantChange does)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "await sink.record({ ...entry, outcome: 'failure', error: ruleChangeCode(error) });",
+    "replace": "await sink.record({ ...entry, outcome: 'failure', error: String(error?.message ?? error).slice(0, 300) });",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-f",
+    "guard": "I22b: POST /v1/desktop/config is refused while a planner session is open (side flipped to safe)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "R('POST', '/v1/desktop/config', 'refuse', 'desktop-config')",
+    "replace": "R('POST', '/v1/desktop/config', 'safe', 'desktop-config')",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3c",
+    "id": "U3c-f2",
+    "guard": "I22b: POST /v1/desktop/rules is refused while a planner session is open (side flipped to safe)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "R('POST', '/v1/desktop/rules', 'refuse', 'desktop-rules')",
+    "replace": "R('POST', '/v1/desktop/rules', 'safe', 'desktop-rules')",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-routes.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3d",
+    "id": "U3d-a",
+    "guard": "I33: the watch window sends enable with consented:true only after a typed `yes` (the yes check removed: any answer posts)",
+    "file": "packages/scarloop-cli/src/desktop-command.mjs",
+    "find": "    if (typed !== 'yes') {",
+    "replace": "    if (false) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-command.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3d",
+    "id": "U3d-b",
+    "guard": "2.7: a write command typed outside the watch window posts nothing (the sabotage posts the change before printing the refusal)",
+    "file": "packages/scarloop-cli/src/desktop-command.mjs",
+    "find": "  if (WRITE_WORDS.includes(sub)) {",
+    "replace": "  if (WRITE_WORDS.includes(sub)) { await harnessRequest(socket, 'POST', sub === 'allow' || sub === 'forget' ? '/v1/desktop/rules' : '/v1/desktop/config', { op: sub });",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-command.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3d",
+    "id": "U3d-c",
+    "guard": "I39: an empty element name is refused in the window before anything is posted (check removed: the empty name is posted)",
+    "file": "packages/scarloop-cli/src/desktop-command.mjs",
+    "find": "  if (element.trim() === '') return { code: 'EMPTY_NAME',",
+    "replace": "  if (false) return { code: 'EMPTY_NAME',",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-command.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3b",
+    "id": "U3b-a",
+    "guard": "I36b: the CLI's shell.run passes SCARLOOP_SANDBOX_RUNNER_ENABLED=false through to the runner client (the sabotage forces it on: the stub named agent-desktop runs). The cmd rebuilds dist from the broken source and puts the original dist back after the test.",
+    "file": "packages/scarloop-cli/runtime/coding-tools.ts",
+    "find": "return runSandboxed(runnerRequest(root, exec, gitWrite), { binary, env: { [SANDBOX_FLAG]: process.env[SANDBOX_FLAG] === 'false' ? 'false' : 'true' } });",
+    "replace": "return runSandboxed(runnerRequest(root, exec, gitWrite), { binary, env: { [SANDBOX_FLAG]: 'true' } });",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-shell-sandbox.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3b",
+    "id": "U3b-b",
+    "guard": "I36b: the library runner client refuses to spawn anything when the flag is off (RS5-SANDBOX-ROUTE-1; the sabotage skips the check: the stub runs). Rebuilds dist and puts the original back.",
+    "file": "libs/agent-runtime/src/guard/sandbox-runner.ts",
+    "find": "  if (!sandboxRunnerEnabled(env)) {",
+    "replace": "  if (false && !sandboxRunnerEnabled(env)) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-shell-sandbox.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3b",
+    "id": "U3b-c",
+    "guard": "I36c (planted allow-more runner profile): shell.run's runner request grants no network, so a sandboxed program cannot connect to harness.sock (the sabotage grants network: the probe connects; red only with the real runner present, a SKIP is not red). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/coding-tools.ts",
+    "find": "...wtWrite], network: false,",
+    "replace": "...wtWrite], network: true,",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-shell-sandbox.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U3b",
+    "id": "U3b-d",
+    "guard": "I36c decision pin: DESKTOP_OFFER_DROPS must match the measurement (the sabotage flips the recorded list; red while I36c measures green. If I36c measures red and the list is set to ['shell.run'], flip this row's find and replace).",
+    "file": "packages/scarloop-cli/src/desktop-offer.mjs",
+    "find": "export const DESKTOP_OFFER_DROPS = Object.freeze([]);",
+    "replace": "export const DESKTOP_OFFER_DROPS = Object.freeze(['shell.run']);",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-shell-sandbox.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4a",
+    "id": "U4a-a",
+    "guard": "I6c (2.3 item 6): a returned snapshot refusal is THROWN as SNAPSHOT_REFUSED: <code> (the sabotage returns it, so the sink would sign it as an allowed read). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "if (result.status === 'refused') throw new DesktopRefusedError('SNAPSHOT_REFUSED', `${result.code}: ${result.reason}`);",
+    "replace": "if (result.status === 'refused') return result;",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-tools.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4a",
+    "id": "U4a-b",
+    "guard": "I4b (R5-B2): address is z.never().optional() (the sabotage drops .optional(): every call is refused, the positive ref click fails and address shows as required). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "  address: z.never({ error: 'address is not in this slice: name the element by ref, perceivedRole and perceivedName' }).optional(),",
+    "replace": "  address: z.never({ error: 'address is not in this slice: name the element by ref, perceivedRole and perceivedName' }),",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-tools.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4a",
+    "id": "U4a-c",
+    "guard": "I27: BoundedApprovalStore swaps in a fresh inner store after APPROVAL_STORE_RESET_AFTER requests with none open (the sabotage never resets: the size grows past the constant). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "    if (this.sinceReset >= APPROVAL_STORE_RESET_AFTER && (await this.openCount()) === 0) this.reset();",
+    "replace": "    if (false) this.reset();",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-tools.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4a",
+    "id": "U4a-d",
+    "guard": "I38 (R2-m7): the capture-leg deny check also matches the app name the OS reports (the sabotage removes that leg: requested `term`, reported `Terminal`, is read and returned). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "    if (raw && o.isDenied(raw.app)) {",
+    "replace": "    if (false) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-tools.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4a",
+    "id": "U4a-e",
+    "guard": "I43 (2.3 item 8): the governance source refuses DESKTOP_NO_RUN first on every call (the sabotage removes the check from load: with no run the rules are read and the snapshot is taken). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "      assertRun();\n      const ws = signedIn();",
+    "replace": "      const ws = signedIn();",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-tools.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4a",
+    "id": "U4a-f",
+    "guard": "I4/I4b (2.2 step 4): the act verbs exclude `type` (the sabotage adds it: a typed value the person cannot see would pass the schema). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "export const DESKTOP_ACT_VERBS = ['click', 'check', 'uncheck', 'select'] as const;",
+    "replace": "export const DESKTOP_ACT_VERBS = ['click', 'check', 'uncheck', 'select', 'type'] as const;",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-tools.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4b",
+    "id": "U4b-a",
+    "guard": "2.3 (R2-M8): the desktop wrapper sits second, directly after checkpointSteps (the sabotage places it last, outermost: the write guard's refusal reaches it and the placement table differs). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "  const at = checkpointOn ? DESKTOP_WRAPPER_POSITION : 0;",
+    "replace": "  const at = wrappers.length;",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-gateway.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4b",
+    "id": "U4b-b",
+    "guard": "I24 (2.3 item 4): the computer_use_desktop table is upserted with the desktop option (the sabotage skips it: the act is POLICY_TABLE_MISSING, no approval stop). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/local-runtime.ts",
+    "find": "  if (desktop && !installed.some((t) => t.name === COMPUTER_USE_DESKTOP_TABLE)) installed.push({ ...COMPUTER_USE_DESKTOP_RULE_TABLE });",
+    "replace": "  if (false) installed.push({ ...COMPUTER_USE_DESKTOP_RULE_TABLE });",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-gateway.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4b",
+    "id": "U4b-c",
+    "guard": "2.3 item 3: the desktop gateway is given the BoundedApprovalStore (the sabotage drops it: the act is refused store_cannot_bind with no stored card, so no yes can ever be given). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/local-runtime.ts",
+    "find": "      governingTableFacts: agentDesktopTableFacts(desktop.governance),\n      approvalStore: desktop.approvalStore,\n",
+    "replace": "      governingTableFacts: agentDesktopTableFacts(desktop.governance),\n",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-gateway.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4b",
+    "id": "U4b-d",
+    "guard": "2.3 item 3 (R5-m6): the approval TTL is pinned to DESKTOP_APPROVAL_TTL_MS (the sabotage drops it to the library default of one hour: the stored record's expiry differs). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/local-runtime.ts",
+    "find": "        ttlMs: DESKTOP_APPROVAL_TTL_MS,\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-gateway.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4b",
+    "id": "U4b-e",
+    "guard": "I13b (R2-M8): askBeforeChanges passes computer_use.* through (the sabotage removes the pass-through: ask mode puts a second, generic question to the person about the act). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/local-runtime.ts",
+    "find": "      if (isDesktopTool(toolName)) return tools.invoke(toolName, args, context, options);\n      const ask = asker();",
+    "replace": "      const ask = asker();",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-gateway.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U4b",
+    "id": "U4b-f",
+    "guard": "2.2 step 7 / R6-B1 (fix U4b): pendingIdFor returns the NEWEST pending record for the tool, the stop the wrapper just caused (the sabotage drops the reverse: the oldest pending one is returned). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-tools.ts",
+    "find": "    const newestFirst = [...this.held.values()].reverse();",
+    "replace": "    const newestFirst = [...this.held.values()];",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-tools.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-a",
+    "guard": "I3 (2.4 step 5): nothing is pressed without the person's yes (the sabotage auto-approves: every no, throw, cancel and timeout presses). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "        const yes = await ask(view, options);",
+    "replace": "        const yes = true;",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-b",
+    "guard": "I4 (2.2 step 4): verb `type` is refused by the wrapper before any card (the sabotage removes the check: the call reaches the gateway and is not the wrapper's DESKTOP_VERB_NOT_IN_SLICE refusal). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "        if (a.verb === 'type') return refuse(toolName, a, workspaceId, DESKTOP_VERB_NOT_IN_SLICE, PLAIN_REFUSAL[DESKTOP_VERB_NOT_IN_SLICE]);\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-c",
+    "guard": "I2b (2.2 step 4): any `address` is refused by the wrapper before any card (the sabotage removes the check). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "        if (Object.prototype.hasOwnProperty.call(a, 'address') && a.address !== undefined) return refuse(toolName, a, workspaceId, DESKTOP_ADDRESS_NOT_IN_SLICE, PLAIN_REFUSAL[DESKTOP_ADDRESS_NOT_IN_SLICE]);\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-d",
+    "guard": "I2f (2.6, R5-M5): a consent word in perceivedName is DESKTOP_CONSENT_NAME before any card (the sabotage removes the check). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "        if (isConsentName(a.perceivedName)) return refuse(toolName, a, workspaceId, DESKTOP_CONSENT_NAME, PLAIN_REFUSAL[DESKTOP_CONSENT_NAME]);\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-e",
+    "guard": "I5f (2.4 step 5, R5-B1): the finally revokes an approved, unspent yes (the sabotage removes the revoke: the withdrawn yes stays usable and the identical repeat presses with no second card). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "          } else if (record?.status === 'approved' && !record.consumedAt) {\n            await store.revoke(workspaceId, approvalId);\n",
+    "replace": "          } else if (false) {\n",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-f",
+    "guard": "I49 (2.4 step 5, R5-M1): asked only for awaiting_decision with a pending record (the sabotage asks on any approval stop: the asked counter is 1 on every refusal row). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "          if (!pending || !approvalId || !store) {",
+    "replace": "          if (!store) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-g",
+    "guard": "I15 (2.4 step 5, R6-m1): every model- or screen-written card string is cut, passed through safeText and JSON-quoted (the sabotage prints it raw: a newline forges a labelled line). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "  return JSON.stringify(safeText(String(value ?? '').slice(0, DESKTOP_CARD_MAX_CHARS)));",
+    "replace": "  return '\"' + String(value ?? '') + '\"';",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-h",
+    "guard": "I16/I23 (2.4 step 7, R5-M2): `replayed` is read before status (the sabotage drops the replay case: a repeat reads as a fresh `verified`, done). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "  if (result?.outcome === 'replayed') {",
+    "replace": "  if (false) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-i",
+    "guard": "FIX-U5: the stop the CLI gateway really throws (rebuild: own name ApprovalRequiredError) is recognised (the sabotage restores the old name-only check: the real stop is rethrown raw, no card is asked). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "  if (error instanceof InvocationApprovalRequiredError) return true;\n  if (!error || typeof error !== 'object') return false;\n  const e = error as { reason?: unknown; name?: unknown };\n  return typeof e.reason === 'string' && (APPROVAL_REFUSAL_REASONS as readonly string[]).includes(e.reason)\n    && typeof e.name === 'string' && STOP_NAMES.includes(e.name);",
+    "replace": "  const e = error as any;\n  return Boolean(e) && typeof e === 'object' && typeof e.reason === 'string' && (e.name === 'InvocationApprovalRequiredError' || e.constructor?.name === 'InvocationApprovalRequiredError');",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U5",
+    "id": "U5-j",
+    "guard": "FIX-U5: the structural fallback needs a KNOWN refusal reason (the sabotage accepts any string reason: an ApprovalRequiredError with reason not_a_reason is turned into a refusal instead of rethrown untouched). Rebuilds dist and puts the original back.",
+    "file": "packages/scarloop-cli/runtime/desktop-wrapper.ts",
+    "find": "  return typeof e.reason === 'string' && (APPROVAL_REFUSAL_REASONS as readonly string[]).includes(e.reason)\n",
+    "replace": "  return typeof e.reason === 'string'\n",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "sh",
+      "-c",
+      "T=$(mktemp -d) && cp -Rp dist \"$T/dist\" || exit 0; if npm run build >/dev/null 2>&1; then node --import ./test/temp-root.mjs --test test/desktop-wrapper.test.mjs; s=$?; else echo 'sabotage build failed: counted as not red'; s=0; fi; rm -rf dist && mv \"$T/dist\" dist && rmdir \"$T\"; exit $s"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U6",
+    "id": "U6-a",
+    "guard": "F1 / I5: a confirmed computer_use.act with a prose proof is VERIFIED, readbackDigest = sha256(proof) (the sabotage drops the digest: the act is signed UNCERTAIN)",
+    "file": "packages/scarloop-cli/src/audit-sink.mjs",
+    "find": "  if (entry.toolName === DESKTOP_ACT_TOOL && proof.length > 0) return sha256Hex(proof);\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-audit.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U6",
+    "id": "U6-b",
+    "guard": "F1b / I5c: an act whose read-back is not_found (refused, not_delivered) is FAILED (the sabotage removes the mapping: it is signed UNCERTAIN)",
+    "file": "packages/scarloop-cli/src/audit-sink.mjs",
+    "find": ": nothingSent(entry) ? 'FAILED' : 'UNCERTAIN'",
+    "replace": ": 'UNCERTAIN'",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-audit.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U6",
+    "id": "U6-c",
+    "guard": "F3 / I6 / I6c: a computer_use.* read that threw is DENIED, never READ (the sabotage drops the outcome check: a thrown snapshot refusal is signed as an allowed read)",
+    "file": "packages/scarloop-cli/src/audit-sink.mjs",
+    "find": "&& (!isComputerUse(entry.toolName) || entry.outcome === 'success');",
+    "replace": ";",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-audit.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U6",
+    "id": "U6-c2",
+    "guard": "FIX-U6b: F3 is limited to computer_use.* (the sabotage applies it to every tool: a failing mcp__/tool.propose/file.read read is signed DENIED, as CC3-b3 and LT-5 forbid)",
+    "file": "packages/scarloop-cli/src/audit-sink.mjs",
+    "find": "&& (!isComputerUse(entry.toolName) || entry.outcome === 'success');",
+    "replace": "&& entry.outcome === 'success';",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-audit.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U6",
+    "id": "U6-d",
+    "guard": "I19 (2.5): reasonOf is applied on the refusal-line branch (the sabotage writes the raw refusal text: the planted element name is signed)",
+    "file": "packages/scarloop-cli/src/audit-sink.mjs",
+    "find": "String(reasonOf(entry, refusalText(entry))).slice(0, 500)",
+    "replace": "refusalText(entry).slice(0, 500)",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-audit.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U6",
+    "id": "U6-e",
+    "guard": "I51 (2.5, R6-M3): reasonOf applies to desktop.rules (the sabotage limits it to computer_use.*: a failed rule change's message, naming the app and element, is signed)",
+    "file": "packages/scarloop-cli/src/audit-sink.mjs",
+    "find": " || toolName === DESKTOP_RULES_TOOL)",
+    "replace": ")",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-audit.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-a",
+    "guard": "I32 (2.2 step 1): the start checks run in the contract order (the sabotage moves the RLM check before the watcher check: with NO_WATCHER..RLM failing, RLM is named)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    // 8. the person's `desktop watch` is attached",
+    "replace": "    if (body?.rlm === 'model') return refuse('DESKTOP_RLM_MODEL', 'moved');\n    // 8. the person's `desktop watch` is attached",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-b",
+    "guard": "R3-M1 / I32: desktop with rlm:'model' is 409 DESKTOP_RLM_MODEL before providerFor (the sabotage removes the check: the route reaches the model)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    if (body?.rlm === 'model') return refuse('DESKTOP_RLM_MODEL',",
+    "replace": "    if (false) return refuse('DESKTOP_RLM_MODEL',",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-c",
+    "guard": "I21 (2.2 step 2): agentRunHeld throws DESKTOP_RUN_NOT_DRIVEN for desktop on a run that is not driven by the driver (the sabotage removes the check)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    if (desktopRunRefused(opts, 'agent')) throw desktopRunError();\n",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-c2",
+    "guard": "I8/I21 (2.2 step 2): POST /v1/agent-runs with desktop:true is 400 DESKTOP_RUN_NOT_DRIVEN before anything runs (the sabotage removes the route check)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "        if (route === 'agent' && body?.desktop !== undefined && body?.desktop !== null && body?.desktop !== false) {",
+    "replace": "        if (false) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-d",
+    "guard": "I18 (F8): SCARLOOP_TRACE_FILE set is 409 DESKTOP_TRACE_ON (the sabotage removes the check)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    if ((deps.env ?? process.env).SCARLOOP_TRACE_FILE) return refuse(",
+    "replace": "    if (false) return refuse(",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-e",
+    "guard": "I6b (2.8): the Accessibility preflight refuses a grant that is not 'granted' (the sabotage removes the check)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    if (access?.accessibility !== 'granted') {",
+    "replace": "    if (false) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-f",
+    "guard": "I43 (2.3 item 8): the marker is cleared when the desktop run ends (the sabotage keeps it set: a cancelled drive leaves the marker)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    desktopRunNow = null;\n    activeDesktopRun = null;\n",
+    "replace": "    desktopRunNow = null;\n",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-g",
+    "guard": "I20 (2.2 step 3): mode read offers computer_use.snapshot only (the sabotage offers computer_use.act too)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "[DESKTOP_READ_TOOL, ...(canWrite ? [DESKTOP_ACT_TOOL] : [])]",
+    "replace": "[DESKTOP_READ_TOOL, DESKTOP_ACT_TOOL]",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-h",
+    "guard": "I8 (2.10 item 1): the non-streamed agent route never passes desktop (the sabotage passes it: the run is refused DESKTOP_RUN_NOT_DRIVEN and the route answers 500)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "{ model, effort, attach, mode, entry: 'sdk', task: body.task, frontOff: body.front === 'off',",
+    "replace": "{ model, effort, attach, mode, entry: 'sdk', task: body.task, frontOff: body.front === 'off', desktop: true,",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7a",
+    "id": "U7a-i",
+    "guard": "FIX-U7a (2.8, I6b): the permissions parser reads data.accessibility.state, the shape agent-desktop 1.2.0 really prints (measured 2026-11-23; the sabotage drops the .state read: the measured granted line is read as unknown)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    const state = a && typeof a === 'object' ? a.state : undefined;",
+    "replace": "    const state = undefined;",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/desktop-run.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-a",
+    "guard": "I3d: POST /v1/desktop/answer needs the live watcher's secret (the sabotage accepts an answer with no secret)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "        if (!desktopWatcher.verify(secret)) return send(res, 403, { error: 'only the live `scarloop desktop watch` window may answer a question', code: 'NOT_THE_WATCHER' });",
+    "replace": "        if (false) return send(res, 403, { error: 'only the live `scarloop desktop watch` window may answer a question', code: 'NOT_THE_WATCHER' });",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-b",
+    "guard": "I3f (b), R6-M1: an answer is accepted only from the watcher the ask's run is bound to (the sabotage accepts any live watcher)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "        if (!me || ask.watchId !== me.watchId) return send(res, 403,",
+    "replace": "        if (!me) return send(res, 403,",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-c",
+    "guard": "I3f (a), R6-M1: when the run's watcher expires or is replaced the run ends DESKTOP_WATCHER_LOST and its asks are a no (the sabotage never ends it)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "    if (cur && cur.watchId === run.watchId) return false;\n    const d = drives.get(run.driveId);",
+    "replace": "    return false;\n    const d = drives.get(run.driveId);",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-d",
+    "guard": "I3/I3c: an ask times out at DESKTOP_ASK_TIMEOUT_MS and its id is then 404 (the sabotage makes the harness's ask timer never fire)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "      timer = setTimeout(() => settle(false), desktopAskMs);",
+    "replace": "      timer = setTimeout(() => settle(false), 2147483647);",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-e",
+    "guard": "I3c: the driver is never handed the ask id; drive next/step during a pending ask is exactly {kind:'waiting'} (the sabotage adds the id to the drive answer)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "          return send(res, 200, await d.bridge.next(driveWait(body.waitMs, deps.driveStepWaitMs ?? DRIVE_STEP_WAIT_MS)));",
+    "replace": "          return send(res, 200, { ...(await d.bridge.next(driveWait(body.waitMs, deps.driveStepWaitMs ?? DRIVE_STEP_WAIT_MS))), ...(desktopAsks.size ? { ask: [...desktopAsks.keys()][0] } : {}) });",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-f",
+    "guard": "I3, R4-B1: a harness whose ask timeout plus act budget reaches the drive step wait does not boot (the sabotage removes the check)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "  if (![askMs, actBudgetMs, stepWaitMs].every((n) => Number.isFinite(n) && n > 0) || !(askMs + actBudgetMs < stepWaitMs)) {",
+    "replace": "  if (false) {",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-g",
+    "guard": "I3c: an ask id is accepted once; a spent id is 404 (the sabotage leaves the answered ask in desktopAsks)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "        desktopAsks.delete(id);\n        if (timer) clearTimeout(timer);",
+    "replace": "        if (timer) clearTimeout(timer);",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7b",
+    "id": "U7b-h",
+    "guard": "I22b: POST /v1/desktop/answer is a refuse route while a planner session is open (the sabotage flips it to safe)",
+    "file": "packages/scarloop-cli/src/harness.mjs",
+    "find": "  R('POST', '/v1/desktop/answer', 'refuse', 'desktop-answer'),",
+    "replace": "  R('POST', '/v1/desktop/answer', 'safe', 'desktop-answer'),",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7c",
+    "id": "U7c-a",
+    "guard": "I41 (2.2): mcp --drive --desktop adds desktop:true to POST /v1/drive/open (the sabotage drops it from createDriveMcp's post body)",
+    "file": "packages/scarloop-cli/src/mcp-stdio.mjs",
+    "find": "{ prompt: task, cwd, ...(desktop === true ? { desktop: true } : {}) }",
+    "replace": "{ prompt: task, cwd }",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/mcp-desktop-flag.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7c",
+    "id": "U7c-a2",
+    "guard": "I41 (2.2): drive open --desktop adds desktop:true to POST /v1/drive/open (the sabotage drops it from the CLI's post body)",
+    "file": "packages/scarloop-cli/src/cli.mjs",
+    "find": ", ...(desktop ? { desktop: true } : {}) }, DRIVE_TIMEOUT_MS)",
+    "replace": " }, DRIVE_TIMEOUT_MS)",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/mcp-desktop-flag.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7c",
+    "id": "U7c-b",
+    "guard": "I45 (2.2 step 6b, R4-B1): a waiting answer clears the turn so the next MCP call posts /v1/drive/next (the sabotage reverts the fix: call 2 re-posts the consumed turn, 409 DRIVE_NO_SUCH_TURN)",
+    "file": "packages/scarloop-cli/src/mcp-stdio.mjs",
+    "find": "if (b.kind === 'waiting') drive.turn = null; ",
+    "replace": "",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "test/mcp-desktop-flag.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7c",
+    "id": "U7c-c",
+    "guard": "I47 (2.2 step 5): only exactly y allows; an empty line (Enter alone) is a no (the sabotage treats an empty line as yes)",
+    "file": "packages/scarloop-cli/src/desktop-watch.mjs",
+    "find": "export const isAllow = (line) => line === 'y';",
+    "replace": "export const isAllow = (line) => line === 'y' || line === '';",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch-window.test.mjs"
+    ],
+    "expectRed": true
+  },
+  {
+    "unit": "U7c",
+    "id": "U7c-d",
+    "guard": "I3d (2.2 step 5): the watch window never prints the watcher's secret (the sabotage prints it on start)",
+    "file": "packages/scarloop-cli/src/desktop-watch.mjs",
+    "find": "  io.out('Watching for desktop questions.",
+    "replace": "  io.out('watcher secret ' + secret + '\\n');\n  io.out('Watching for desktop questions.",
+    "cwd": "packages/scarloop-cli",
+    "cmd": [
+      "node",
+      "--import",
+      "./test/temp-root.mjs",
+      "--test",
+      "--test-timeout=60000",
+      "test/desktop-watch-window.test.mjs"
+    ],
+    "expectRed": true
+  }
+]

@@ -1,0 +1,1 @@
+["^src/symbolic[^/]*\\.mjs$", "^src/symbolic-cases\\.json$", "^scripts/stamp-bench\\.mjs$", "^scripts/project-key\\.mjs$", "^test/symbolic-"]

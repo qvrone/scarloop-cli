@@ -1,0 +1,1848 @@
+{
+  "check_def": {
+    "gsm.c.alpha.110": {
+      "behaviour": "There are a few other things that you’ll need to consider at alpha. You’ll need to show that you’ve started to think about: the sorts of programming tools you’d like to choose for beta and why you’d get value for money",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.111": {
+      "behaviour": "There are a few other things that you’ll need to consider at alpha. You’ll need to show that you’ve started to think about: how you’ll identify threats to your service, how you’ll deal with them and how you’ll stay up to date with threats",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.112": {
+      "behaviour": "There are a few other things that you’ll need to consider at alpha. You’ll need to show that you’ve started to think about: how you’ll open source your code - and with offline channels, how you’ll share your methods and processes",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.113": {
+      "behaviour": "There are a few other things that you’ll need to consider at alpha. You’ll need to show that you’ve started to think about: whether or not you’re going to be using common platforms",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.114": {
+      "behaviour": "There are a few other things that you’ll need to consider at alpha. You’ll need to show that you’ve started to think about: how your users would be affected if the online part of your service had technical problems",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.24": {
+      "behaviour": "By the end of alpha, you should be in a position to decide which of the ideas you’ve tested are worth taking forward to beta.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.59": {
+      "behaviour": "By the end of alpha, make sure you’re clear what can be changed and how difficult or costly it would be to make those changes.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.68": {
+      "behaviour": "Use the alpha phase to explore any immovable constraints in legislation, contracts or legacy technology that affect the service you’re planning to build. By the end of alpha, you should be able to explain: how you’ll create a service that meets user needs while working within these constraints",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.69": {
+      "behaviour": "Use the alpha phase to explore any immovable constraints in legislation, contracts or legacy technology that affect the service you’re planning to build. By the end of alpha, you should be able to explain: where they’re the type of constraints that can be removed over the long term (for example, by changing a technology platform or contracting with suppliers in a different way), the organisation’s plan for doing this",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.88": {
+      "behaviour": "With an online prototype, you cannot apply the full range of technical accessibility tests you’d use for production code. But at alpha, you should be able to show that you: understand the WCAG accessibility principles - this will help you identify and test any specific accessibility challenges you’re likely to face with your service",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.89": {
+      "behaviour": "With an online prototype, you cannot apply the full range of technical accessibility tests you’d use for production code. But at alpha, you should be able to show that you: are including disabled people in your user research",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.92": {
+      "behaviour": "Either way, by the end of alpha you should have a plan for how you’re going to tackle accessibility at beta.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.95": {
+      "behaviour": "You should also be able to show that you’ve considered inclusion in the wider sense. This means: you’ve thought about whether there are likely to be pain points for particular groups of people when accessing the service (for example, if you’re asking for someone’s permanent address and your users include homeless people, you’ll need to show that you’ve got a plan to stop them being excluded)",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.96": {
+      "behaviour": "You should also be able to show that you’ve considered inclusion in the wider sense. This means: including people with low levels of digital confidence in your user research",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.97": {
+      "behaviour": "You should also be able to show that you’ve considered inclusion in the wider sense. This means: you’ve started thinking about how you’ll design the assisted digital support model for people who need help doing things online",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.alpha.99": {
+      "behaviour": "Alpha is finished when you’ve got a prototype that’s substantial enough to help you make a decision about whether to move on to the beta phase or not.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.42": {
+      "behaviour": "To meet point 2 of the standard, you’ll need to show how your service fits into the wider user journey and supports users from start to finish.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.48": {
+      "behaviour": "At your beta assessment, you’ll need to show how the service you’ve built operates within that wider journey, working across organisational boundaries where necessary.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.62": {
+      "behaviour": "If you’re building a service that reuses information users have already provided to another part of government, you’ll need to show that users’ information is being shared in a way that’s secure, stable and works at scale.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.64": {
+      "behaviour": "You’ll also need to make sure any information sharing happens in a way that protects users’ privacy.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.72": {
+      "behaviour": "You should also be able to explain: how you know your assisted digital support model helps users online",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.73": {
+      "behaviour": "You should also be able to explain: how you’ve set up your user support model",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.74": {
+      "behaviour": "You should also be able to show that the organisation as a whole is tackling any long term constraints that make it difficult to improve offline channels.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.77": {
+      "behaviour": "You should be able to explain how you’re involving colleagues from operational delivery in: prioritising what you work on",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.78": {
+      "behaviour": "You should be able to explain how you’re involving colleagues from operational delivery in: designing how the service works - for example, by inviting them to attend and analyse user research",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.79": {
+      "behaviour": "And you should be able to explain the organisation’s process for solving problems that show up in one channel, but need to be fixed by making changes in another.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.81": {
+      "behaviour": "As part of providing a service that everyone can use, at your beta assessment you’ll need to show how you’ve run regular accessibility testing on your service and run research sessions with disabled people.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.82": {
+      "behaviour": "You’ll also need to talk about the results of your accessibility audit and fix any issues before moving into public beta.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.83": {
+      "behaviour": "You’ll need to show that you’ve considered whether the service has any pain points that might lead to people being excluded, and what steps you are taking to address them.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.beta.84": {
+      "behaviour": "When you move into public beta, you will need to publish an accessibility page for your service.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.discovery.102": {
+      "behaviour": "Your discovery is finished when you’ve decided whether or not you want to move on to alpha.",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.discovery.104": {
+      "behaviour": "Your discovery is finished when you’ve decided whether or not you want to move on to alpha. There a couple of factors that play into this decision, including whether: there’s a viable service you could build that would make it easier for users to do the thing they need to do",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    },
+    "gsm.c.discovery.105": {
+      "behaviour": "Your discovery is finished when you’ve decided whether or not you want to move on to alpha. There a couple of factors that play into this decision, including whether: it’s cost effective to pursue the problem - this means weighing up how much it’d cost against how much of an improvement you think you could make",
+      "evidence_kind": "answer",
+      "predicate": "answered"
+    }
+  },
+  "covers": "How the discovery phase works; How the alpha phase works; How the beta phase works; How the live phase works",
+  "facts": [
+    {
+      "args": [
+        "gsm.discovery",
+        "govuk-service",
+        1
+      ],
+      "id": "gsm.f.1",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#2@17-46",
+        "quote": "How the discovery phase works"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "govuk-service",
+        2
+      ],
+      "id": "gsm.f.2",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#2@17-42",
+        "quote": "How the alpha phase works"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "govuk-service",
+        3
+      ],
+      "id": "gsm.f.3",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#2@17-41",
+        "quote": "How the beta phase works"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "govuk-service",
+        4
+      ],
+      "id": "gsm.f.4",
+      "rel": "phase_of",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#2@17-41",
+        "quote": "How the live phase works"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.discovery"
+      ],
+      "id": "gsm.f.5",
+      "rel": "dep",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#22@903-1012",
+        "quote": "discovery should help you work out whether you want to move forward to the alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.discovery"
+      ],
+      "id": "gsm.f.6",
+      "rel": "dep",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#28@1630-1729",
+        "quote": "discovery that you do not think it’s worth running an alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.alpha"
+      ],
+      "id": "gsm.f.7",
+      "rel": "dep",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#17@476-566",
+        "quote": "beta phase is where you take your best idea from alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm.beta"
+      ],
+      "id": "gsm.f.8",
+      "rel": "dep",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#17@845-914",
+        "quote": "live assessment at the end of the public beta"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm.beta"
+      ],
+      "id": "gsm.f.9",
+      "rel": "dep",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#18@915-952",
+        "quote": "beta preparing for live"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm.beta"
+      ],
+      "id": "gsm.f.10",
+      "rel": "dep",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#32@1974-2197",
+        "quote": "live phase, you’ll need to show that you’ve used the beta"
+      }
+    },
+    {
+      "args": [
+        "gsm.discovery",
+        "gsm.c.discovery.102"
+      ],
+      "id": "gsm.f.11",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#102@8375-8466",
+        "quote": "Your discovery is finished when you’ve decided whether or not you want to move on"
+      }
+    },
+    {
+      "args": [
+        "gsm.discovery",
+        "gsm.c.discovery.104"
+      ],
+      "id": "gsm.f.12",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#104@8544-8652",
+        "quote": "there’s a viable service you could build that would make it easier for users to"
+      }
+    },
+    {
+      "args": [
+        "gsm.discovery",
+        "gsm.c.discovery.105"
+      ],
+      "id": "gsm.f.13",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#105@8655-8800",
+        "quote": "it’s cost effective to pursue the problem - this means weighing up how much it’d"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.24"
+      ],
+      "id": "gsm.f.14",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#24@1302-1427",
+        "quote": "By the end of alpha, you should be in a position to decide which of"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.59"
+      ],
+      "id": "gsm.f.15",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#59@4885-5011",
+        "quote": "By the end of alpha, make sure you’re clear what can be changed and how"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.68"
+      ],
+      "id": "gsm.f.16",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#68@5812-5900",
+        "quote": "how you’ll create a service that meets user needs while working within these constraints"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.69"
+      ],
+      "id": "gsm.f.17",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#69@5903-6117",
+        "quote": "where they’re the type of constraints that can be removed over the long term (for"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.88"
+      ],
+      "id": "gsm.f.18",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#88@7979-8140",
+        "quote": "understand the WCAG accessibility principles - this will help you identify and test any specific"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.89"
+      ],
+      "id": "gsm.f.19",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#89@8143-8194",
+        "quote": "are including disabled people in your user research"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.92"
+      ],
+      "id": "gsm.f.20",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#92@8505-8613",
+        "quote": "Either way, by the end of alpha you should have a plan for how you’re"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.95"
+      ],
+      "id": "gsm.f.21",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#95@8713-9010",
+        "quote": "you’ve thought about whether there are likely to be pain points for particular groups of"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.96"
+      ],
+      "id": "gsm.f.22",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#96@9013-9089",
+        "quote": "including people with low levels of digital confidence in your user research"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.97"
+      ],
+      "id": "gsm.f.23",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#97@9092-9219",
+        "quote": "you’ve started thinking about how you’ll design the assisted digital support model for people who"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.99"
+      ],
+      "id": "gsm.f.24",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#99@9259-9409",
+        "quote": "Alpha is finished when you’ve got a prototype that’s substantial enough to help you make"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.110"
+      ],
+      "id": "gsm.f.25",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#110@10313-10407",
+        "quote": "the sorts of programming tools you’d like to choose for beta and why you’d get"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.111"
+      ],
+      "id": "gsm.f.26",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#111@10410-10524",
+        "quote": "how you’ll identify threats to your service, how you’ll deal with them and how you’ll"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.112"
+      ],
+      "id": "gsm.f.27",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#112@10527-10632",
+        "quote": "how you’ll open source your code - and with offline channels, how you’ll share your"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.113"
+      ],
+      "id": "gsm.f.28",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#113@10635-10691",
+        "quote": "whether or not you’re going to be using common platforms"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm.c.alpha.114"
+      ],
+      "id": "gsm.f.29",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#114@10694-10784",
+        "quote": "how your users would be affected if the online part of your service had technical"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.42"
+      ],
+      "id": "gsm.f.30",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#42@2376-2519",
+        "quote": "To meet point 2 of the standard, you’ll need to show how your service fits"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.48"
+      ],
+      "id": "gsm.f.31",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#48@2895-3062",
+        "quote": "At your beta assessment, you’ll need to show how the service you’ve built operates within"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.62"
+      ],
+      "id": "gsm.f.32",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#62@4239-4461",
+        "quote": "If you’re building a service that reuses information users have already provided to another part"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.64"
+      ],
+      "id": "gsm.f.33",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#64@4570-4670",
+        "quote": "You’ll also need to make sure any information sharing happens in a way that protects"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.72"
+      ],
+      "id": "gsm.f.34",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#72@5168-5235",
+        "quote": "how you know your assisted digital support model helps users online"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.73"
+      ],
+      "id": "gsm.f.35",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#73@5238-5279",
+        "quote": "how you’ve set up your user support model"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.74"
+      ],
+      "id": "gsm.f.36",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#74@5280-5434",
+        "quote": "You should also be able to show that the organisation as a whole is tackling"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.77"
+      ],
+      "id": "gsm.f.37",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#77@5617-5646",
+        "quote": "prioritising what you work on"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.78"
+      ],
+      "id": "gsm.f.38",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#78@5649-5748",
+        "quote": "designing how the service works - for example, by inviting them to attend and analyse"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.79"
+      ],
+      "id": "gsm.f.39",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#79@5749-5910",
+        "quote": "And you should be able to explain the organisation’s process for solving problems that show"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.81"
+      ],
+      "id": "gsm.f.40",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#81@5956-6162",
+        "quote": "As part of providing a service that everyone can use, at your beta assessment you’ll"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.82"
+      ],
+      "id": "gsm.f.41",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#82@6163-6284",
+        "quote": "You’ll also need to talk about the results of your accessibility audit and fix any"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.83"
+      ],
+      "id": "gsm.f.42",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#83@6285-6456",
+        "quote": "You’ll need to show that you’ve considered whether the service has any pain points that"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm.c.beta.84"
+      ],
+      "id": "gsm.f.43",
+      "rel": "check",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#84@6457-6553",
+        "quote": "When you move into public beta, you will need to publish an accessibility page for"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_understand_the_wider_context_and_the"
+      ],
+      "id": "gsm.f.44",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#109@9063-9174",
+        "quote": "understand the wider context and the other services, teams and organisations"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_are_clear_on_how_what_you_re_working_on"
+      ],
+      "id": "gsm.f.45",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#110@9177-9251",
+        "quote": "are clear on how what you’re working on fits into that wider problem space"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_have_a_list_of_ideas_you_d_like_to_test"
+      ],
+      "id": "gsm.f.46",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#111@9254-9352",
+        "quote": "have a list of ideas you’d like to test at alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.discovery",
+        "gsm_a_list_of_ideas_you_d_like_to_test_at"
+      ],
+      "id": "gsm.f.47",
+      "rel": "makes",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#111@9254-9352",
+        "quote": "a list of ideas you’d like to test at alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_know_roughly_who_you_need_in_your_team"
+      ],
+      "id": "gsm.f.48",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#112@9355-9403",
+        "quote": "know roughly who you need in your team for alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_know_how_you_ll_measure_whether_you_ve"
+      ],
+      "id": "gsm.f.49",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#113@9406-9460",
+        "quote": "know how you’ll measure whether you’ve been successful"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_a_plan_for_how_you_re_going_to_tackle"
+      ],
+      "id": "gsm.f.50",
+      "rel": "makes",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#92@8505-8613",
+        "quote": "a plan for how you’re going to tackle accessibility at beta"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_a_prototype_that_s_substantial_enough_to"
+      ],
+      "id": "gsm.f.51",
+      "rel": "makes",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#99@9259-9409",
+        "quote": "a prototype that’s substantial enough to help you make a decision"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_you_can_create_something_that_meets"
+      ],
+      "id": "gsm.f.52",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#101@9465-9535",
+        "quote": "you can create something that meets users’ needs and is cost-effective"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_you_ll_have_the_budget_and_people"
+      ],
+      "id": "gsm.f.53",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#102@9538-9654",
+        "quote": "you’ll have the budget and people necessary to deliver what you need to"
+      }
+    },
+    {
+      "args": [
+        "gsm.alpha",
+        "gsm_start_working_on_a_beta_business"
+      ],
+      "id": "gsm.f.54",
+      "rel": "makes",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#105@9935-10075",
+        "quote": "start working on a beta business proposal"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_the_service_team_has_the_capacity_to"
+      ],
+      "id": "gsm.f.55",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#32@1598-1697",
+        "quote": "the service team has the capacity to sustain that learning and iteration"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_support_staff_can_cope_with_new_users"
+      ],
+      "id": "gsm.f.56",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#33@1700-1816",
+        "quote": "support staff can cope with new users who might struggle to use the service"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_the_understanding_of_user_needs_and_the"
+      ],
+      "id": "gsm.f.57",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#35@1849-1931",
+        "quote": "the understanding of user needs and the solution you identified in alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_the_success_metrics_you_identified_in"
+      ],
+      "id": "gsm.f.58",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#37@2042-2149",
+        "quote": "the success metrics you identified in alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_how_the_transaction_will_join_up_with"
+      ],
+      "id": "gsm.f.59",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#50@3192-3263",
+        "quote": "how the transaction will join up with GOV.UK guidance or any start page"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_a_subdomain_name_and_any_content_changes"
+      ],
+      "id": "gsm.f.60",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#51@3266-3313",
+        "quote": "a subdomain name and any content changes needed"
+      }
+    },
+    {
+      "args": [
+        "gsm.beta",
+        "gsm_publish_an_accessibility_page_for_your"
+      ],
+      "id": "gsm.f.61",
+      "rel": "makes",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#84@6457-6553",
+        "quote": "publish an accessibility page for your service"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_a_service_that_meets_the_needs_you"
+      ],
+      "id": "gsm.f.62",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#32@1974-2197",
+        "quote": "a service that meets the needs you identified at discovery and alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_the_people_who_support_your_users"
+      ],
+      "id": "gsm.f.63",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#42@3008-3136",
+        "quote": "the people who support your users understand the online part of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_you_re_securing_the_service_s"
+      ],
+      "id": "gsm.f.64",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#46@3432-3473",
+        "quote": "you’re securing the service’s information"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_appropriate_metrics_in_place_to_measure"
+      ],
+      "id": "gsm.f.65",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#47@3476-3595",
+        "quote": "appropriate metrics in place to measure the success of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_the_service_meets_accessibility"
+      ],
+      "id": "gsm.f.66",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#48@3598-3642",
+        "quote": "the service meets accessibility requirements"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_able_to_maintain_uptime_and_availability"
+      ],
+      "id": "gsm.f.67",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#49@3645-3730",
+        "quote": "able to maintain uptime and availability and monitor the status of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_able_to_continue_with_vulnerability_and"
+      ],
+      "id": "gsm.f.68",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#50@3733-3799",
+        "quote": "able to continue with vulnerability and penetration testing"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_able_to_continue_testing_service"
+      ],
+      "id": "gsm.f.69",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#51@3802-3853",
+        "quote": "able to continue testing service performance"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_able_to_maintain_quality_assurance"
+      ],
+      "id": "gsm.f.70",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#52@3856-3897",
+        "quote": "able to maintain quality assurance"
+      }
+    },
+    {
+      "args": [
+        "gsm.live",
+        "gsm_any_pain_points_that_might_lead_to"
+      ],
+      "id": "gsm.f.71",
+      "rel": "needs",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#53@3900-4002",
+        "quote": "any pain points that might lead to people being excluded"
+      }
+    },
+    {
+      "args": [
+        "gsm_a_list_of_ideas_you_d_like_to_test_at"
+      ],
+      "id": "gsm.f.72",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#111@9254-9352",
+        "quote": "a list of ideas you’d like to test at alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_a_plan_for_how_you_re_going_to_tackle"
+      ],
+      "id": "gsm.f.73",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#92@8505-8613",
+        "quote": "a plan for how you’re going to tackle accessibility at beta"
+      }
+    },
+    {
+      "args": [
+        "gsm_a_prototype_that_s_substantial_enough_to"
+      ],
+      "id": "gsm.f.74",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#99@9259-9409",
+        "quote": "a prototype that’s substantial enough to help you make a decision"
+      }
+    },
+    {
+      "args": [
+        "gsm_a_service_that_meets_the_needs_you"
+      ],
+      "id": "gsm.f.75",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#32@1974-2197",
+        "quote": "a service that meets the needs you identified at discovery and alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_a_subdomain_name_and_any_content_changes"
+      ],
+      "id": "gsm.f.76",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#51@3266-3313",
+        "quote": "a subdomain name and any content changes needed"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_continue_testing_service"
+      ],
+      "id": "gsm.f.77",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#51@3802-3853",
+        "quote": "able to continue testing service performance"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_continue_with_vulnerability_and"
+      ],
+      "id": "gsm.f.78",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#50@3733-3799",
+        "quote": "able to continue with vulnerability and penetration testing"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_maintain_quality_assurance"
+      ],
+      "id": "gsm.f.79",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#52@3856-3897",
+        "quote": "able to maintain quality assurance"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_maintain_uptime_and_availability"
+      ],
+      "id": "gsm.f.80",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#49@3645-3730",
+        "quote": "able to maintain uptime and availability and monitor the status of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_any_pain_points_that_might_lead_to"
+      ],
+      "id": "gsm.f.81",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#53@3900-4002",
+        "quote": "any pain points that might lead to people being excluded"
+      }
+    },
+    {
+      "args": [
+        "gsm_appropriate_metrics_in_place_to_measure"
+      ],
+      "id": "gsm.f.82",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#47@3476-3595",
+        "quote": "appropriate metrics in place to measure the success of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_are_clear_on_how_what_you_re_working_on"
+      ],
+      "id": "gsm.f.83",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#110@9177-9251",
+        "quote": "are clear on how what you’re working on fits into that wider problem space"
+      }
+    },
+    {
+      "args": [
+        "gsm_have_a_list_of_ideas_you_d_like_to_test"
+      ],
+      "id": "gsm.f.84",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#111@9254-9352",
+        "quote": "have a list of ideas you’d like to test at alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_how_the_transaction_will_join_up_with"
+      ],
+      "id": "gsm.f.85",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#50@3192-3263",
+        "quote": "how the transaction will join up with GOV.UK guidance or any start page"
+      }
+    },
+    {
+      "args": [
+        "gsm_know_how_you_ll_measure_whether_you_ve"
+      ],
+      "id": "gsm.f.86",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#113@9406-9460",
+        "quote": "know how you’ll measure whether you’ve been successful"
+      }
+    },
+    {
+      "args": [
+        "gsm_know_roughly_who_you_need_in_your_team"
+      ],
+      "id": "gsm.f.87",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#112@9355-9403",
+        "quote": "know roughly who you need in your team for alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_publish_an_accessibility_page_for_your"
+      ],
+      "id": "gsm.f.88",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#84@6457-6553",
+        "quote": "publish an accessibility page for your service"
+      }
+    },
+    {
+      "args": [
+        "gsm_start_working_on_a_beta_business"
+      ],
+      "id": "gsm.f.89",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#105@9935-10075",
+        "quote": "start working on a beta business proposal"
+      }
+    },
+    {
+      "args": [
+        "gsm_support_staff_can_cope_with_new_users"
+      ],
+      "id": "gsm.f.90",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#33@1700-1816",
+        "quote": "support staff can cope with new users who might struggle to use the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_people_who_support_your_users"
+      ],
+      "id": "gsm.f.91",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#42@3008-3136",
+        "quote": "the people who support your users understand the online part of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_service_meets_accessibility"
+      ],
+      "id": "gsm.f.92",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#48@3598-3642",
+        "quote": "the service meets accessibility requirements"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_service_team_has_the_capacity_to"
+      ],
+      "id": "gsm.f.93",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#32@1598-1697",
+        "quote": "the service team has the capacity to sustain that learning and iteration"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_success_metrics_you_identified_in"
+      ],
+      "id": "gsm.f.94",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#37@2042-2149",
+        "quote": "the success metrics you identified in alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_understanding_of_user_needs_and_the"
+      ],
+      "id": "gsm.f.95",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#35@1849-1931",
+        "quote": "the understanding of user needs and the solution you identified in alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_understand_the_wider_context_and_the"
+      ],
+      "id": "gsm.f.96",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#109@9063-9174",
+        "quote": "understand the wider context and the other services, teams and organisations"
+      }
+    },
+    {
+      "args": [
+        "gsm_you_can_create_something_that_meets"
+      ],
+      "id": "gsm.f.97",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#101@9465-9535",
+        "quote": "you can create something that meets users’ needs and is cost-effective"
+      }
+    },
+    {
+      "args": [
+        "gsm_you_ll_have_the_budget_and_people"
+      ],
+      "id": "gsm.f.98",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#102@9538-9654",
+        "quote": "you’ll have the budget and people necessary to deliver what you need to"
+      }
+    },
+    {
+      "args": [
+        "gsm_you_re_securing_the_service_s"
+      ],
+      "id": "gsm.f.99",
+      "rel": "fact_key",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#46@3432-3473",
+        "quote": "you’re securing the service’s information"
+      }
+    },
+    {
+      "args": [
+        "gsm_a_service_that_meets_the_needs_you"
+      ],
+      "id": "gsm.f.100",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#32@1974-2197",
+        "quote": "a service that meets the needs you identified at discovery and alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_a_subdomain_name_and_any_content_changes"
+      ],
+      "id": "gsm.f.101",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#51@3266-3313",
+        "quote": "a subdomain name and any content changes needed"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_continue_testing_service"
+      ],
+      "id": "gsm.f.102",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#51@3802-3853",
+        "quote": "able to continue testing service performance"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_continue_with_vulnerability_and"
+      ],
+      "id": "gsm.f.103",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#50@3733-3799",
+        "quote": "able to continue with vulnerability and penetration testing"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_maintain_quality_assurance"
+      ],
+      "id": "gsm.f.104",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#52@3856-3897",
+        "quote": "able to maintain quality assurance"
+      }
+    },
+    {
+      "args": [
+        "gsm_able_to_maintain_uptime_and_availability"
+      ],
+      "id": "gsm.f.105",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#49@3645-3730",
+        "quote": "able to maintain uptime and availability and monitor the status of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_any_pain_points_that_might_lead_to"
+      ],
+      "id": "gsm.f.106",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#53@3900-4002",
+        "quote": "any pain points that might lead to people being excluded"
+      }
+    },
+    {
+      "args": [
+        "gsm_appropriate_metrics_in_place_to_measure"
+      ],
+      "id": "gsm.f.107",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#47@3476-3595",
+        "quote": "appropriate metrics in place to measure the success of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_are_clear_on_how_what_you_re_working_on"
+      ],
+      "id": "gsm.f.108",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#110@9177-9251",
+        "quote": "are clear on how what you’re working on fits into that wider problem space"
+      }
+    },
+    {
+      "args": [
+        "gsm_have_a_list_of_ideas_you_d_like_to_test"
+      ],
+      "id": "gsm.f.109",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#111@9254-9352",
+        "quote": "have a list of ideas you’d like to test at alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_how_the_transaction_will_join_up_with"
+      ],
+      "id": "gsm.f.110",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#50@3192-3263",
+        "quote": "how the transaction will join up with GOV.UK guidance or any start page"
+      }
+    },
+    {
+      "args": [
+        "gsm_know_how_you_ll_measure_whether_you_ve"
+      ],
+      "id": "gsm.f.111",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#113@9406-9460",
+        "quote": "know how you’ll measure whether you’ve been successful"
+      }
+    },
+    {
+      "args": [
+        "gsm_know_roughly_who_you_need_in_your_team"
+      ],
+      "id": "gsm.f.112",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#112@9355-9403",
+        "quote": "know roughly who you need in your team for alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_support_staff_can_cope_with_new_users"
+      ],
+      "id": "gsm.f.113",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#33@1700-1816",
+        "quote": "support staff can cope with new users who might struggle to use the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_people_who_support_your_users"
+      ],
+      "id": "gsm.f.114",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#42@3008-3136",
+        "quote": "the people who support your users understand the online part of the service"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_service_meets_accessibility"
+      ],
+      "id": "gsm.f.115",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#48@3598-3642",
+        "quote": "the service meets accessibility requirements"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_service_team_has_the_capacity_to"
+      ],
+      "id": "gsm.f.116",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#32@1598-1697",
+        "quote": "the service team has the capacity to sustain that learning and iteration"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_success_metrics_you_identified_in"
+      ],
+      "id": "gsm.f.117",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#37@2042-2149",
+        "quote": "the success metrics you identified in alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_the_understanding_of_user_needs_and_the"
+      ],
+      "id": "gsm.f.118",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.beta",
+        "locator": "S.gsm.beta.txt#35@1849-1931",
+        "quote": "the understanding of user needs and the solution you identified in alpha"
+      }
+    },
+    {
+      "args": [
+        "gsm_understand_the_wider_context_and_the"
+      ],
+      "id": "gsm.f.119",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.discovery",
+        "locator": "S.gsm.discovery.txt#109@9063-9174",
+        "quote": "understand the wider context and the other services, teams and organisations"
+      }
+    },
+    {
+      "args": [
+        "gsm_you_can_create_something_that_meets"
+      ],
+      "id": "gsm.f.120",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#101@9465-9535",
+        "quote": "you can create something that meets users’ needs and is cost-effective"
+      }
+    },
+    {
+      "args": [
+        "gsm_you_ll_have_the_budget_and_people"
+      ],
+      "id": "gsm.f.121",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.alpha",
+        "locator": "S.gsm.alpha.txt#102@9538-9654",
+        "quote": "you’ll have the budget and people necessary to deliver what you need to"
+      }
+    },
+    {
+      "args": [
+        "gsm_you_re_securing_the_service_s"
+      ],
+      "id": "gsm.f.122",
+      "rel": "external",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#46@3432-3473",
+        "quote": "you’re securing the service’s information"
+      }
+    },
+    {
+      "args": [
+        "gsm.live"
+      ],
+      "id": "gsm.f.123",
+      "rel": "open_end",
+      "src": {
+        "basis": "stated",
+        "id": "S.gsm.live",
+        "locator": "S.gsm.live.txt#12@300-417",
+        "quote": "The live phase is about supporting the service in a sustainable way, and continuing to"
+      }
+    }
+  ],
+  "kind": "govuk-service",
+  "kindRank": 7
+}

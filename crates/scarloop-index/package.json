@@ -1,0 +1,12 @@
+{
+  "name": "@scarloop/index",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RS-3 repository indexer (napi-rs addon): files, symbols, imports, token-budgeted repo map",
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "node build-addon.cjs",
+    "test": "cargo test --release && node --test test/*.test.cjs"
+  }
+}
