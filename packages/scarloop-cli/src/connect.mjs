@@ -8,7 +8,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ACP_AGENTS, ACP_MODEL_ID, ACP_PROBE_TIMEOUT_MS, CLAUDE_MODEL_ONLY_META, agentEnv, onPath, probeAcpModels } from './acp-client.mjs';
+import { ACP_AGENTS, ACP_PROBE_TIMEOUT_MS, CLAUDE_MODEL_ONLY_META, OFFERED_MODEL_ID, agentEnv, onPath, probeAcpModels } from './acp-client.mjs';
 import { modelKeystore } from './keystore.mjs';
 import { ACP_BILLING_WORDS, ACP_MODELS, checkEndpointUrl, discoverEndpoint, hostOf, MODEL_ID, NO_SERVER_KEY, originOf, PROVIDERS } from './providers.mjs';
 
@@ -29,7 +29,7 @@ export function parseConnect(args) {
       const v = args[i + 1];
       if (model !== null) return { error: 'give --model once' };
       if (typeof v !== 'string' || v.startsWith('--')) return { error: '--model takes a model id' };
-      if (!MODEL_ID.test(v)) return { error: 'not a model id: ' + plain(v).slice(0, 60) };
+      if (!MODEL_ID.test(v) && !OFFERED_MODEL_ID.test(v)) return { error: 'not a model id: ' + plain(v).slice(0, 60) };
       model = v;
       i += 1;
     } else if (a === '--env-key') envKey = true; // for a server only: an agent has no key here
@@ -60,7 +60,8 @@ export function connectOf(deps, { login, settings }) {
     agentProblem,
     agentConnectedLines,
     checkAgent: (name) => checkAgent(name, deps),
-    saveAgent: (name, model) => saveAgent(name, model, settings),
+    saveAgent: (name, model, opts) => saveAgent(name, model, settings, opts),
+    canBeModel: (name) => runModelOf(name) !== null,
     /**
      * The key to send to `url`: {key, note} or {error}. A typed key is the key. Nothing typed means the server has none, and
      * then nothing is sent. Only where there is no keychain (the key can only come from the environment) the key set there is
@@ -168,8 +169,8 @@ export const runModelOf = (agent) => Object.keys(ACP_MODELS).find((id) => ACP_MO
 
 /**
  * Is the agent installed, and does it start? Returns {name, label, installed, started, models, current, error?}. models:
- * what the agent offers (its live list) then its menu in ACP_AGENTS, ids by ACP_MODEL_ID only (an id that cannot be
- * asked for is not offered). The probe's folder is an empty temp folder, removed after; the gate refuses every read,
+ * what the agent offers (its live list) then its menu in ACP_AGENTS, ids by OFFERED_MODEL_ID only (an id that cannot be
+ * asked for is not offered). rows: the agent's own name and words for each. The probe's folder is an empty temp folder, removed after; the gate refuses every read,
  * write and permission.
  */
 export async function checkAgent(name, deps = {}) {
@@ -189,8 +190,8 @@ export async function checkAgent(name, deps = {}) {
       timeoutMs: deps.acpProbeTimeoutMs ?? ACP_PROBE_TIMEOUT_MS, clientInfo: { name: 'scarloop', version: '1' },
     });
     const models = [];
-    for (const m of [...(p.offered ?? []), ...(spec.models ?? [])]) if (typeof m === 'string' && ACP_MODEL_ID.test(m) && !models.includes(m)) models.push(m);
-    return { ...base, installed: true, started: true, models, current: typeof p.current === 'string' ? p.current : null };
+    for (const m of [...(p.offered ?? []), ...(spec.models ?? [])]) if (typeof m === 'string' && OFFERED_MODEL_ID.test(m) && !models.includes(m)) models.push(m);
+    return { ...base, installed: true, started: true, models, rows: p.rows ?? [], current: typeof p.current === 'string' ? p.current : null };
   } catch (error) {
     return { ...base, installed: true, error: plain(String(error?.message ?? error)).slice(0, 300) };
   } finally {
@@ -198,11 +199,15 @@ export async function checkAgent(name, deps = {}) {
   }
 }
 
-/** Makes the agent (and `model`, or null for the agent's own default) the run model. Returns {ok, runModel} read back. */
-export function saveAgent(name, model, settings) {
+/**
+ * Makes the agent (and `model`, or null for the agent's own default) the run model. Returns {ok, runModel} read back.
+ * asDefault false (/model, which is for this session): only which of the agent's models it runs is saved, not the default.
+ */
+export function saveAgent(name, model, settings, { asDefault = true } = {}) {
   const runModel = runModelOf(name);
   if (!runModel) return { ok: false, runModel: null };
-  const ok = settings.save({ defaultModel: runModel, ...(model ? { acpModel: model } : {}) }, model ? [] : ['acpModel']);
+  const said = settings.load().agentsConnected ?? [];
+  const ok = settings.save({ ...(asDefault ? { defaultModel: runModel } : {}), ...(model ? { acpModel: model } : {}), agentsConnected: [...new Set([...said, name])] }, model ? [] : ['acpModel']);
   return { ok, runModel };
 }
 

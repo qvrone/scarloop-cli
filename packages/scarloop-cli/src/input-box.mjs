@@ -19,6 +19,8 @@ const ESC = '\u001b';
 export const PROMPT = FREE + ' ';
 /** How many rows the / menu shows at once. */
 export const MENU_ROWS = 8;
+/** An Enter this soon after an unasked question opened was meant for something else. */
+const PICK_ARM_MS = 150;
 /** How many choices a picker (/model, /resume) shows at once. */
 export const PICK_ROWS = 12;
 /**
@@ -264,9 +266,14 @@ export function createInputBox({ input, output, styler: s, status = () => '', he
       const p = picker;
       const to = moveIn(key, p.at, p.items.length, p.rows);
       if (to !== null) { p.at = to; draw(); return; }
-      if (key.name === 'return' || key.name === 'enter') { picker = null; draw(); p.resolve(p.items[p.at]); return; }
+      if (key.name === 'return' || key.name === 'enter') {
+        if (p.yields && Date.now() - p.openedAt < PICK_ARM_MS) return; // an Enter pressed before the question could be read answers nothing
+        picker = null; draw(); p.resolve(p.items[p.at]); return;
+      }
       if (key.name === 'escape' || (key.ctrl && key.name === 'c')) { picker = null; draw(); p.resolve(null); return; }
-      return;
+      // A question the person did not ask for (`yields`) gives way to typing: it closes, and what was typed goes in the box.
+      if (!p.yields || !(key.name === 'paste-start' || (typeof str === 'string' && str >= ' ' && str !== '\u007f' && !key.ctrl && !key.meta))) return;
+      picker = null; draw(); p.resolve(null);
     }
     if (onKey(key, str)) return;
     if (key.name === 'paste-start') { pasting = true; return; }
@@ -368,6 +375,8 @@ export function createInputBox({ input, output, styler: s, status = () => '', he
     get shown() { return shown; },
     get text() { return text; },
     get closed() { return closed; },
+    /** Sends `t` as if it had been typed and entered. */
+    submit(t) { if (closed) return; set(t); submit(); },
     say(t) { hint = t; if (shown) draw(); },
     /**
      * Ask the person to pick one of `items` ({ label, detail?, current? }) with the arrow keys under the box. Resolves
@@ -384,10 +393,10 @@ export function createInputBox({ input, output, styler: s, status = () => '', he
         draw();
       });
     },
-    pick(title, items, at = 0) {
+    pick(title, items, at = 0, { yields = false } = {}) {
       if (closed || !items.length) return Promise.resolve(null);
       return new Promise((resolve) => {
-        picker = { title, items, at: Math.max(0, Math.min(items.length - 1, at)), top: 0, rows: PICK_ROWS, resolve };
+        picker = { title, items, at: Math.max(0, Math.min(items.length - 1, at)), top: 0, rows: PICK_ROWS, resolve, yields, openedAt: Date.now() };
         draw();
       });
     },

@@ -111,3 +111,17 @@ test('the harness not running: FAILED with how to start it', async () => {
   assert.equal(r.code, TEAM_EXIT.FAILED);
   assert.match(r.stderr, /scarloop start/);
 });
+
+test('in the session (deps.families, sayWho): only connected agents are asked or given a piece, and each piece says who and why', async () => {
+  const c = setup();
+  const r = await teamCommand(['--dry', 'add an api route and its docs page'], { ...c.deps, families: ['claude'], sayWho: true }, c.ctx);
+  assert.equal(r.code, TEAM_EXIT.OK, r.stderr);
+  assert.match(r.stdout, /^api: Claude Code · \S*haiku\S*, because it is a small piece$/m);
+  assert.match(r.stdout, /^docs: Claude Code · \S*sonnet\S*, because it is a medium piece$/m);
+  assert.deepEqual([...new Set(c.calls.filter((x) => x.path === '/v1/acp-models').map((x) => x.body.agent))], ['claude']);
+  const named = setup();
+  const n = await teamCommand(['--dry', '--members', 'antigravity:claude-opus-5-5-high,claude:opus', 'x'], { ...named.deps, families: ['claude'] }, named.ctx);
+  assert.equal(n.code, TEAM_EXIT.FAILED);
+  assert.match(n.stderr, /antigravity:\S+ is in your team settings but is not connected/);
+  assert.ok(!named.calls.some((x) => x.path === '/v1/acp-models' || x.path === '/v1/team-plan'));
+});

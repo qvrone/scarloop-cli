@@ -16,7 +16,7 @@ import { join } from 'node:path';
 // The provider is built from this imported MODULE (never a file path), so it works from dist/ in the repo and from a
 // packaged install with no libs/ or packages/ folder (src/ ships beside dist/).
 import * as defaultAcpClient from './acp-client.mjs';
-import { ACP_MODEL_ID, effortRowOf, isUnpinnedEffort } from './acp-client.mjs';
+import { effortRowOf, isUnpinnedEffort, OFFERED_MODEL_ID } from './acp-client.mjs';
 
 /** The key sent to an OpenAI-compatible server that has none (the client needs some word there). */
 export const NO_SERVER_KEY = 'none';
@@ -149,7 +149,7 @@ export function cleanProviderSettings(v) {
   }
   if (typeof v?.defaultModel === 'string' && MODEL_ID.test(v.defaultModel)) out.defaultModel = v.defaultModel;
   // `scarloop connect claude --model <id>`: which of Claude Code's own models the acp:claude run model asks for (null: its default).
-  if (typeof v?.acpModel === 'string' && ACP_MODEL_ID.test(v.acpModel)) out.acpModel = v.acpModel;
+  if (typeof v?.acpModel === 'string' && OFFERED_MODEL_ID.test(v.acpModel)) out.acpModel = v.acpModel;
   return out;
 }
 
@@ -341,7 +341,7 @@ export async function makeModelProvider({ runtime, keys, settings, windows = {},
     if (!acpClient.onPath(spec.command, env)) {
       throw new AcpNotReady(wanted + ' needs Claude Code\'s ACP adapter (' + spec.command + ') on PATH, and you signed in to Claude Code on this computer: install it, then run again. Nothing ran, and no other model was tried.');
     }
-    return buildAcpProvider({ runtime, acpClient, id: wanted, env, limits: acpLimits, agentModel: typeof settings?.acpModel === 'string' && ACP_MODEL_ID.test(settings.acpModel) ? settings.acpModel : null });
+    return buildAcpProvider({ runtime, acpClient, id: wanted, env, limits: acpLimits, agentModel: typeof settings?.acpModel === 'string' && OFFERED_MODEL_ID.test(settings.acpModel) ? settings.acpModel : null });
   }
   const provider = providerOf(settings);
   const keyName = PROVIDERS[provider].key;

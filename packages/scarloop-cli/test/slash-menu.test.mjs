@@ -249,7 +249,7 @@ test('SM-12: a command whose value is one of a list is chosen, not typed: /resum
   assert.match(t.view().join('\n'), /nothing chosen, nothing changed/);
   await t.key('/agent'); await t.key('\r', 80);
   v = t.view().filter((l) => /^│ [●○] /.test(l));
-  assert.deepEqual(v, ["│ ● scarloop  (now)  Scarloop's own agent", '│ ○ claude           Claude Code'], 'only what is installed');
+  assert.deepEqual(v, ["│ ● scarloop  (now)  Scarloop's own agent", '│ ○ claude           Claude Code · not connected: choosing it connects it'], 'only what is installed');
   await t.key(DOWN); await t.key('\r', 80);
   assert.match(t.view().join('\n'), /tasks now go to Claude Code/);
   await t.key('/forget-gate'); await t.key('\r', 80);
@@ -261,7 +261,7 @@ test('SM-12: a command whose value is one of a list is chosen, not typed: /resum
 test('SM-13: the custom commands of the project are in the list, after the first screen; a built-in name wins; off means off', async () => {
   const mine = [{ name: 'ship', description: 'cut a\nrelease', hint: '[version]' }, { name: 'tidy', description: null, hint: null }, { name: 'model', description: 'not me', hint: null }];
   const list = menuCommands(mine).map((c) => c.name);
-  assert.deepEqual(list.slice(8, 10), ['/ship', '/tidy']);
+  assert.deepEqual(list.slice(9, 11), ['/ship', '/tidy']);
   assert.equal(list.filter((n) => n === '/model').length, 1);
   const commands = { root: '/p', list: () => ({ commands: mine, problems: [] }), seen: { get: () => null, set: () => true } };
   const t = tty({ commands });

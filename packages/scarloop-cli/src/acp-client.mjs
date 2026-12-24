@@ -124,7 +124,7 @@ export const ACP_AGENTS = Object.freeze({
   // {value:"sonnet"},{value:"haiku"}]}. session/set_model answers -32601 "Method not found"; session/set_config_option
   // {sessionId, configId:"model", value:"sonnet"} works and its answer's configOptions name "sonnet" as currentValue.
   // So for this agent the offered list comes from that option and the switch is made with set_config_option
-  // (openAcpSession). An offered value outside ACP_MODEL_ID ("claude-fable-5-2[1m]") is shown but cannot be asked for.
+  // (openAcpSession). The router asks only for ids of ACP_MODEL_ID; a person can also pick "claude-fable-5-2[1m]" (OFFERED_MODEL_ID).
   claude: { command: 'claude-agent-acp', app: 'claude', args: [], label: 'Claude Code', askMode: 'default', sessionMeta: CLAUDE_SESSION_META, reviewSessionMeta: REVIEW_SESSION_META },
   // @agentclientprotocol/codex-acp (the old @zed-industries/codex-acp is deprecated). It opens sessions in "agent"
   // ("only ask for actions detected as potentially unsafe"); "read-only" requires approval to edit files and reach
@@ -151,6 +151,12 @@ export function agentTag(name, agents = ACP_AGENTS) { const a = Object.hasOwn(ag
 
 /** The model ids `scarloop acp run --model` and `scarloop procedure` accept (the harness checks the same shape). */
 export const ACP_MODEL_ID = /^[A-Za-z0-9._-]{1,100}$/;
+/**
+ * A model id as an agent's OWN live list writes it: the same, with one short tag in square brackets allowed at its end
+ * ("claude-fable-5-2[1m]", its 1M context form). Used only where a person picks from that list (connect.mjs, the saved
+ * acpModel): without it a model their sign-in offers would be missing from the choices. The router's tables keep ACP_MODEL_ID.
+ */
+export const OFFERED_MODEL_ID = /^[A-Za-z0-9._-]{1,100}(?:\[[A-Za-z0-9]{1,8}\])?$/;
 /** How long the client waits for the agent to confirm a model switch before it refuses the run. */
 export const MODEL_CONFIRM_MS = 5000;
 /** §8.1 S2b: a prompt during which the agent sends nothing for this long (no tool running, no request being served) is ended. */
@@ -203,6 +209,16 @@ export function configModelValues(row) {
 }
 
 /**
+ * What a model config option says about each choice, in the agent's order: { id, name, about } ("default" included, as the
+ * agent's own words for its default; name and about are '' when it sent none). Shown to a person; it decides nothing.
+ */
+export function configModelRows(row) {
+  const flat = (list) => (Array.isArray(list) ? list.flatMap((o) => (Array.isArray(o?.options) ? flat(o.options) : [o])) : []);
+  const text = (t, n) => (typeof t === 'string' ? t.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim().slice(0, n) : '');
+  return flat(row?.options).map((o) => ({ id: typeof o?.value === 'string' ? o.value : typeof o?.id === 'string' ? o.id : '', name: text(o?.name, 60), about: text(o?.description, 160) })).filter((o) => o.id);
+}
+
+/**
  * (D10 (b)): the three browse tools of a Code page run, as the agent names them (server `scarloop`). Matched by the
  * request's tool name (_meta.claudeCode.toolName), never by its title.
  */
@@ -247,6 +263,9 @@ export const ACP_PERMISSION_TABLE = Object.freeze([
   // An edit the agent hands to Scarloop (fs/write_text_file) is written by file.write: restore point, read-back, signed.
   { _id: 'edit_auto', mode: ['auto'], kind: ['edit'], decision: 'allow' },
   { _id: 'ask_mode_rest', mode: ['ask'], kind: null, decision: 'ask' },
+  // Full auto in a live session with a person at the terminal (`attended`, never a builder, review, team or held job): one
+  // command is one question to them, with the command shown. The same one-time yes as ask mode, for commands only.
+  { _id: 'auto_execute_person', mode: ['auto'], kind: ['execute'], attended: true, decision: 'ask' },
   // Commands, deletes, moves and anything unnamed run in the agent's own process, outside Scarloop's sandbox.
   { _id: 'auto_rest', mode: null, kind: null, decision: 'deny' },
 ]);
@@ -565,7 +584,7 @@ function assignedDecision({ kind, title, rawInput, root, protect, locations = nu
  * a row marked `confine: true` decides only when the run is confined AND the request is outside it (outsideRun over
  * rawInput and the request's `locations`, given directly or as toolCall.locations).
  */
-export function acpPermissionDecision({ kind, mode, title = '', rawInput = null, root = null, protect = [], confine = false, locations = null, toolCall = null, builder = false, toolName = null, review = false, browse = false }) {
+export function acpPermissionDecision({ kind, mode, title = '', rawInput = null, root = null, protect = [], confine = false, locations = null, toolCall = null, builder = false, toolName = null, review = false, browse = false, attended = false }) {
   const locs = locations ?? toolCall?.locations ?? null;
   if (mode === 'steps') return stepsDecision({ kind, title, rawInput, root, protect, locations: locs });
   if (mode === 'assigned') return assignedDecision({ kind, title, rawInput, root, protect, locations: locs, toolName: toolName ?? toolCall?._meta?.claudeCode?.toolName ?? null, browse });
@@ -576,6 +595,7 @@ export function acpPermissionDecision({ kind, mode, title = '', rawInput = null,
     if (row.kind && !row.kind.includes(k)) continue;
     if (row.builder && builder !== true) continue;
     if (row.review && review !== true) continue;
+    if (row.attended && !(attended === true && builder !== true && review !== true)) continue;
     if (row.toolName && name !== row.toolName) continue;
     if (row.toolNames && !row.toolNames.includes(name)) continue;
     if (row.plainRun && (builder === true || review === true)) continue;
@@ -825,6 +845,8 @@ export async function openAcpSession({ command, args = [], askMode = null, sessi
     if (method === 'session/request_permission') {
       const toolCall = params?.toolCall ?? {};
       const allow = await gate.permission({ kind: toolCall.kind ?? 'other', title: String(toolCall.title ?? ''), toolCall });
+      // A refused call never runs: an agent that never closes it must not hold the silence clock.
+      if (!allow && toolCall.toolCallId) openTools.delete(toolCall.toolCallId);
       const optionId = pickOption(params?.options, allow);
       // pickOption only returns an allow option for an allow and a reject option for a refusal. With no matching
       // option the answer is "cancelled": never an allow the rule did not give.
@@ -1096,7 +1118,7 @@ export async function probeAcpModels(open) {
   try {
     session = await openAcpSession({ timeoutMs: ACP_PROBE_TIMEOUT_MS, ...open, model: null, effort: null, spawn });
     const offered = [...session.offeredModels];
-    return { offered, current: session.reportedModel, agentInfo: session.agentInfo };
+    return { offered, current: session.reportedModel, agentInfo: session.agentInfo, rows: configModelRows(modelOptionOf(session.configOptions)) };
   } finally {
     if (child) await endAgent(session, child);
   }
@@ -1141,7 +1163,7 @@ export function updateView(u) {
     case 'agent_message_chunk': return { kind: 'text', text: text(u.content) };
     case 'agent_thought_chunk': return { kind: 'thought', text: text(u.content) };
     case 'tool_call': return { kind: 'tool', id: String(u.toolCallId ?? ''), title: String(u.title ?? ''), toolKind: String(u.kind ?? 'other'), status: String(u.status ?? 'pending') };
-    case 'tool_call_update': return { kind: 'tool', id: String(u.toolCallId ?? ''), title: u.title ? String(u.title) : null, status: u.status ? String(u.status) : null };
+    case 'tool_call_update': return { kind: 'tool', id: String(u.toolCallId ?? ''), title: u.title ? String(u.title) : null, status: u.status ? String(u.status) : null, ...(typeof u.kind === 'string' ? { toolKind: u.kind } : {}) };
     case 'plan': return { kind: 'plan', entries: Array.isArray(u.entries) ? u.entries.slice(0, 50).map((e) => ({ content: String(e?.content ?? '').slice(0, 300), status: String(e?.status ?? '') })) : [] };
     default: return null;
   }

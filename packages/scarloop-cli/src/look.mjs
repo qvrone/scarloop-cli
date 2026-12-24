@@ -143,7 +143,7 @@ export const sizeOf = (d) => (d.created ? d.added + ' new ' + (d.added === 1 ? '
 
 const VERB = 8;
 /** mark, word, what it was about (bold, wrapped under itself), and a few dim facts at the edge. */
-function nodeRows(mark, word, what, facts, { s, width }) {
+export function nodeRows(mark, word, what, facts, { s, width }) {
   const lead = word.length <= VERB ? word.padEnd(VERB) : word;
   const at = 2 + lead.length + 1;
   const room = Math.max(8, width - at - 1);
@@ -153,7 +153,7 @@ function nodeRows(mark, word, what, facts, { s, width }) {
   if (rows.length === 1) return twoSides(head + s.bold(rows[0]), side, { s, width, under: at });
   return [head + s.bold(rows[0]), ...rows.slice(1).map((r) => s.dim(RAIL) + ' '.repeat(at - 1) + s.bold(r)), ...(side ? [underRow(side, at, { s, width })] : [])];
 }
-const why = (text, { s, width }) => wrapDisplay(text, Math.max(8, width - 12)).map((r) => s.dim(RAIL + ' '.repeat(10) + r));
+export const whyRows = (text, { s, width }) => wrapDisplay(text, Math.max(8, width - 12)).map((r) => s.dim(RAIL + ' '.repeat(10) + r));
 
 /**
  * A finished call. Only the states the harness calls done (DONE_STATES) are told in the past tense on a plain branch of
@@ -167,9 +167,9 @@ export function stepRows(e, ms, { s, width = 80 } = {}) {
   const label = flat(e.label);
   if (DONE_STATES.includes(e.state)) return w ? nodeRows(NODE, w[2], label, [size, time], o) : nodeRows(NODE, 'used', (safe(e.tool) + ' ' + label).trim(), [size, time], o);
   const deed = deedOf(e.tool, e.label);
-  if (e.state === 'DENIED') return [...nodeRows('✗', 'refused', deed, [time], o), ...(e.reason ? why(flat(e.reason).slice(0, 400), o) : [])];
-  if (e.state === 'FAILED') return [...nodeRows('✗', 'failed', deed, [time], o), ...(e.reason ? why(flat(e.reason).slice(0, 400), o) : [])];
-  if (e.state === 'UNCERTAIN') return [...nodeRows('?', 'not sure', deed, [size, time], o), ...why(e.tool === 'shell.run' ? 'it ran, but how it ended was not seen' : NOTES.has(e.tool) ? 'it was not confirmed' : 'reading it back did not match', o)];
+  if (e.state === 'DENIED') return [...nodeRows('✗', 'refused', deed, [time], o), ...(e.reason ? whyRows(flat(e.reason).slice(0, 400), o) : [])];
+  if (e.state === 'FAILED') return [...nodeRows('✗', 'failed', deed, [time], o), ...(e.reason ? whyRows(flat(e.reason).slice(0, 400), o) : [])];
+  if (e.state === 'UNCERTAIN') return [...nodeRows('?', 'not sure', deed, [size, time], o), ...whyRows(e.tool === 'shell.run' ? 'it ran, but how it ended was not seen' : NOTES.has(e.tool) ? 'it was not confirmed' : 'reading it back did not match', o)];
   return nodeRows('?', safe(e.state ?? 'unknown').toLowerCase().slice(0, 16), deed, [time], o);
 }
 
@@ -271,11 +271,14 @@ export function runningNow(calls, { s, width = 80, tick = 0, now = 0 } = {}) {
 }
 /** The row for work that is not a call: the AI is thinking, a check runs. */
 export const workingRow = (tick, doing, secs, { s, width = 80 }) => twoSides(s.bold(TURN[Math.floor(tick / 2) % TURN.length]) + ' '
-  + cutDisplay(flat(doing), Math.max(8, width - 6 - String(secs).length)) + '…', String(secs), { s, width })[0];
+  + cutDisplay(flat(doing), Math.max(8, width - 6 - String(secs).length)).replace(/…$/, '') + '…', String(secs), { s, width })[0];
 
-export const lostRows = (c, o) => [...nodeRows(LOST, 'lost', deedOf(c.tool, c.label), [], o), ...why('no result: the run ended before this step reported', o)];
+export const lostRows = (c, o) => [...nodeRows(LOST, 'lost', deedOf(c.tool, c.label), [], o), ...whyRows('no result: the run ended before this step reported', o)];
 
 // ---- a question ----
+
+// A command under a question keeps its indent on every row it wraps to.
+const indented = (l, width) => { const pad = ' '.repeat(Math.min(/^ */.exec(l)[0].length, 8)); return wrapDisplay(l.slice(pad.length), Math.max(8, width - pad.length)).map((r) => pad + r); };
 
 /** The answers a waiting question takes, by kind, in order; the first one is chosen when the question opens. */
 export const ANSWERS = Object.freeze({
@@ -285,7 +288,7 @@ export const ANSWERS = Object.freeze({
 });
 export const answersFor = (kind) => ANSWERS[kind] ?? ANSWERS.acp;
 /** The question itself, whole, every line of it: printed once, above, so it can always be read (and scrolled back to). */
-export const questionRows = (text, { s, width = 80 }) => safe(text).split('\n').flatMap((l) => wrapDisplay(l.replace(/\t/g, '  '), Math.max(8, width - 3)))
+export const questionRows = (text, { s, width = 80 }) => safe(text).split('\n').flatMap((l) => indented(l.replace(/\t/g, '  '), Math.max(8, width - 3)))
   .map((r, i) => (i === 0 ? s.bold(ASK + ' ' + r) : s.dim(RAIL) + ' ' + s.bold(r)));
 /**
  * The pinned answers, right under the printed question. `moved`: something was printed after it, so its words come again
@@ -316,7 +319,7 @@ export function pinRows(view, { s, width = 80, maxRows = 16, tick = 0, now = 0, 
     const full = askPin(ask, { s, width });
     return (full.length <= maxRows ? full : askPin(ask, { s, width, small: true })).slice(-Math.max(1, maxRows));
   }
-  const busy = view.running.length ? runningNow(view.running, { s, width, tick, now }) : frame === null ? [] : [frame];
+  const busy = view.running.length ? runningNow(view.running, { s, width, tick, now }) : frame === null ? [] : [frame].flat();
   const tail = [...busy, ...nextRow(queued, { s, width })];
   const panel = planPin(view.plan, { s, width, maxRows: Math.min(PLAN_PIN_ROWS, maxRows - tail.length - 2) });
   const air = s.dim(RAIL);
@@ -341,7 +344,7 @@ export function endRows(mark, head, text, { s, width = 80 } = {}) {
  * mark. ✓ only when the run ended well and nothing needs a look (ui.mjs attentionOf); files are counted from the view's
  * own list (each was written, then read back).
  */
-export function finishRows(b, { s, width = 80, answerShown = false, answerRows, changed = [], quiet = true, totalMs = 0, tokens = 0, estimated = false } = {}) {
+export function finishRows(b, { s, width = 80, answerShown = false, answerRows, changed = [], quiet = true, by = null, totalMs = 0, tokens = 0, estimated = false } = {}) {
   const rows = [];
   const dim = (t) => wrapDisplay(safe(t), Math.max(8, width - 3)).forEach((r) => rows.push(s.dim(RAIL + ' ' + r)));
   if (!answerShown) {
@@ -357,6 +360,7 @@ export function finishRows(b, { s, width = 80, answerShown = false, answerRows, 
   const ml = quiet ? memoryLine(b.front ? b.front.memory : b.memory) : null;
   if (rl) dim(rl);
   if (ml) dim(ml);
+  if (by) dim(by); // which model did it, and why that one
   if (rows.length > before) rows.push(s.dim(RAIL));
   const attention = attentionOf(b);
   const well = (b.state === 'VERIFIED' || b.state === 'NO_EFFECTS' || b.state === 'SAVED');
@@ -396,8 +400,7 @@ export function keyRows(rows, { s, width = 80, key = 16, bold = true } = {}) {
 
 const LINE_MODE = Object.freeze({ auto: 'full auto', ask: 'ask before changes', read: 'read only' });
 /** The one dim row under the input. Parts are dropped from its end when the window is narrow (input-box.mjs fitStatus). */
-export function footLine({ busy = false, context = null, queued = false, runMode = 'auto', asking = false, goal = null, agent = null, offer = null } = {}) {
-  if (asking === 'offer') return 'y = use ' + safe(offer ?? 'it') + ', n = keep Scarloop\'s own, or just type your task';
+export function footLine({ busy = false, context = null, queued = false, runMode = 'auto', asking = false, goal = null, agent = null } = {}) {
   if (asking === 'once') return 'waiting for you: y or n · it cannot be undone, so it is asked every time';
   if (asking === 'acp') return 'waiting for you: y or n · the outside agent\'s questions are never remembered';
   if (asking) return 'waiting for you: y, n or a · a rule still decides after you';

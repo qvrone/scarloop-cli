@@ -104,12 +104,14 @@ export function settingsStore(scarloopHome) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) v = {};
     const at = Number.isInteger(v.compactAt) && v.compactAt >= COMPACT_AT_RANGE[0] && v.compactAt <= COMPACT_AT_RANGE[1] ? v.compactAt : DEFAULT_COMPACT_AT;
     // The provider fields (provider, endpoint, defaultModel, acpModel) are kept only when valid (providers.mjs).
-    const { provider: _p, endpoint: _e, defaultModel: _d, acpModel: _am, frontDoor: _f, bell: _b, steps: _st, stepsRun: _sr, stepsHarness: _sh, stepsMemory: _sm, rulesLine: _rl, memoryPick: _mp, instructionsWalk: _iw, commands: _cm, defaultAgent: _da, agentOffersSeen: _ao, ...rest } = v;
+    const { provider: _p, endpoint: _e, defaultModel: _d, acpModel: _am, frontDoor: _f, bell: _b, steps: _st, stepsRun: _sr, stepsHarness: _sh, stepsMemory: _sm, rulesLine: _rl, memoryPick: _mp, instructionsWalk: _iw, commands: _cm, defaultAgent: _da, agentOffersSeen: _ao, agentsConnected: _ac, ...rest } = v;
     // defaultAgent only 'scarloop' or a known agent (Object.hasOwn, never `in`; 'auto' dropped); agentOffersSeen only
     // known agents, deduplicated, at most 10. Every use re-checks Object.hasOwn too: settings are never the only gate.
     const defaultAgent = _da === 'scarloop' || (typeof _da === 'string' && Object.hasOwn(ACP_AGENTS, _da)) ? _da : undefined;
     const seen = Array.isArray(_ao) ? [...new Set(_ao.filter((n) => typeof n === 'string' && Object.hasOwn(ACP_AGENTS, n)))].slice(0, 10) : null;
-    const agentKeys = { ...(defaultAgent ? { defaultAgent } : {}), ...(seen ? { agentOffersSeen: seen } : {}) };
+    // agentsConnected: the agents the person said yes to (the same check). None is used before that yes (repl.mjs isConnected).
+    const said = Array.isArray(_ac) ? [...new Set(_ac.filter((n) => typeof n === 'string' && Object.hasOwn(ACP_AGENTS, n)))].slice(0, 10) : null;
+    const agentKeys = { ...(defaultAgent ? { defaultAgent } : {}), ...(seen ? { agentOffersSeen: seen } : {}), ...(said ? { agentsConnected: said } : {}) };
     // The front door's switch is kept only as 'on' or 'off'; anything else is ignored (the default is on). `steps`
     // (the symbolic plan command) and `rulesLine` (the "rules:" line under each reply) are the same kind of switch,
     // also on by default.

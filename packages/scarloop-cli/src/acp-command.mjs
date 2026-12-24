@@ -7,9 +7,9 @@ import { createInterface } from 'node:readline';
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { ACP_AGENTS, ACP_MODEL_ID, agentMark, agentTag } from './acp-client.mjs';
+import { ACP_AGENTS, OFFERED_MODEL_ID, agentMark, agentTag } from './acp-client.mjs';
 import { agentBadge, terminalImages } from './agent-logos.mjs';
-import { chooseModel, loadAgentList, loadModelTable, probeFamily, runTask } from './agent-route.mjs';
+import { chooseModel, loadAgentList, loadModelTable, onlyFamilies, probeFamily, runTask } from './agent-route.mjs';
 import { decideSize, makeFacts, SIZE_ORDER } from './agent-size.mjs';
 import { readLedger, resetLedger, routerHomeNote, routerHomeOf } from './agent-ledger.mjs';
 import { readMarks, unlimit, usageReport } from './agent-usage.mjs';
@@ -40,7 +40,7 @@ export function parseRun(args) {
       if (model !== null) return { error: 'give --model once' };
       const v = args[i + 1];
       if (typeof v !== 'string' || v.startsWith('--')) return { error: '--model takes a model id' };
-      if (!ACP_MODEL_ID.test(v)) return { error: 'not a model id: ' + plain(v).slice(0, 60) + ' (letters, digits, dot, dash and underscore, at most 100)' };
+      if (!OFFERED_MODEL_ID.test(v)) return { error: 'not a model id: ' + plain(v).slice(0, 60) + ' (letters, digits, dot, dash and underscore, at most 100)' };
       model = v; i += 1;
     }
     else if (a.startsWith('--')) return { error: 'unknown option ' + a };
@@ -157,6 +157,8 @@ export async function acpRunOnce(ctx, plan) {
   const askYesNo = plan.askYesNo ?? defaultAsk({ terminal: plan.terminal ?? null });
   const model = typeof plan.model === 'string' && plan.model ? plan.model : null;
   let token = null; let interrupted = false; let cancelSent = false; let midLine = false;
+  // A live session shows the run itself (outside-view.mjs): what the agent does now, its words, a refusal in plain words.
+  const show = plan.show ?? null;
   const answers = [];
   const started = [];
   let text = '';
@@ -167,26 +169,31 @@ export async function acpRunOnce(ctx, plan) {
   const mark = typeof plan.badge === 'function' ? plan.badge(plan.agent) : plain(agentMark(plan.agent));
   let r;
   try {
-    r = await harnessStream(socket, '/v1/acp-runs', { agent: plan.agent, mode: plan.mode, cwd: plan.folder, prompt, ...(model !== null ? { model } : {}), ...(plan.confine === true ? { confine: true } : {}), ...(plan.builder === true ? { builder: true } : {}), ...(plan.review === true ? { review: true } : {}) }, (e) => {
+    r = await harnessStream(socket, '/v1/acp-runs', { agent: plan.agent, mode: plan.mode, cwd: plan.folder, prompt, ...(model !== null ? { model } : {}), ...(plan.confine === true ? { confine: true } : {}), ...(plan.attended === true ? { attended: true } : {}), ...(plan.builder === true ? { builder: true } : {}), ...(plan.review === true ? { review: true } : {}) }, (e) => {
       if (e.type === 'run') { token = e.cancelToken; if (interrupted) sendCancel(); }
       else if (e.type === 'started') {
         started.push({ agent: e.agent ?? null, model: e.model ?? null });
+        if (show) { show.started(e); plan.onEvent?.(e); return; }
         endLine();
         print((typeof plan.badge === 'function' ? mark + ' ' + plain(ACP_AGENTS[plan.agent]?.label ?? plan.agent) : agentTag(plan.agent)) + ' is working' + (e.model ? ' (' + plain(e.model) + ')' : '') + '\n');
       }
       else if (e.type === 'acp' && e.kind === 'text' && e.text) {
         const t = String(e.text).replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, ' ');
         text += t; // the returned answer stays raw; only the printed copy carries the mark
+        if (show) { show.text(t); plan.onEvent?.(e); return; }
         print((midLine ? '' : mark + ' ') + t.replace(/\n(?=[\s\S])/g, '\n' + mark + ' '));
         midLine = !t.endsWith('\n');
       }
+      else if (show && e.type === 'acp' && e.kind === 'thought') show.thought();
+      else if (show && e.type === 'acp' && e.kind === 'tool') show.tool(e);
+      else if (show && e.type === 'step' && e.state !== 'PENDING') show.step(e);
       else if (e.type === 'step' && e.state !== 'PENDING') { endLine(); print('  ' + mark + ' ' + plain(e.tool) + ' ' + plain(e.state) + (e.ruleId ? ' by ' + plain(e.ruleId) + '@' + plain(e.ruleVersion) : '') + (e.label ? '  ' + plain(e.label).slice(0, 80) : '') + '\n'); }
       else if (e.type === 'ask') {
         endLine();
         const id = e.id; const at = token;
         answers.push((async () => {
           let allow = false;
-          try { allow = (await askYesNo(mark + ' ' + plain(e.summary) + '. Allow?')) === true; } catch { allow = false; }
+          try { allow = (await askYesNo(mark + ' ' + plain(e.summary) + '. Allow?', e)) === true; } catch { allow = false; }
           await harnessRequest(socket, 'POST', '/v1/agent-runs/answer', { id, cancelToken: at, allow }, 10_000);
         })());
       }
@@ -208,6 +215,8 @@ const AGENTS_USAGE = 'usage: scarloop agents run [--folder <path>] [--check "<co
   + ' | scarloop agents route [--size small|medium|large] "<task>" | scarloop agents usage | scarloop agents probe <family>'
   + ' | scarloop agents unlimit <family> | scarloop agents ledger reset';
 const AGENTS_EXIT = Object.freeze({ OK: 0, FAILED: 1, USAGE: 2 });
+/** deps.families: the agents the person connected (the session gives it); the router may pick only those. */
+const NOTHING_CONNECTED = 'the router can pick Claude Code or Antigravity, and neither is connected: /acp connects one';
 const PROBE_TIMEOUT_MS = 10_000;
 const CHECK_TIMEOUT_MS = 10 * 60_000;
 const CHECK_TAIL_CHARS = 4000;
@@ -363,7 +372,8 @@ export async function agentsCommand(args, deps, ctx) {
     const cues = facts.risk_cues.map((c) => c.class + ':' + c.word);
     out.push(`facts: row ${facts.row_id}; ${facts.named_paths} named files${facts.named_path_list.length ? ' (' + facts.named_path_list.join(', ') + ')' : ''}; ${facts.chars} chars; risk cues ${cues.length ? cues.join(', ') : 'none'}; small words ${facts.small_words.length ? facts.small_words.join(', ') : 'none'}; git ${facts.is_git ? 'yes' : 'no'}`);
     out.push(decision.why);
-    const { list, note: listNote } = agentListOf(home);
+    const { list, note: listNote } = onlyFamilies(agentListOf(home), deps.families);
+    if (list.families.length === 0) return failed('scarloop: ' + NOTHING_CONNECTED);
     if (listNote) out.push(listNote);
     const marks = readMarks(home, now);
     const limited = {};
@@ -387,7 +397,8 @@ export async function agentsCommand(args, deps, ctx) {
     // refuse here, before any probe, run, ledger line or task file (a resume too)
     if (mode === 'ask' && !deps.terminal && typeof deps.askYesNo !== 'function') return { code: AGENTS_EXIT.USAGE, stdout: '', stderr: ASK_NEEDS_TERMINAL + '\n' };
     const assignee = env.USER ?? 'you';
-    const { list, note: listNote } = agentListOf(home);
+    const { list, note: listNote } = onlyFamilies(agentListOf(home), deps.families);
+    if (list.families.length === 0) return failed('scarloop: ' + NOTHING_CONNECTED);
     const askTyped = typeof deps.askTyped === 'function' ? deps.askTyped : typedAsk(deps.terminal);
     const terminal = deps.terminal ? { ...deps.terminal, isTerminal: true, ask: askTyped } : null;
     const runCtx = { socket: ctx.socket, harnessStream: ctx.harnessStream, harnessRequest: ctx.harnessRequest };
@@ -396,11 +407,13 @@ export async function agentsCommand(args, deps, ctx) {
     if (listNote) out.push(listNote);
     // the same size decision as `route` (with --size it names the row the table would give); a resume shows the stored one
     const sized = p.resume === null ? sizeOfTask(p.words[0], folder, assignee, p.size).decision : true;
+    const facts = p.resume === null && typeof deps.onPick === 'function' ? sizeOfTask(p.words[0], folder, assignee, p.size) : null;
     const res = await runTask({
       task: p.words[0], resume: p.resume ?? undefined, assignee, folder, size: p.size ?? undefined, mode, check: p.check ?? undefined,
       sized,
     }, {
-      runOne: (plan) => acpRunOnce(runCtx, { ...plan, print: deps.print, askYesNo: deps.askYesNo, onInterrupt: deps.onInterrupt ?? plan.onInterrupt }),
+      ...(typeof deps.onPick === 'function' ? { onPick: (x) => deps.onPick({ ...x, row: facts?.decision.row ?? null, facts: facts?.facts ?? null }) } : {}),
+      runOne: typeof deps.acpRun === 'function' ? deps.acpRun : (plan) => acpRunOnce(runCtx, { ...plan, print: deps.print, askYesNo: deps.askYesNo, onInterrupt: deps.onInterrupt ?? plan.onInterrupt }),
       runCheck: deps.runCheck ?? ((cmd, f) => defaultRunCheck(cmd, f, typeof deps.checkTimeoutMs === 'number' ? deps.checkTimeoutMs : CHECK_TIMEOUT_MS)),
       git: deps.git ?? defaultGit,
       now, zone, home, list,
@@ -415,6 +428,6 @@ export async function agentsCommand(args, deps, ctx) {
     out.push(...res.lines);
     out.push(`task ${res.taskId}: ${res.status}${res.outcome ? ' (' + String(res.outcome).replace(/_/g, ' ') + ')' : ''}`);
     const good = res.status === 'passed' || res.outcome === 'unchecked';
-    return { code: good ? AGENTS_EXIT.OK : AGENTS_EXIT.FAILED, stdout: out.join('\n') + '\n', stderr: '' };
+    return { code: good ? AGENTS_EXIT.OK : AGENTS_EXIT.FAILED, stdout: out.join('\n') + '\n', stderr: '', result: res };
   }
 }

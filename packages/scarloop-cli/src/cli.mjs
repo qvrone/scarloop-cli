@@ -414,6 +414,13 @@ export function sessionHandle(deps, store, id, turns) {
   };
 }
 
+/** What the router and team mode read from the CLI's deps (realDeps.now gives milliseconds, they need a Date). */
+const routerDepsOf = (deps) => ({
+  ...deps, home: deps.scarloopHome, env: deps.env ?? process.env,
+  now: () => { const v = typeof deps.now === 'function' ? deps.now() : Date.now(); return v instanceof Date ? v : new Date(v); },
+  zone: deps.zone ?? localZone(deps),
+});
+
 // The interactive session (repl.mjs) on deps.session. `extra.reattach`: A running task of that session to show first.
 async function openRepl(deps, extra = {}) {
   let workspace = null;
@@ -471,6 +478,10 @@ async function openRepl(deps, extra = {}) {
     // /agent: one task to an outside agent through the harness (acpRunOnce), and the installed outside agents.
     acpRun: (plan) => acpRunOnce({ socket, harnessStream, harnessRequest }, plan),
     acpAgents: () => harnessRequest(socket, 'GET', '/v1/acp-agents', undefined, 5000),
+    // /agent auto: the router (`scarloop agents run`) picks the agent and its model for one task; /team: `scarloop team`.
+    // Both get the agents the person connected as `families`, and ask and print through the session.
+    router: ({ task, mode, folder, ...rest }) => routerAgentsCommand(['run', '--' + mode, '--folder', folder, task.startsWith('--') ? ' ' + task : task], { ...routerDepsOf(deps), terminal: null, ...rest }, { socket, harnessRequest, harnessStream }),
+    team: ({ args, ...rest }) => teamCommand(args, { ...routerDepsOf(deps), terminal: null, sayWho: true, ...rest }, { socket, harnessRequest, harnessStream, exit: EXIT }),
     models: () => harnessRequest(socket, 'GET', '/v1/models'),
     effortLevels: () => harnessRequest(socket, 'GET', '/v1/effort', undefined, 25_000),
     audit: () => main(['audit', 'verify'], deps),

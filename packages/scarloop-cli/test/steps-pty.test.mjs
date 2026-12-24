@@ -44,8 +44,9 @@ test('STEPS-PTY: in a real terminal, / lists /steps on the first screen; /steps 
   assert.equal(rows.length, 8);
   assert.ok(rows.some((l) => /\/steps/.test(l)), '/steps is on the first screen of the menu: ' + rows.join(' | '));
   // the plan
-  const plan = drive([['wait', 4], ['send', '/steps fix the failing test in this folder\r'], ['wait', 12], ['send', 'no\r'], ['wait', 1.5], ['send', 'why bf.fix\r'], ['wait', 1], ['send', 'what if not test_cmd\r'], ['wait', 1], ['send', 'done\r'], ['wait', 0.8]], { cwd, path: adapter.dir });
+  const plan = drive([['wait', 4], ['send', '/steps fix the failing test in this folder\r'], ['wait', 1], ['send', '\r'], ['wait', 12], ['send', 'no\r'], ['wait', 1.5], ['send', 'why bf.fix\r'], ['wait', 1], ['send', 'what if not test_cmd\r'], ['wait', 1], ['send', 'done\r'], ['wait', 0.8]], { cwd, path: adapter.dir });
   const text = strip(plan.raw);
+  assert.match(text, /connect Claude Code to Scarloop\?/, 'asked before the one turn on Claude; Enter said yes');
   assert.match(text, /job: fix the failing test in this folder/);
   assert.match(text, /ASK  cause_unclear/);
   assert.match(text, /test command "npm test"/, 'the folder facts come from the folder');

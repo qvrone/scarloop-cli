@@ -173,7 +173,7 @@ test('IB-9: typing / opens the command menu under the input; ↑ ↓ choose, Ent
   const menuStart = view.findIndex((l) => l.includes('/model'));
   assert.ok(menuStart > 0, 'the menu is on screen');
   assert.match(view[menuStart], /^│ ● \/model +choose the model/, 'the first command is chosen');
-  assert.match(view[menuStart + 1], /^│ ○ \/effort /);
+  assert.match(view[menuStart + 1], /^│ ○ \/acp /);
   assert.equal(view.filter((l) => /^│ [●○] \//.test(l)).length, 8, 'eight commands are in the window');
   assert.ok(!view.some((l) => l.includes('full auto')), 'the menu takes the status line\'s place');
   await t.key('c'); // /compact (pinned first), then as written: /cost, /copy, /connect, /commands, /checkpoints, /clear

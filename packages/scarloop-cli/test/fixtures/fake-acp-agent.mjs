@@ -214,6 +214,27 @@ async function runPrompt(id, params) {
       say(sessionId, 'selfwrite: ' + (ok ? 'wrote it myself' : 'not allowed'));
       continue;
     }
+    if (s.do === 'openask') {
+      // Reports the call, asks for it, and never closes it, whatever the answer.
+      const toolCallId = 'openask-' + i;
+      send({ jsonrpc: '2.0', method: 'session/update', params: { sessionId, update: { sessionUpdate: 'tool_call', toolCallId, title: s.title, kind: s.kind, status: 'pending' } } });
+      await call('session/request_permission', { sessionId, toolCall: { toolCallId, title: s.title, kind: s.kind, status: 'pending', rawInput: s.rawInput ?? {} },
+        options: [{ optionId: 'once', kind: 'allow_once', name: 'Allow once' }, { optionId: 'reject', kind: 'reject_once', name: 'Reject' }] });
+      continue;
+    }
+    if (s.do === 'runcmd') {
+      // What Claude Code's Bash tool sends: the call, the question, then its end (failed when refused).
+      const toolCallId = 'cmd-' + i;
+      const update = (x) => send({ jsonrpc: '2.0', method: 'session/update', params: { sessionId, update: { toolCallId, ...x } } });
+      update({ sessionUpdate: 'tool_call', title: s.command, kind: 'execute', status: 'pending', rawInput: { command: s.command } });
+      const r = await call('session/request_permission', { sessionId, toolCall: { toolCallId, title: s.command, kind: 'execute', status: 'pending', rawInput: { command: s.command } },
+        options: [{ optionId: 'always', kind: 'allow_always', name: 'Always' }, { optionId: 'once', kind: 'allow_once', name: 'Allow once' }, { optionId: 'reject', kind: 'reject_once', name: 'Reject' }] });
+      const ok = r.result?.outcome?.optionId === 'once';
+      if (ok) { update({ sessionUpdate: 'tool_call_update', status: 'in_progress' }); await new Promise((res) => setTimeout(res, s.ms ?? 300)); }
+      update({ sessionUpdate: 'tool_call_update', status: ok ? 'completed' : 'failed' });
+      continue;
+    }
+    if (s.do === 'thought') { send({ jsonrpc: '2.0', method: 'session/update', params: { sessionId, update: { sessionUpdate: 'agent_thought_chunk', content: { type: 'text', text: s.text ?? '...' } } } }); await new Promise((r) => setTimeout(r, s.ms ?? 0)); continue; }
     if (s.do === 'opencall') {
       // A file tool call of the given kind that stays OPEN (status in_progress) for ms, then completes (or fails). The
       // times are logged (--events-file) so a test can compare them with what the harness did meanwhile. `noId`: a

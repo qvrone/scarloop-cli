@@ -98,6 +98,13 @@ export function loadAgentList(raw) {
   return { list: deepFreeze({ v: 1, families: [...families], order }), note: null };
 }
 
+/** The same list with only the agents in `only` (the ones the person connected): no other agent is probed or picked. */
+export function onlyFamilies({ list, note }, only) {
+  if (!Array.isArray(only)) return { list, note };
+  const keep = (names) => names.filter((n) => only.includes(n));
+  return { list: deepFreeze({ v: 1, families: keep(list.families), order: Object.fromEntries(Object.entries(list.order).map(([size, names]) => [size, keep(names)])) }), note: null };
+}
+
 /** Throws when the model table breaks a lint (see the API notes). */
 export function validateModelTable(table, { families } = { families: DEFAULT_AGENT_LIST.families }) {
   if (!table || typeof table !== 'object' || !Array.isArray(table.rows) || table.rows.length === 0) {
@@ -894,6 +901,8 @@ export async function runTask(input, deps) {
     if (isOwnModel(choice.model)) { say(ownModelRefusedText(choice.model)); stopOutcome = 'refused'; break; }
     size = choice.size;
     const n = task.attempts.length + 1;
+    // who gets this attempt, told before it starts (the session shows it with the reason)
+    deps.onPick?.({ n, size: choice.size, family: choice.family, model: choice.model, last: task.attempts.at(-1) ?? null });
     // the state packet of (g): built from the earlier started attempts, masked, stored, rendered as the prompt
     let packet = null;
     let prompt = task.goal;

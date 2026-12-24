@@ -12,8 +12,9 @@ import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { acpFolder, acpRunOnce } from './acp-command.mjs';
+import { ACP_AGENTS } from './acp-client.mjs';
 import { agentBadge } from './agent-logos.mjs';
-import { chooseModel, loadAgentList, loadModelTable, loadOutcomeTable, probeFamily } from './agent-route.mjs';
+import { chooseModel, loadAgentList, loadModelTable, loadOutcomeTable, onlyFamilies, probeFamily } from './agent-route.mjs';
 import { routerHomeOf } from './agent-ledger.mjs';
 import { readMarks } from './agent-usage.mjs';
 import { projectFiles } from './repl.mjs';
@@ -239,7 +240,7 @@ async function makePlan({ goal, folder, deps, ctx, env, now, members = null, set
     return { ...np, lines: [...np.lines, ...hl], choose: namedRepick(members), noRetryText: NO_NAMED_RETRY_TEXT };
   }
   // Who does each piece: the router's own choice (the person's list, the model table, the probes, the limit marks).
-  const { list } = agentListOf(home);
+  const { list } = onlyFamilies(agentListOf(home), deps.families);
   const probes = {};
   for (const f of list.families) {
     try { probes[f] = await probeFamily({ family: f, folder, harnessRequest: request, now }); } catch { /* no probe: the piece gets its stop */ }
@@ -385,6 +386,9 @@ async function settleSettings({ p, folder, deps, ctx, env, now, usage, failed })
     if (z?.family && (isServerSource(resolved.sources[`sizeModels.${size}.family`]) || isServerSource(resolved.sources[`sizeModels.${size}.model`]))) need.add(z.family);
   }
   if (isServerSource(resolved.sources.nesyModel)) { const n = parseNesyModel(e.nesyModel); if (n) need.add(n.family); }
+  // In the session: an agent the person did not connect is not even asked for its models.
+  const stranger = Array.isArray(deps.families) ? [...need].find((f) => !deps.families.includes(f)) : undefined;
+  if (stranger !== undefined) return { stop: failed(`${plain(stranger)} is in your team settings but is not connected: /acp connects it; ${NOTHING_RUN}`) };
   const probes = {};
   for (const f of need) {
     try { probes[f] = await probeFamily({ family: f, folder, harnessRequest: request, now }); } catch { /* no probe: the value is refused with its words */ }
@@ -436,15 +440,24 @@ export async function teamCommand(args, deps, ctx) {
   try {
     const st = await settleSettings({ p, folder, deps, ctx, env, now, usage, failed });
     if (st.stop) return st.stop;
+    // The session's team uses only agents the person connected (deps.families), whoever named them.
+    const stranger = Array.isArray(deps.families) ? (st.members ?? []).find((m) => !deps.families.includes(m.family)) : null;
+    if (stranger) return failed(`${plain(memberLabel(stranger))} is in your team settings but is not connected: /acp connects it; ${NOTHING_RUN}`);
     if (p.dry) {
       const plan = await makePlan({ goal, folder, deps, ctx, env, now, members: st.members, settings: st.settings, host: hostOf(st) });
       if (plan.fail) return failed(plan.fail, plan.lines ?? []);
-      return { code: TEAM_EXIT.OK, stdout: [...plan.lines, ...st.lines, 'nothing was run (a dry run)'].join('\n') + '\n', stderr: '' };
+      return { code: TEAM_EXIT.OK, stdout: [...plan.lines, ...(deps.sayWho === true ? whoLines(plan) : st.lines), 'nothing was run (a dry run)'].join('\n') + '\n', stderr: '' };
     }
     return await runIt({ goal, folder, check: p.check, st, deps, ctx, env, now, failed });
   } catch (err) {
     return failed(plain(err?.message ?? err).slice(0, 400));
   }
+}
+
+/** Who does each piece and why, in plain words (the session prints it under the plan). */
+function whoLines(plan) {
+  const sizeOf = new Map(plan.local.pieces.map((x) => [x.id, x.size ?? 'medium']));
+  return plan.rows.filter((r) => r.agent).map((r) => `${plain(r.id)}: ${plain(ACP_AGENTS[r.agent]?.label ?? r.agent)} · ${plain(r.model ?? 'its own default')}, because ${r.named ? 'your team settings name it' : `it is a ${plain(sizeOf.get(r.id))} piece`}`);
 }
 
 async function runIt({ goal, folder, check: flagCheck, st, deps, ctx, env, now, failed }) {
@@ -465,7 +478,10 @@ async function runIt({ goal, folder, check: flagCheck, st, deps, ctx, env, now, 
   const plan = await makePlan({ goal, folder, deps, ctx, env, now, members, settings: st.settings, host });
   if (plan.fail) return failed(plan.fail, plan.lines ?? []);
   for (const l of plan.lines) say(l);
-  for (const l of st.lines) say(l);
+  // The session says who does each piece and why; the settings table stays in `scarloop team settings show`.
+  for (const l of deps.sayWho === true ? whoLines(plan) : st.lines) say(l);
+  const unasked = Array.isArray(deps.families) ? plan.rows.find((r) => r.agent && !deps.families.includes(r.agent)) : null;
+  if (unasked) return failed(`${plain(unasked.agent)} is not connected: /acp connects it; ${NOTHING_RUN}`);
   const noAgent = plan.rows.filter((r) => !r.agent);
   if (noAgent.length > 0) {
     return failed(`${noAgent.map((r) => plain(r.id)).join(', ')} ${noAgent.length === 1 ? 'has' : 'have'} no agent (see above); ${NOTHING_RUN}`);
@@ -518,7 +534,7 @@ async function runIt({ goal, folder, check: flagCheck, st, deps, ctx, env, now, 
   const checkQueue = oneAtATime();
   const baseCheck = typeof deps.runCheck === 'function' ? deps.runCheck : (cmd, f) => runCheckAsync(cmd, f, typeof deps.checkTimeoutMs === 'number' ? deps.checkTimeoutMs : CHECK_TIMEOUT_MS);
   const runDeps = {
-    runOne: (pl) => acpRunOnce(runCtx, { ...pl, confine: true }),
+    runOne: (pl) => acpRunOnce(runCtx, { ...pl, confine: true, ...(typeof deps.askYesNo === 'function' ? { askYesNo: deps.askYesNo } : {}) }),
     runCheck: (cmd, f) => checkQueue(() => baseCheck(cmd, f)),
     onPiece: reporter.onPiece,
     onWhole: reporter.onWhole,

@@ -48,7 +48,7 @@ import { loadSkills, quoteSkills, recheckSkill } from './skills.mjs';
 import { COMMAND_NAME, MAX_COMMAND_ARGS, commandsSeenStore, resolveCommand, seenKey } from './commands.mjs';
 import { HELPER_MAX_STEPS, helperPrompt, helperSteps, helperTools, helpersBlock, listAgents, offerAgents } from './agent-files.mjs';
 import { createDriveBridge } from './drive.mjs';
-import { ACP_AGENTS, ACP_MODES, ACP_RULE, EFFORT_WORDS, acpPermissionDecision, agentEnv, decidedReadPath, onPath, projectPath as acpProjectPath, requestPaths, runAcpSession, unaskedTracker, updateView } from './acp-client.mjs';
+import { ACP_AGENTS, ACP_MODES, ACP_RULE, EFFORT_WORDS, acpPermissionDecision, agentEnv, decidedReadPath, onPath, projectPath as acpProjectPath, requestPaths, runAcpSession, unaskedTracker, updateView, OFFERED_MODEL_ID } from './acp-client.mjs';
 import { ACP_PROBE_TIMEOUT_MS, probeAcpModels } from './acp-client.mjs';
 import { ASSIGNED_SESSION_META, BUILDER_SESSION_META, openAcpSession, STEPS_SESSION_META } from './acp-client.mjs';
 import { HOST_RUN_PATHS, hostRunEntryOf } from './acp-client.mjs';
@@ -1084,6 +1084,7 @@ async function bootHarness(deps, box) {
   // 4.3 source A: the effort levels the last real or probe session reported ({levels, current}); never a built-in
   // list.
   let effortKnown = null;
+  let effortKnownFor = null; // Claude's own model they were read for: another model can offer other levels
   const diffs = createDiffTracker();
   const runtime = await loadRuntime();
   checkRuntimeAskScope(runtime);
@@ -2085,7 +2086,7 @@ async function bootHarness(deps, box) {
     let deferred = null;
     if (!((opts.entry === 'interactive' || opts.entry === 'sdk' || opts.entry === 'acp-server') && deps.frontDoor !== 'off')) provider1.acp?.setEffort(opts.effort ?? null);
     provider1.acp?.onStage?.((name, detail) => {
-      if (name === 'effort') { effortKnown = detail; return; }
+      if (name === 'effort') { effortKnown = detail; effortKnownFor = modelSettings.load().acpModel ?? null; return; }
       if (name === 'open') { if (phase === 'run') { runOpened = true; stage('open'); } }
       else if (name === 'opened' && deferred !== null) { const r = deferred; deferred = null; stage('model', { round: r }); }
     });
@@ -2776,7 +2777,7 @@ async function bootHarness(deps, box) {
     if (reply?.ok !== true && typeof reply?.refused === 'string') return [200, { refused: reply.refused }];
     return [200, { browse: JSON.stringify(reply) }];
   }
-  async function acpRun({ agent, model = null, command, dir, prompt, mode, signal, out, ask, confine = false, builder = false, pin = null, review = false, task = null }) {
+  async function acpRun({ agent, model = null, command, dir, prompt, mode, signal, out, ask, confine = false, builder = false, pin = null, review = false, task = null, attended = false }) {
     if (auditFailed) throw unavailable();
     // Scarloop's own model (Sarvam, DeepSeek) is never used under an outside agent: refused before anything is spawned.
     const { isOwnModel, ownModelRefusedText } = await ownModelRules();
@@ -2808,7 +2809,7 @@ async function bootHarness(deps, box) {
     let g;
     try {
       if (builderRun) scratch = runtime.makeBuilderScratch(deps.homeDir ?? homedir(), runTool.runId);
-      g = await makeAcpGate({ agent, model, dir, mode, base, ask, getOut: () => out, confine: confine === true || mode === 'auto', builder: builderRun, review: review === true, browse: browseOffered,
+      g = await makeAcpGate({ agent, model, dir, mode, base, ask, getOut: () => out, confine: confine === true || mode === 'auto', builder: builderRun, review: review === true, browse: browseOffered, attended: attended === true,
         builderRun: builderRun ? { rk: runTool.rk, pin, scratch, signal } : null });
     } catch (error) {
       if (scratch) runtime.removeBuilderScratch(scratch);
@@ -2890,7 +2891,7 @@ async function bootHarness(deps, box) {
   // onWrote(rel), optional: told every project path this session writes or is allowed to edit/delete/move, so a solver
   // call can mark a facts file the job's own agent wrote (facts_origin agent_this_job). Builder (an acpRun of a
   // builder run only) is passed with the tool name to every permission decision.
-  async function makeAcpGate({ agent, model = null, dir, mode, base, ask, getOut, confine = false, onWrote = null, builder = false, review = false, builderRun = null, browse = false }) {
+  async function makeAcpGate({ agent, model = null, dir, mode, base, ask, getOut, confine = false, onWrote = null, builder = false, review = false, builderRun = null, browse = false, attended = false }) {
     const who = model ? `${agent} (model ${model})` : agent;
     const out = (o) => getOut()?.(o);
     // A builder run's commander: its command, its open file calls and the gate its permissions wait on.
@@ -3028,7 +3029,7 @@ async function bootHarness(deps, box) {
           }
         }
         const d = acpPermissionDecision({ kind, mode, title, rawInput: toolCall?.rawInput ?? null, locations: toolCall?.locations ?? null, root: realDir, protect, confine,
-          builder: builder === true, review: review === true, browse: browse === true, toolName: toolCall?._meta?.claudeCode?.toolName ?? null });
+          builder: builder === true, review: review === true, browse: browse === true, attended, toolName: toolCall?._meta?.claudeCode?.toolName ?? null });
         const actionDigest = sha256Hex(canonical({ agent, model, kind, title, toolCallId: toolCall?.toolCallId ?? null, rawInput: toolCall?.rawInput ?? null }));
         // O2: any kind but 'read' that the table would allow or ask is refused WITHOUT asking when the sign-in is not
         // fresh, and again after a person's yes: one signed DENIED gateway.SESSION_NOT_FRESH line.
@@ -3048,7 +3049,7 @@ async function bootHarness(deps, box) {
         // A host-run refusal names the entry.
         if (d.entry) reason += `: "${d.entry}" is run or obeyed by this computer by itself, so an --auto run does not edit it`;
         if (d.decision === 'ask') {
-          allow = isYesAnswer(await ask({ kind, title, agent: who, rule: d.rule }));
+          allow = isYesAnswer(await ask({ kind, title, agent: who, rule: d.rule, command: typeof toolCall?.rawInput?.command === 'string' ? toolCall.rawInput.command : null }));
           reason += allow ? '; the person allowed it' : '; the person said no (or did not answer)';
           if (allow) { const r = await notFresh(); if (r) return r; } // O2: the yes is checked again
         }
@@ -3058,7 +3059,9 @@ async function bootHarness(deps, box) {
           refused += 1;
           // Per deciding row (an ask the person refused counts under the row that asked).
           refusedBy[d.rule] = (refusedBy[d.rule] ?? 0) + 1;
-          out({ type: 'step', ...shown(await atomically(() => record({ ...fields, reason, state: 'DENIED', readbackDigest: null }, false))) });
+          // kind, what, row, asked: for the words a live session shows (outside-view.mjs); the signed line is unchanged.
+          out({ type: 'step', ...shown(await atomically(() => record({ ...fields, reason, state: 'DENIED', readbackDigest: null }, false))), kind, what: title.slice(0, 400), row: d.rule, asked: d.decision === 'ask',
+            ...(typeof toolCall?.toolCallId === 'string' ? { toolCallId: toolCall.toolCallId } : {}) });
           return { allow: false, words: null };
         }
         allowed += 1;
@@ -3690,12 +3693,14 @@ async function bootHarness(deps, box) {
     if (req.method === 'GET' && req.url === '/v1/effort') {
       // 4.3: the levels the model offers. Source A (a session already answered) is free; source B opens one session
       // and closes it with no prompt.
-      if (effortKnown) return send(res, 200, { model: 'acp:claude', levels: effortKnown.levels, current: effortKnown.current, source: 'a session already open' });
+      const agentModel = modelSettings.load().acpModel ?? null;
+      if (effortKnown && effortKnownFor === agentModel) return send(res, 200, { model: 'acp:claude', levels: effortKnown.levels, current: effortKnown.current, source: 'a session already open' });
+      effortKnown = null;
       return (async () => {
         try {
           const p = await providerFor('acp:claude');
           const dir = mkdtempSync(join(tmpdir(), 'acp-effort-'));
-          try { const row = await p.acp.probe({ cwd: dir }); if (row) effortKnown = row; } finally { try { rmSync(dir, { recursive: true, force: true }); } catch { /* scratch */ } }
+          try { const row = await p.acp.probe({ cwd: dir }); if (row) { effortKnown = row; effortKnownFor = agentModel; } } finally { try { rmSync(dir, { recursive: true, force: true }); } catch { /* scratch */ } }
           return send(res, 200, effortKnown ? { model: 'acp:claude', levels: effortKnown.levels, current: effortKnown.current, source: 'read from the model, no prompt sent' } : { model: 'acp:claude', levels: [], unavailable: 'this model has no effort setting' });
         } catch (error) {
           return send(res, 200, { model: 'acp:claude', levels: [], unavailable: String(error?.message ?? error).slice(0, 200) });
@@ -4333,12 +4338,15 @@ async function bootHarness(deps, box) {
           // An optional model id for the outside agent (absent or null = the agent's own default). Only a plain id is
           // accepted here; whether the agent offers it is checked against the agent's own list when the session opens.
           const model = body.model === undefined || body.model === null ? null : body.model;
-          if (model !== null && (typeof model !== 'string' || model.length < 1 || model.length > 100 || !/^[A-Za-z0-9._-]+$/.test(model))) {
+          if (model !== null && (typeof model !== 'string' || model.length < 1 || model.length > 100 || !OFFERED_MODEL_ID.test(model))) {
             return send(res, 400, { error: 'model must be a model id of 1 to 100 letters, digits, dots, dashes or underscores', code: 'BAD_REQUEST' });
           }
           // A team piece's run is confined to its folder (absent = not confined).
           if (body.confine !== undefined && body.confine !== true && body.confine !== false) return send(res, 400, { error: 'confine must be true or false', code: 'BAD_REQUEST' });
           const confine = body.confine === true;
+          // A live session whose person can answer (the interactive terminal says so). Never for a team piece, a builder or a review run.
+          if (body.attended !== undefined && body.attended !== true && body.attended !== false) return send(res, 400, { error: 'attended must be true or false', code: 'BAD_REQUEST' });
+          const attended = body.attended === true && !confine && body.builder !== true && body.review !== true;
           // The explicit builder mark (false = absent). A builder request is refused here, before anything is spawned
           // or written, and is never run as a plain --auto run.
           if (body.builder !== undefined && body.builder !== true && body.builder !== false) return send(res, 400, { error: 'builder must be true or false', code: 'BAD_REQUEST' });
@@ -4435,12 +4443,13 @@ async function bootHarness(deps, box) {
             const timer = setTimeout(() => done(false), deps.askTimeoutMs ?? ASK_TIMEOUT_MS);
             controller.signal.addEventListener('abort', onAbort);
             pendingAsks.set(id, { token: cancelToken, answer: done });
-            out({ type: 'ask', id, tool: 'acp.' + view.kind, summary: `${view.agent} wants to ${view.kind}: ${view.title}`.slice(0, 300), rule: view.rule });
+            out({ type: 'ask', id, tool: 'acp.' + view.kind, summary: `${view.agent} wants to ${view.kind}: ${view.title}`.slice(0, 300), rule: view.rule,
+              kind: view.kind, title: String(view.title ?? '').slice(0, 2000), ...(typeof view.command === 'string' ? { command: view.command.slice(0, 4000), commandCut: view.command.length > 4000 } : {}) });
           });
           let final;
           try {
             // Not queued as a whole: acpRun queues each gated action itself (see atomically).
-            const result = await acpRun({ agent, model, command, dir, prompt: body.prompt, mode: amode, signal: controller.signal, out: runOut, ask, confine, builder, pin: builderPin, review, task });
+            const result = await acpRun({ agent, model, command, dir, prompt: body.prompt, mode: amode, signal: controller.signal, out: runOut, ask, confine, builder, pin: builderPin, review, task, attended });
             // Scarloop does not apply instruction files to an outside agent; it reads its own.
             final = { type: 'result', status: 200, body: { ...result, instructions: INSTRUCTION_RULES.outside } };
           } catch (error) {

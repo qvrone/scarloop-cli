@@ -160,7 +160,7 @@ test('REVIEW-M1 (session, /agent codex): /connect claude does not say "your next
   const out = await r.type('/connect claude');
   await r.type('hello', 700);
   await r.end();
-  const section = r.text().slice(r.text().lastIndexOf('checking claude'));
+  const section = r.text().slice(r.text().lastIndexOf('which models your sign-in has'));
   assert.deepEqual(r.connect.calls.filter((c) => c[0] === 'saveAgent'), [['saveAgent', 'claude', null]], 'the connect itself happened');
   assert.match(out, /connected to Claude Code/);
   assert.doesNotMatch(section, /your next tasks run on it/);
@@ -189,7 +189,7 @@ test('REVIEW-M1 (session, saved defaultAgent ready): /connect claude names Codex
   await r.type('/connect claude');
   await r.type('hello', 700);
   await r.end();
-  const section = r.text().slice(r.text().lastIndexOf('checking claude'));
+  const section = r.text().slice(r.text().lastIndexOf('which models your sign-in has'));
   assert.match(section, /connected to Claude Code/);
   assert.doesNotMatch(section, /your next tasks run on it/);
   assert.match(section, /Codex still does the plain tasks/);

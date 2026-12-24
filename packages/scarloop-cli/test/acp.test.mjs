@@ -55,6 +55,54 @@ test('ACP-1 table: reads act, an edit acts only in auto, commands never act by r
   assert.ok(ACP_PERMISSION_TABLE.every((r) => typeof r._id === 'string'));
 });
 
+test('ACP-1 attended: in full auto with a person at a live terminal a command is ONE question; every other row, and every run nobody watches, is as before', () => {
+  const ask = { rule: 'auto_execute_person', decision: 'ask' };
+  assert.deepEqual(acpPermissionDecision({ kind: 'execute', mode: 'auto', attended: true }), ask);
+  for (const x of [{}, { attended: false }, { attended: 'yes' }, { attended: true, review: true }]) assert.equal(acpPermissionDecision({ kind: 'execute', mode: 'auto', ...x }).decision, 'deny', JSON.stringify(x));
+  assert.deepEqual(acpPermissionDecision({ kind: 'execute', mode: 'auto', attended: true, builder: true }), { rule: 'auto_execute_no_host_shell', decision: 'deny' });
+  assert.equal(acpPermissionDecision({ kind: 'execute', mode: 'read', attended: true }).decision, 'deny');
+  for (const mode of ['auto', 'ask', 'read']) for (const kind of ['read', 'search', 'fetch', 'think', 'edit', 'delete', 'move', 'other', undefined]) {
+    assert.deepEqual(acpPermissionDecision({ kind, mode, attended: true }), acpPermissionDecision({ kind, mode }), kind + ' in ' + mode);
+  }
+});
+
+test('ACP-1 attended run: the question carries the whole command; a yes lets that one command go, a no refuses it and the run goes on; a team piece is never attended', async (t) => {
+  const c = await setup();
+  t.after(() => c.h.stop());
+  const asks = [];
+  const answer = (o, h) => {
+    if (o.type === 'run') answer.token = o.cancelToken;
+    if (o.type !== 'ask') return;
+    asks.push(o);
+    harnessRequest(h.socketPath, 'POST', '/v1/agent-runs/answer', { id: o.id, cancelToken: answer.token, allow: asks.length === 1 }, 5000);
+  };
+  const long = 'npm test -- ' + 'x'.repeat(500);
+  const steps = script([{ do: 'ask', kind: 'execute', title: long, rawInput: { command: long } }, { do: 'ask', kind: 'execute', title: 'rm -rf build', rawInput: { command: 'rm -rf build' } }, { do: 'say', text: 'the answer' }]);
+  const r = await c.run({ agent: 'fake', mode: 'auto', attended: true, prompt: steps }, answer);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.deepEqual(asks.map((a) => [a.kind, a.command, a.commandCut]), [['execute', long, false], ['execute', 'rm -rf build', false]], 'whole, not cut at 300');
+  assert.deepEqual(r.said, ['ask: once', 'ask: reject', 'the answer'], 'one yes is for one command, and the run goes on after a no');
+  assert.deepEqual(r.body.permissions, { allowed: 1, refused: 1, refusedBy: { auto_execute_person: 1 } });
+  const no = r.steps.find((s) => s.state === 'DENIED');
+  assert.deepEqual([no.kind, no.what, no.row, no.asked], ['execute', 'rm -rf build', 'auto_execute_person', true]);
+  // Nobody there, or a team piece: refused by the old row, no question.
+  for (const extra of [{}, { attended: true, confine: true }]) {
+    asks.length = 0;
+    const q = await c.run({ agent: 'fake', mode: 'auto', ...extra, prompt: script([{ do: 'ask', kind: 'execute', title: 'npm test' }]) }, answer);
+    assert.deepEqual([asks.length, q.body.permissions.refusedBy], [0, { auto_rest: 1 }], JSON.stringify(extra));
+  }
+  assert.equal((await c.run({ agent: 'fake', mode: 'auto', attended: 'yes', prompt: 'x' })).status, 400);
+});
+
+test('ACP-1 after a refusal the silence clock runs again: an agent that never closes the refused call cannot hold the run', async (t) => {
+  const c = await setup({ deps: { acpSilentMs: 400 } });
+  t.after(() => c.h.stop());
+  const began = Date.now();
+  const r = await c.run({ agent: 'fake', mode: 'auto', prompt: script([{ do: 'openask', kind: 'execute', title: 'npm test' }, { do: 'hang' }]) });
+  assert.deepEqual([r.status, r.body.code], [502, 'ACP_SILENT']);
+  assert.ok(Date.now() - began < 10_000);
+});
+
 test('ACP-1 helpers: never "always", paths stay in the project, Scarloop settings never reach the agent', () => {
   const opts = [{ optionId: 'always', kind: 'allow_always' }, { optionId: 'once', kind: 'allow_once' }, { optionId: 'no', kind: 'reject_once' }];
   assert.equal(pickOption(opts, true), 'once');

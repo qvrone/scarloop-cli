@@ -38,7 +38,7 @@ function setup({ override = true, terminal = null, answer = null, attempts = [] 
   };
   const ctx = { socket: fake.socket, harnessStream, harnessRequest: fake.harnessRequest };
   const run = (args) => agentsCommand(args, deps, ctx);
-  return { run, fake, deps, routerHome, folder, asked, streamedCount: () => streamed };
+  return { run, ctx, fake, deps, routerHome, folder, asked, streamedCount: () => streamed };
 }
 
 test('scarloop agents route: a dry run prints the facts, the size and model lines with their why, the home note, and runs nothing', async () => {
@@ -188,4 +188,19 @@ test('scarloop agents: no subcommand or an unknown one is a usage error', async 
     assert.equal(r.code, 2, JSON.stringify(args));
     assert.match(r.stderr, /^usage: scarloop agents/, JSON.stringify(args));
   }
+});
+
+test('in the session (deps.families): only a connected agent is asked for its models or picked, who got the task and why is told before it starts, and none connected runs nothing', async () => {
+  const c = setup({ override: false, attempts: [{ text: 'done' }] });
+  const picks = [];
+  const r = await agentsCommand(['run', '--auto', 'fix the typo in README.md'], { ...c.deps, families: ['claude', 'codex'], runCheck: () => null, git: () => '', onPick: (x) => picks.push([x.family, x.model, x.size, x.row, c.fake.requests.length]) }, c.ctx);
+  assert.deepEqual(picks, [['claude', 'claude-haiku-5-5', 'small', 's.r6', 0]], r.stderr + r.stdout);
+  assert.deepEqual(c.fake.requests.map((q) => q.agent ?? q.body?.agent), ['claude']);
+  assert.ok(!JSON.stringify(c.fake.others).includes('antigravity'), 'not connected: not even asked for its models');
+  assert.equal(r.result.attempts.length, 1);
+  const none = setup({ override: false });
+  const n = await agentsCommand(['run', '--auto', 'fix it'], { ...none.deps, families: ['codex'] }, none.ctx);
+  assert.equal(n.code, 1);
+  assert.match(n.stderr, /neither is connected: \/acp connects one/);
+  assert.equal(none.fake.requests.length + none.fake.others.length, 0);
 });

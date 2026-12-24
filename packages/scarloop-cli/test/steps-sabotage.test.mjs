@@ -33,7 +33,7 @@ const SABOTAGES = [
   { id: 'C9', what: 'a refused reply does not stop the plan (the AI\'s facts are used anyway)', red: 'STEPS-CMD-6',
     edit: { file: 'steps.mjs', from: "if (got.route === 'invalid') return { ok: false, code: 'refused'", to: "if (false) return { ok: false, code: 'refused'" } }, // routeTask's INVALID
   { id: 'C10', what: '/steps is missing from the first screen of the / menu', red: 'STEPS-MENU',
-    edit: { file: 'repl.mjs', from: "export const MENU_FIRST = ['/model', '/effort', '/status', '/steps', '/details',", to: "export const MENU_FIRST = ['/model', '/effort', '/status', '/details'," } },
+    edit: { file: 'repl.mjs', from: "export const MENU_FIRST = ['/model', '/acp', '/effort', '/status', '/steps', '/details',", to: "export const MENU_FIRST = ['/model', '/acp', '/effort', '/status', '/details'," } },
 ];
 
 function mirror() {

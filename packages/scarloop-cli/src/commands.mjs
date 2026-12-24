@@ -44,7 +44,7 @@ export const BUILTIN_COMMANDS = Object.freeze([
   'world', 'forget', 'rules', 'forget-rule', 'tools', 'forget-tool', 'skills', 'improve', 'agents', 'goal', 'gate',
   'forget-gate', 'autonomous', 'compact', 'tree', 'fork', 'resume', 'helpers', 'heartbeat', 'checkpoints', 'restore',
   'grants', 'revoke-grant', 'audit', 'clear', 'exit', 'commands', 'quit',
-  'subagents', 'connect',
+  'subagents', 'connect', 'team', 'acp',
 ]);
 
 export const COMMAND_LINE = /^\/([a-z0-9][a-z0-9-]{0,39})(?:\s+([\s\S]*))?$/;

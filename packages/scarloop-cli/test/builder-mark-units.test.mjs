@@ -117,7 +117,7 @@ test('D2 table: the two builder rows sit right after read_mode_rest and before l
   assert.equal(ids.filter((x) => x === 'auto_builder_scarloop_run').length, 1);
   // The browse_tools row sits right above read_mode_rest.
   assert.deepEqual(ids.filter((x) => x !== 'auto_execute_no_host_shell' && x !== 'auto_builder_scarloop_run'),
-    ['review_no_looks', 'read_mode_looks', 'browse_tools', 'read_mode_rest', 'auto_builder_looks_inside', 'auto_builder_looks_outside', 'looks_act', 'auto_builder_edit_host_run', 'auto_builder_edit_hard_link', 'edit_outside_run', 'edit_auto', 'ask_mode_rest', 'auto_rest']);
+    ['review_no_looks', 'read_mode_looks', 'browse_tools', 'read_mode_rest', 'auto_builder_looks_inside', 'auto_builder_looks_outside', 'looks_act', 'auto_builder_edit_host_run', 'auto_builder_edit_hard_link', 'edit_outside_run', 'edit_auto', 'ask_mode_rest', 'auto_execute_person', 'auto_rest']);
 });
 
 test('T1: a builder run in auto refuses every execute request by its own row, whatever the title or tool name', () => {

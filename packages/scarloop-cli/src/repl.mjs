@@ -19,11 +19,11 @@ import { createLiveTiles, imageProtocol } from './signup-viewer.mjs';
 import { ACP_AGENTS, ADAPTER_PACKAGE, EFFORT_WORDS, OFFER_ORDER, agentReadiness, agentTag, onPath } from './acp-client.mjs';
 import { agentBadge } from './agent-logos.mjs';
 import { logoRows } from './logo.mjs';
-import { answersFor, deedOf, detailRows, drawable, finishRows, foldRows, footLine, hang, keyRows, lastWords, LOST, lostRows, NODE, noteRows, pinRows, planEnd, questionOf, questionRows, RAIL, sizeOf, stepRows, workingRow, YOU, youRows, spelled } from './look.mjs';
+import { answersFor, deedOf, detailRows, drawable, endRows, finishRows, foldRows, footLine, hang, keyRows, lastWords, LOST, lostRows, NODE, noteRows, pinRows, planEnd, questionOf, questionRows, RAIL, sizeOf, stepRows, workingRow, YOU, youRows, spelled } from './look.mjs';
 /** Said when the words of a question reached the length where the harness cuts them. */
 const LONG_ASK = 'this is long and may be cut: its end may not be shown here';
 import { TITLE, answerLine, charWidth, contextLine, fmtSecs, renderCompact, renderRun, safe, splitAnswer, stepSecs, styler, wrapDisplay } from './ui.mjs';
-import { DONE_STATES, createRunView, diffRows, diffSummary, lostLine, planRows, runSummary, stageLabel, stepDetail, stepHead } from './live-view.mjs';
+import { DONE_STATES, createRunView, cutDisplay, diffRows, diffSummary, lostLine, planRows, runSummary, stageLabel, stepDetail, stepHead } from './live-view.mjs';
 import { mismatchText, worldReport } from './world.mjs';
 import { MAX_PRACTICE, practiceLines } from './practice.mjs';
 import { turnOf } from './sessions.mjs';
@@ -37,6 +37,9 @@ import { BUILTIN_COMMANDS, COMMAND_LINE, MAX_COMMAND_ARGS, commandLines, seenKey
 import { agentLines } from './agent-files.mjs';
 import { safeText } from './safe-text.mjs';
 import { connectedLines, keyOf, parseConnect } from './connect.mjs';
+import { DEFAULT_AGENT_LIST } from './agent-route.mjs';
+import { createWords } from './agent-words.mjs';
+import { createOutsideView, outsideQuestion } from './outside-view.mjs';
 import { hostOf as hostOfUrl } from './providers.mjs';
 import { CONTEXT_TURNS, promptWithContext } from './acp-shared.mjs';
 
@@ -61,7 +64,9 @@ export const REPL_COMMANDS = [
   ['/procedure [draft|confirm|list|remove|qwen]', 'draft, confirm, list or remove your trial procedures (verified by rules; never a default)'],
   ['/details', 'the full view of the last task: every step with its rule, and every check'],
   ['/model [id]', 'choose the model with the arrow keys (or /model <id>)'],
-  ['/agent [name]', 'who does your tasks: scarloop, an outside agent, or auto'],
+  ['/acp [agent] [model]', 'use an agent on this computer, like Claude Code, and switch between its own models: the list is what your sign-in has right now'],
+  ['/agent [name]', 'who does your tasks: Scarloop, an agent like the full Claude Code (/agent claude [model]), or auto: the router picks one for each task'],
+  ['/team <goal>', 'split a goal between your agents: you see who gets each piece and why, then say yes (/team --dry <goal> only plans)'],
   ['/login [provider]', 'choose the model provider: Sarvam, Anthropic or any OpenAI-compatible endpoint; the key is typed hidden, into the keychain'],
   ['/connect [url|agent]', 'connect to any model server (e.g. a free open model) or an agent on this computer (claude, codex, ...): checked first, you pick the model, then it is saved and read back; with no word, a list to choose from'],
   ['/mcp login <name>', 'sign in to a remote MCP server (added with scarloop mcp add <name> --url <url>) in your browser; the tokens go to the keychain'],
@@ -102,7 +107,7 @@ export const REPL_COMMANDS = [
  * The order the / menu opens in: what people reach for first, then the rest in the order they are written (the list in
  * /help keeps the written order). A name here that is not a command is ignored.
  */
-export const MENU_FIRST = ['/model', '/effort', '/status', '/steps', '/details', '/resume', '/compact', '/help'];
+export const MENU_FIRST = ['/model', '/acp', '/effort', '/status', '/steps', '/details', '/resume', '/help', '/compact'];
 /** The first clause of a description: what the / menu shows (the full text stays in /help). */
 export const oneLine = (about) => { const cut = about.split(/;| \(|: /)[0]; return cut.length >= 12 ? cut : about; };
 /** Commands whose value is one of a known list: with no value typed, the session shows the list to choose from. */
@@ -297,9 +302,7 @@ export function wrapWords(line, width) {
 export const RUN_MODE_ORDER = ['auto', 'ask', 'read'];
 export const RUN_MODE_LABEL = { auto: '⏵⏵ full auto', ask: '? ask before changes', read: '⏸ read only' };
 
-export function statusLine({ busy = false, context = null, queued = false, runMode = 'auto', asking = false, goal = null, agent = null, offer = null } = {}) {
-  // The first-run offer is answered by a whole line (never a key), so the box takes text as usual.
-  if (asking === 'offer') return 'y = use ' + safe(offer ?? 'it') + ', n = keep Scarloop\'s own, or just type your task';
+export function statusLine({ busy = false, context = null, queued = false, runMode = 'auto', asking = false, goal = null, agent = null } = {}) {
   // A step that cannot be undone is allowed once at most; nothing remembers it.
   if (asking === 'once') return ['y or enter to allow it this once', 'n or esc to refuse', 'it cannot be undone, so it is asked every time'].join(' · ');
   if (asking === 'acp') return ['y or enter to allow', 'n or esc to refuse', 'the outside agent\'s questions are never remembered'].join(' · ');
@@ -318,8 +321,18 @@ export function statusLine({ busy = false, context = null, queued = false, runMo
  * such a task is not sent to the outside agent at all.
  */
 export const agentModeOf = (runMode) => (runMode === 'ask' ? 'ask' : runMode === 'auto' ? 'auto' : null);
+/** Why the router took a small or a strong model for a task (agent-size.mjs row), or for the next try after one that did not work, in plain words. */
+export function pickWhy({ size, row = null, facts = null, last = null }) {
+  if (last) {
+    const before = agentLabelOf(last.agent) + ' · ' + last.asked;
+    return last.outcome === 'limited' || last.outcome === 'limited_task' ? before + ' is at its limit' : last.outcome === 'not_finished' || last.outcome === 'check_failed' ? before + ' did not finish it, so a stronger model tries' : before + ' could not take it';
+  }
+  const words = { 's.r1': 'a risky task' + (facts?.risk_cues?.length ? ' (' + facts.risk_cues.map((c) => c.word).join(', ') + ')' : ''), 's.r2': 'it touches a sensitive file', 's.r3': 'a big task', 's.r4': 'a few files to change',
+    's.r5': 'many unsaved changes in this folder', 's.r6': 'a small change in one file', 's.r8': 'an ordinary task' }[row] ?? 'a ' + size + ' task';
+  return words + ', so ' + { small: 'the quick model', medium: 'the everyday model', large: 'the strongest model' }[size];
+}
 /** The name a person reads for who does the tasks: "Scarloop", an outside agent's label, else the name itself. */
-export const agentLabelOf = (name) => (name === 'scarloop' ? 'Scarloop' : Object.hasOwn(ACP_AGENTS, name) ? ACP_AGENTS[name].label : String(name));
+export const agentLabelOf = (name) => (name === 'scarloop' ? 'Scarloop' : name === 'auto' ? 'the router' : Object.hasOwn(ACP_AGENTS, name) ? ACP_AGENTS[name].label : String(name));
 
 export function shortcutsText(mode, width = null) {
   const s = styler(mode.color);
@@ -342,7 +355,7 @@ export function helpText(mode, yours = [], project = [], width = null) {
  * Run the session. `runTask(prompt)` returns the harness response ({status, body}); `audit()` returns {stdout, stderr}.
  * Resolves when the person leaves.
  */
-export async function startRepl({ input, output: terminal, mode, info, runTask, audit, session = null, settings = null, refine = null, practice = null, lessons = null, rules = null, tools = null, skills = null, improve = null, cancel = null, models = null, effortLevels = null, login = null, connect = null, modelSettings = null, mcp = null, answer = null, agents = null, subagents = null, schedules = null, helpers = null, reattach = null, checkpoints = null, grants = null, steps = null, procedure = null, notesDir = null, memoryRuntime = null, accountsHome = null, scarloopHome = null, signup = null, acpRun = null, acpAgents = null, commands = null, findCommand = onPath, sandboxNotice = null, setInterval: si = setInterval, clearInterval: ci = clearInterval, now = () => new Date(), clock = () => performance.now(), env = process.env }) {
+export async function startRepl({ input, output: terminal, mode, info, runTask, audit, session = null, settings = null, refine = null, practice = null, lessons = null, rules = null, tools = null, skills = null, improve = null, cancel = null, models = null, effortLevels = null, login = null, connect = null, modelSettings = null, mcp = null, answer = null, agents = null, router = null, team = null, subagents = null, schedules = null, helpers = null, reattach = null, checkpoints = null, grants = null, steps = null, procedure = null, notesDir = null, memoryRuntime = null, accountsHome = null, scarloopHome = null, signup = null, acpRun = null, acpAgents = null, commands = null, findCommand = onPath, sandboxNotice = null, setInterval: si = setInterval, clearInterval: ci = clearInterval, now = () => new Date(), clock = () => performance.now(), env = process.env }) {
   const s = styler(mode.color);
   // A terminal that cannot show the line's characters gets plain ones of the same width (look.mjs).
   const output = terminal.isTTY ? drawable(terminal, env) : terminal;
@@ -359,6 +372,13 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
   };
   const look = () => ({ s, width: cols(), wrap: wrapWords });
   const write = (t) => show(hung ? hang(t.endsWith('\n') ? t.slice(0, -1) : t, look()) + (t.endsWith('\n') ? '\n' : '') : t);
+  // A row of Scarloop's own words that is wider than the window ends at a word and keeps its indent; the terminal alone
+  // would break it in the middle of a word. A row that fits, or that holds more than colours, is left as it is.
+  const fitted = (t) => t.split('\n').map((l) => {
+    const m = /^((?:\u001b\[[0-9;]*m)*)( *)([\s\S]*)$/.exec(l);
+    return visible(l) < cols() || /\u001b(?!\[[0-9;]*m)|[\r\t]/.test(l) ? l : m[1] + wrapWords(m[2] + m[3], cols() - 1).join('\n');
+  }).join('\n');
+  const tell = (t) => write(box ? fitted(t) : t);
   const put = (rows) => { if (rows.length) show(rows.join('\n') + '\n'); };
   // The terminal's title says the state of the session: working, needs you, done. Set when the state CHANGES (never
   // every tick), only on a terminal and not under SCARLOOP_PLAIN; the text is fixed words, no colour.
@@ -391,8 +411,6 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     const q = asking;
     asking = null;
     if (!q) return;
-    // The first-run offer is never answered here (no key answers it; onSubmit reads the whole line).
-    if (q.kind === 'offer') return;
     // An outside agent's question (askYesNo below). Its answer goes back through acpRunOnce, which posts it to the
     // harness itself, so `answer` is not called here; "always" is a yes to this one question, nothing is remembered.
     if (typeof q.resolve === 'function') {
@@ -452,13 +470,12 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
   /** The record block that goes with the next task, after compacting it if it reached the threshold. */
   const recordNow = () => { compact(true); return recordBlock(turns, compactedThrough, CONTEXT_TURNS); };
   // ---- /agent: who does the plain tasks of this session. 'scarloop' (the default: Scarloop's own agent) or an outside
-  // agent's name (ACP_AGENTS). 'auto' (the router picks one per task) is listed but NOT built in this slice: choosing
-  // it says so and changes nothing, and a saved 'auto' reads as 'scarloop'. Kept in the session's meta, so resume keeps
-  // it.
+  // agent's name (ACP_AGENTS), or 'auto': the router picks one, and its model, per task (without a router it reads as
+  // 'scarloop'). Kept in the session's meta, so resume keeps it.
   const agentFrom = (sess) => {
     let a = null;
     try { a = sess?.meta?.()?.agent ?? null; } catch { a = null; }
-    return typeof a === 'string' && (a === 'scarloop' || Object.hasOwn(ACP_AGENTS, a)) ? a : 'scarloop';
+    return typeof a === 'string' && (a === 'scarloop' || (a === 'auto' && router) || Object.hasOwn(ACP_AGENTS, a)) ? a : 'scarloop';
   };
   let agentChoice = agentFrom(session);
   // A session with no turns and no saved choice starts with settings.defaultAgent when that agent is 'ready' on this
@@ -557,26 +574,23 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
   const onInterrupt = (fn) => { interruptHook = fn; return () => { if (interruptHook === fn) interruptHook = null; }; };
   // An outside agent's "may I?": one question on screen at a time (acpRunOnce may ask again before the first is answered).
   let askChain = Promise.resolve();
-  const askOnce = (question) => new Promise((resolve) => {
-    closeOffer(); // An outside agent's ask closes an open offer as "not now"
+  const askOnce = (question, plainly = null) => new Promise((resolve) => {
     setTitle('asks');
     ring('ask');
     // The question is built by acpRunOnce from the agent's mark (or picture) and plain() text, so it is written as is.
     if (!box) { write('  ' + s.bold('?') + ' ' + question + '\n    ' + s.bold('✗') + ' refused: nobody can answer here (not a terminal)\n'); resolve(false); return; }
-    const words = exact(String(question).replace(/\u001b\[[0-9;?]*[A-Za-z]/g, ''));
+    const words = exact(String(plainly?.words ?? question).replace(/\u001b\[[0-9;?]*[A-Za-z]/g, ''));
     unanswered();
-    asking = { id: 'acp', token: null, irreversible: false, resolve, title: words.split('\n')[0] };
+    asking = { id: 'acp', token: null, irreversible: false, resolve, title: plainly ? exact(plainly.title) + '?' : words.split('\n')[0] };
     // The harness cuts an outside agent's words at 300 characters (harness.mjs); a question that long says so.
-    if ([...words].length >= 300) put(noteRows('!', LONG_ASK, look()));
+    if (plainly ? plainly.cut : [...words].length >= 300) put(noteRows('!', LONG_ASK, look()));
     put(questionRows(words, look()));
     asking.printed = true;
     refreshLive();
     box.show();
   });
-  const askYesNo = (question) => { const p = askChain.then(() => askOnce(question)); askChain = p.catch(() => {}); return p; };
-  // ----: the first-run offer ("Claude Code is on this computer: run your tasks with it in Scarloop?") ----
-  /** An open offer closes as "not now": nothing saved, it is asked again on a later start. */
-  const closeOffer = () => { if (asking?.kind === 'offer') asking = null; };
+  const askYesNo = (question, plainly = null) => { const p = askChain.then(() => askOnce(question, plainly?.words ? plainly : null)); askChain = p.catch(() => {}); return p; };
+  // ----: which agents are on this computer, and which of them the person said yes to ----
   const offersSeen = () => {
     let v = null;
     try { v = settings?.load?.().agentOffersSeen ?? null; } catch { v = null; }
@@ -590,45 +604,75 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     if (!ok) write(s.dim('  (could not be saved; it holds until you leave)') + '\n');
     return ok;
   };
-  const offerTitle = (name) => safe(agentLabelOf(name));
-  /** Once, right after box.start(): every guard first (so a pipe never runs detection), then the first unseen agent found. */
-  const maybeOffer = () => {
+  /**
+   * Connected: the person said yes to this agent, here or earlier. Said once and kept (settings.agentsConnected); an agent
+   * they had already chosen before that list existed (as the model, or for whole tasks) counts too. Nothing is asked of an
+   * agent, and nothing is sent to it, before this is true.
+   */
+  const connectedHere = new Set();
+  const isConnected = (name) => {
+    if (connectedHere.has(name) || agentChoice === name) return true;
+    let st;
+    try { st = settings?.load?.() ?? {}; } catch { return false; }
+    if ((Array.isArray(st.agentsConnected) && st.agentsConnected.includes(name)) || st.defaultAgent === name || st.defaultModel === 'acp:' + name) return true;
+    // Opened with it by name (scarloop --model acp:claude), or a model of its own was chosen before.
+    return name === 'claude' && (Boolean(st.acpModel) || /\bacp:claude\b/.test(info.model ?? ''));
+  };
+  /** The agents that may be used now: here, and the person said yes. */
+  const usable = () => OFFER_ORDER.filter((n) => isConnected(n) && agentReadiness(n, env, findCommand) === 'ready');
+  const markConnected = (name) => {
+    connectedHere.add(name);
+    let said = null;
+    try { said = settings?.load?.().agentsConnected ?? []; } catch { said = null; }
+    if (said && settings && !said.includes(name)) saveAgentSettings({ agentsConnected: [...said, name] });
+  };
+  /** What connecting it means, in a few words: only Claude can be the model of Scarloop's own tasks today. */
+  const agentUse = (name) => (name === 'claude' ? 'does Scarloop\'s own tasks, with your own Claude sign-in' : 'takes whole tasks only; it cannot be Scarloop\'s model yet');
+  /** The yes before the first use. True when connected, or when the person chose to connect now. */
+  const mayUse = async (name, { mark = true } = {}) => {
+    if (isConnected(name)) return true;
+    const label = agentLabelOf(name);
+    const chosen = await box.pick('connect ' + safe(label) + ' to Scarloop? It is not connected yet.', [
+      { label: 'yes, connect it', id: true, detail: safe(agentUse(name)) },
+      { label: 'not now', id: false, detail: 'nothing changes' },
+    ]);
+    if (chosen?.id !== true) { write(s.dim('  ' + safe(label) + ' is not connected: nothing was sent to it') + '\n'); return false; }
+    if (mark) markConnected(name);
+    return true;
+  };
+  /**
+   * Once, right after box.start(): every guard first (so a pipe never runs detection), then the agents found here that were
+   * not asked about before, in one list. Choosing one is the yes; "not now" is kept; Esc or typing a task closes it unsaved.
+   */
+  const maybeOffer = async () => {
     if (!box || !settings || reattach || busy || asking || box.text !== '' || metaAgentOf(session) !== null) return;
     let st;
     try { st = settings.load() ?? {}; } catch { return; }
     // D5.5: offered only while the default is Scarloop's own; an outside default is not second-guessed.
     if (typeof st.defaultAgent === 'string' && st.defaultAgent !== 'scarloop') return;
     const seen = offersSeen();
-    for (const name of OFFER_ORDER) {
-      if (seen.includes(name)) continue;
-      const state = agentReadiness(name, env, findCommand);
-      if (state === 'absent') continue;
-      const label = offerTitle(name);
-      if (state === 'needs_adapter') {
-        // An information line only: no y/n, nothing saved; shown again on a later start until the adapter is there.
+    const found = OFFER_ORDER.filter((n) => !seen.includes(n) && !isConnected(n)).map((name) => ({ name, state: agentReadiness(name, env, findCommand) })).filter((x) => x.state !== 'absent');
+    if (!found.length) return;
+    const ready = found.filter((x) => x.state === 'ready');
+    if (!ready.length) {
+      // An information line only: no question, nothing saved; shown again on a later start until the adapter is there.
+      for (const { name } of found) {
         const pkg = Object.hasOwn(ADAPTER_PACKAGE, name) ? ADAPTER_PACKAGE[name] : null;
-        if (pkg) write('  ' + badgeOf(name) + ' ' + label + ' is installed. To run it in Scarloop, install its ACP adapter once:\n    npm install -g ' + pkg + '\n');
-        return;
+        if (pkg) write('  ' + badgeOf(name) + ' ' + safe(agentLabelOf(name)) + ' is installed. To run it in Scarloop, install its ACP adapter once:\n    npm install -g ' + pkg + '\n');
       }
-      asking = { kind: 'offer', name };
-      write('  ' + badgeOf(name) + ' ' + label + ' is installed on this computer. Run your tasks with it in Scarloop? It needs your own '
-        + (name === 'claude' ? 'Claude' : label) + ' sign-in on this computer.\n');
-      box.show();
       return;
     }
-  };
-  /** D5.5: yes chooses the agent and makes it the default; no only marks it seen. */
-  const answerOffer = (name, yes) => {
-    const seen = offersSeen();
-    const next = seen.includes(name) ? seen : [...seen, name];
-    if (yes) {
-      chooseAgent(name);
-      write('  tasks now go to ' + s.bold(offerTitle(name)) + ' (/agent scarloop switches back)\n');
-      saveAgentSettings({ defaultAgent: name, agentOffersSeen: next });
-    } else {
-      write('  kept Scarloop\'s own agent (/agent ' + name + ' any time)\n');
-      saveAgentSettings({ agentOffersSeen: next });
-    }
+    const names = found.map((x) => safe(agentLabelOf(x.name))).join(', ');
+    const chosen = await box.pick('found on this computer: ' + names + '. Connect one to Scarloop?', [
+      ...found.map((x) => ({ id: x.name, label: agentLabelOf(x.name), detail: x.state === 'ready' ? safe(agentUse(x.name)) : 'its connector is missing: choose it to see how to add it' })),
+      { id: null, label: 'not now', detail: 'nothing is connected; /acp any time' },
+    ], 0, { yields: true });
+    if (!chosen) return;
+    if (found.some((x) => x.name === chosen.id && x.state !== 'ready')) { box.submit('/acp ' + chosen.id); return; }
+    saveAgentSettings({ agentOffersSeen: [...new Set([...seen, ...ready.map((x) => x.name)])] });
+    if (chosen.id === null) { write(s.dim('  nothing was connected: /acp shows them any time') + '\n'); return; }
+    // The choice runs as the command it is, so the person sees which one it was.
+    box.submit(chosen.id === 'claude' ? '/acp claude' : '/agent ' + chosen.id);
   };
   // A terminal gets the input box (input-box.mjs); a pipe or script gets readline, one line at a time.
   const useBox = Boolean(output.isTTY);
@@ -637,9 +681,9 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
   let leave = () => {};
   let menuCache = null;
   const box = useBox ? createInputBox({
-    input, output, styler: s, held: () => asking !== null && asking.kind !== 'offer', status: () => [
+    input, output, styler: s, held: () => asking !== null, status: () => [
       // One row (look.mjs). The model and the folder are on the start screen and in /status; a task's time and tokens in its last row.
-      footLine({ busy, context: contextNote, queued: queued !== null, runMode, asking: asking === null ? false : asking.kind === 'offer' ? 'offer' : asking.resolve ? 'acp' : asking.irreversible ? 'once' : true, goal: openObjective(), agent: agentChoice === 'scarloop' ? null : agentLabelOf(agentChoice), offer: asking?.kind === 'offer' ? agentLabelOf(asking.name) : null }),
+      footLine({ busy, context: contextNote, queued: queued !== null, runMode, asking: asking === null ? false : asking.resolve ? 'acp' : asking.irreversible ? 'once' : true, goal: openObjective(), agent: agentChoice === 'scarloop' ? null : agentLabelOf(agentChoice) + (agentChoice === 'claude' ? ' · ' + (agentModelNow() ?? 'its own model') + ', /acp changes it' : '') }),
     ],
     // The / menu: every command with what it does; [x] is an optional value, N a required one.
     // The custom commands are in it too, read again at most every 5 s.
@@ -655,14 +699,6 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     onSubmit: (message) => {
       // Typed while a task runs: kept, and sent when the task ends (like Claude Code). One at a time.
       if (busy) { if (message.trim()) queued = message; refreshLive(); box.show(); return; }
-      // While the first-run offer is open, a whole line answers it: exactly y/yes or n/no (trimmed, any case). Any
-      // other line is "not now" (nothing saved, the offer closes) and runs as the task it is.
-      if (asking?.kind === 'offer') {
-        const { name } = asking;
-        const a = message.trim().toLowerCase();
-        asking = null;
-        if (a === 'y' || a === 'yes' || a === 'n' || a === 'no') { echo(message); answerOffer(name, a.startsWith('y')); box.show(); return; }
-      }
       if (message.trim()) echo(message);
       onLine(message);
     },
@@ -673,9 +709,8 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       if (key.name === 'paste-end') { pasteOpen = false; if (dropPaste) { dropPaste = false; return false; } }
       if (dropPaste) return true;
       // While a task runs the box takes text (the next message); Esc and Ctrl-C stop the task. Ask mode: a step waits
-      // for the person. y / Enter allow it, n / Esc refuse it; nothing else is typed meanwhile. The first-run offer
-      // intercepts no key: typing and pasting go into the box as usual.
-      if (asking && asking.kind !== 'offer') {
+      // for the person. y / Enter allow it, n / Esc refuse it; nothing else is typed meanwhile.
+      if (asking) {
         const yes = str === 'y' || str === 'Y' || key.name === 'return' || key.name === 'enter';
         const no = str === 'n' || str === 'N' || key.name === 'escape';
         const always = str === 'a' || str === 'A';
@@ -722,6 +757,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
   let busy = false;
   // The last finished run (for /details), the chosen model (null = the harness default), the live run's cancel.
   let last = null;
+  let lastOutside = null; // the facts of the last outside agent's run, for /details (null once a Scarloop task ran after it)
   let stepsRun = null; // /steps: the open plan; your next lines are its answers (yes/no, why, what if) until `done`
   let procedurePending = null; // /procedure draft: the next line typed confirms (or declines) with the code
   let model = null;
@@ -738,8 +774,8 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     write(s.dim('  ── all of ──') + '\n' + lastCut.head + '\n' + lastCut.rows.join('\n') + '\n' + s.dim('  ── end ──') + '\n');
   };
   const askKind = () => (asking.resolve ? 'acp' : asking.irreversible ? 'once' : 'step');
-  /** The waiting question as the pinned rows show it (look.mjs askPin), or null. The first-run offer is not one. */
-  const askCard = () => (asking && asking.kind !== 'offer' ? { kind: askKind(), title: asking.title ?? '', moved: asking.moved === true, at: asking.at ?? 0 } : null);
+  /** The waiting question as the pinned rows show it (look.mjs askPin), or null. */
+  const askCard = () => (asking ? { kind: askKind(), title: asking.title ?? '', moved: asking.moved === true, at: asking.at ?? 0 } : null);
   let pending = []; // the earlier lines of a multi-line message
   /** Continue on another session (a new branch, or one opened by /resume): its turns, goal and compaction. */
   const switchTo = (next) => {
@@ -753,6 +789,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     agentChoice = agentFrom(next);
     applyDefaultAgent(next); // Only an empty session with no saved choice; resets a pending write of the old one
     last = null;
+    lastOutside = null;
     lastMemory = null;
     contextNote = null;
   };
@@ -793,8 +830,10 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       // pinned plan, one row per running call (the working row when none runs), a waiting question and a queued
       // message (live-view.mjs), never more than the window has room for.
       let on = true;
+      let outside = null; // an outside agent's run: what it is doing, for how long, and how to stop it (outside-view.mjs)
+      const outsideRows = () => { const [doingNow, forNow, under] = outside(); return [workingRow(i, doingNow, forNow, { s, width: cols() }), s.dim('│   ' + cutDisplay(under, Math.max(8, cols() - 5)))]; };
       const frame = () => pinRows(run, { s, width: cols(), maxRows: Math.max(3, (Number(output.rows) || 24) - 6), tick: i, now: clock(),
-        frame: workingRow(i, doing, secs(), { s, width: cols() }), ask: askCard(), queued });
+        frame: outside ? outsideRows() : workingRow(i, doing, secs(), { s, width: cols() }), ask: askCard(), queued });
       const tickEvery = () => si(() => { i += 1; box.setLive(frame()); }, 100);
       let t = tickEvery();
       box.setLive(frame());
@@ -805,6 +844,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         stop: () => { if (!on) return; on = false; ci(t); box.setLive(null); },
         resume: () => { if (on) return; on = true; t = tickEvery(); box.setLive(frame()); },
         step: (e, ms) => put(stepLine(e, ms)),
+        outside: (words) => { outside = words; if (on) box.setLive(frame()); },
         set: (text) => { change('tool', text); if (on) box.setLive(frame()); },
         stage: (name, text) => { change(name, text); if (on) box.setLive(frame()); },
         finish,
@@ -988,6 +1028,69 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     return screens;
   };
 
+  /** The saved choice of the agent's own model (settings.acpModel: "opus", ...), or null for its own default. */
+  const agentModelNow = () => { try { return settings?.load?.().acpModel ?? null; } catch { return null; } };
+  /** The model your next tasks run on when /model chose none: what was just connected here, else the one the session opened with. */
+  let modelOpened = info.model ?? null;
+  /** The model a finished task ran on (the harness names it) and why that one, in plain words. */
+  const byModel = (b) => {
+    if (typeof b?.model !== 'string' || !b.model) return null;
+    const own = agentModelNow();
+    let saved = null;
+    try { saved = settings?.load?.().defaultModel ?? null; } catch { saved = null; }
+    return 'by ' + (/^acp:claude\b/.test(b.model) ? 'Claude Code · ' + (own ?? 'its own default') : b.model) + ', ' + (model !== null ? 'the model you chose with /model' : saved === b.model ? 'your saved model' : 'the default model');
+  };
+  const runsOnClaude = () => {
+    let saved = null;
+    try { saved = settings?.load?.().defaultModel ?? null; } catch { saved = null; }
+    return /acp:/.test(model ?? saved ?? modelOpened ?? '');
+  };
+  /** Which of the agent's own models: the one `wanted`, or chosen from its live list. Null: its own default. Undefined: cancelled. */
+  const chooseAgentModel = async (a, name, wanted) => {
+    if (wanted !== null) {
+      // As the CLI: a --model the agent does not offer changes nothing.
+      if (!a.models.includes(wanted)) { write('  ' + s.bold('✗') + ' ' + safe(a.label) + ' does not offer ' + safe(wanted) + ' (it offers: ' + safe(a.models.join(', ') || 'none') + ')' + s.dim('  (nothing changed)') + '\n'); return undefined; }
+      return wanted;
+    }
+    if (a.models.length) {
+      const saved = agentModelNow();
+      const using = runsOnClaude() || agentChoice === name;
+      const said = (id) => { const r = (a.rows ?? []).find((x) => x.id === id); return r ? [r.name && r.name.toLowerCase() !== id.toLowerCase() ? r.name : '', r.about].filter(Boolean).join(' · ') : ''; };
+      const items = [{ label: 'its own default' + (a.current ? ' (' + safe(a.current) + ')' : ''), id: null, detail: safe(said('default')), current: using && saved === null },
+        ...a.models.map((m) => ({ label: safe(m), id: m, detail: safe(said(m)), current: using && saved === m }))];
+      const pickd = await box.pick('choose ' + safe(a.label) + '\'s model (for your next tasks)', items, Math.max(0, items.findIndex((x) => x.current)));
+      if (!pickd) { write(s.dim('  cancelled: nothing changed') + '\n'); return undefined; }
+      return pickd.id;
+    }
+    return null;
+  };
+  /**
+   * /acp, /connect <agent> and /model (`from`: 'model'): check the agent, show the models its own sign-in offers right now
+   * (its live list, its own names), and keep the one chosen. No prompt is sent, so nothing is billed.
+   */
+  const connectAgent = async (name, wanted = null, from = 'connect') => {
+    tell(s.dim('  asking ' + safe(agentLabelOf(name)) + ' which models your sign-in has (no prompt is sent)…') + '\n');
+    const a = await connect.checkAgent(name);
+    const problem = connect.agentProblem(a);
+    if (problem) { write('  ' + s.bold('✗') + ' ' + safe(problem) + '\n'); return; }
+    const agentModel = await chooseAgentModel(a, name, wanted);
+    if (agentModel === undefined) return;
+    const before = agentModelNow();
+    const r = connect.saveAgent(name, agentModel, { asDefault: from !== 'model' });
+    markConnected(name);
+    if (r.ok) {
+      // The saved default is the run model now; a /model choice of this session would override it.
+      if (from === 'model') model = r.runModel; else { model = null; modelOpened = a.label + ' · ' + r.runModel; }
+      // A pinned effort level belongs to the model it was chosen for: the new one may not have it.
+      if (effort !== null && before !== agentModel) { effort = null; write(s.dim('  effort is back to auto: the levels belong to each model (/effort shows them)') + '\n'); }
+    }
+    // Review M1: connect never changes the person's own /agent choice; with an outside agent active the lines say so. The same
+    // agent doing the plain tasks runs on the model just chosen too.
+    const active = agentChoice !== 'scarloop' && agentChoice !== name ? agentLabelOf(agentChoice) : null;
+    const [head, ...rest] = connect.agentConnectedLines(a, agentModel, r.ok, active);
+    write('  ' + (r.ok ? '✓ ' : s.bold('✗') + ' ') + safe(head) + '\n' + rest.map((l) => s.dim('      ' + safe(l)) + '\n').join(''));
+  };
+
   /**
    * The choices for a command of CHOOSE_FROM_LIST typed with no value: { title, items: [{ label, detail, value }] }, or
    * null when the session has nothing to list (the command then says so itself, as before).
@@ -1009,8 +1112,9 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       try { r = acpAgents ? await acpAgents() : null; } catch { r = null; }
       const ready = (r?.status === 200 && Array.isArray(r.body?.agents) ? r.body.agents : []).filter((a) => a?.installed === true && typeof a.name === 'string' && Object.hasOwn(ACP_AGENTS, a.name));
       if (!ready.length) return null; // nothing to choose between: the list says what is not installed
-      return { title: 'who does your tasks?', items: [{ label: 'scarloop', value: 'scarloop', detail: 'Scarloop\'s own agent', current: agentChoice === 'scarloop' },
-        ...ready.map((a) => ({ label: a.name, value: a.name, detail: safe(typeof a.label === 'string' && a.label ? a.label : agentLabelOf(a.name)), current: agentChoice === a.name }))] };
+      const auto = router ? [{ label: 'auto', value: 'auto', detail: 'the router picks the agent and its model for each task, and says why', current: agentChoice === 'auto' }] : [];
+      return { title: 'who does your tasks?', items: [{ label: 'scarloop', value: 'scarloop', detail: 'Scarloop\'s own agent', current: agentChoice === 'scarloop' }, ...auto,
+        ...ready.map((a) => ({ label: a.name, value: a.name, detail: safe(typeof a.label === 'string' && a.label ? a.label : agentLabelOf(a.name)) + (isConnected(a.name) ? '' : ' · not connected: choosing it connects it'), current: agentChoice === a.name }))] };
     }
     if (name === '/forget') return { ...numbered(lessons?.load() ?? [], 'remove which lesson?', (l) => l.text), none: 'no lessons yet' };
     if (name === '/forget-rule' && rules) return { ...numbered(rules.kept(), 'remove which rule?', (k) => k.name), none: 'no kept rules yet' };
@@ -1022,6 +1126,21 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       return { title: 'stop remembering which command?', none: 'no remembered commands', items: open.map(({ g, n }) => ({ label: safe(Array.isArray(g.args) ? [g.command, ...g.args].join(' ') : g.command).replace(/\s+/g, ' ').slice(0, 60), value: String(n + 1) })) };
     }
     return null;
+  };
+
+  /**
+   * One outside agent's run in this session: how it shows itself (outside-view.mjs) and how it asks. On a terminal only: a
+   * pipe keeps acpRunOnce's own lines, and nobody can answer there, so the run is not `attended`.
+   */
+  const outsideRun = (agent, onEvent, { headed = false } = {}) => {
+    if (!box) return { plan: { print: write, askYesNo, badge: badgeOf }, end: () => null };
+    const label = agentLabelOf(agent);
+    const words = createWords({ s, wrap: wrapWords });
+    const v = createOutsideView({ label, folder: info.project, look, put, clock, headed, runMode: () => runMode, say: (l) => write(words(l, Math.max(16, cols() - 4)).map((r) => '  ' + r + '\n').join('')), live: (fn) => onEvent({ type: 'outside', words: fn }) });
+    return {
+      plan: { print: write, show: v.show, attended: true, badge: badgeOf, askYesNo: (question, e) => v.waiting(() => askYesNo(question, e?.kind ? outsideQuestion(label, e, info.project) : null)) },
+      end: () => v.end(),
+    };
   };
 
   const handle = async (line) => {
@@ -1110,6 +1229,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       if (!steps.on()) { write(s.dim('  steps is off: /settings steps on') + '\n'); return; }
       if (!words) { write(s.dim(stepsRun ? '  a plan is open: yes or no, why <line>, what if <fact>, card, done' : '  /steps <task> plans it with rules: for example /steps fix the failing test in this folder') + '\n'); return; }
       if (/^done$/i.test(words)) { stepsRun = null; write(s.dim('  plan closed') + '\n'); return; }
+      if (box && agentReadiness('claude', env, findCommand) === 'ready' && !await mayUse('claude')) return;
       write(s.dim('  asking your Claude to turn your words into facts (once); everything after that is the rules…') + '\n');
       let r;
       try { r = await steps.open(words, s); } catch (error) { write('  ' + s.bold('✗') + ' ' + safe(String(error?.message ?? error)).slice(0, 300) + '\n'); return; }
@@ -1123,6 +1243,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       procedurePending = null;
       if (!procedure) { write(s.dim('  /procedure is not available here') + '\n'); return; }
       const argText = (procCmd[1] ?? '').trim();
+      if (box && /^draft\s+\S/.test(argText) && !/--formalizer\s+antigravity/.test(argText) && agentReadiness('claude', env, findCommand) === 'ready' && !await mayUse('claude')) return;
       let r;
       try { r = await procedure.run(argText, s, (t) => write(t)); } catch (error) { write('  ' + s.bold('✗') + ' ' + safe(String(error?.message ?? error)).slice(0, 300) + '\n'); return; }
       if (r.lines?.length) write('\n' + r.lines.join('\n') + '\n');
@@ -1132,6 +1253,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     if (stepsRun) stepsRun = null; // any other /command leaves the plan
     if (procedurePending) procedurePending = null;
     if (task === '/details') {
+      if (lastOutside) { put(['', ...keyRows(lastOutside, look()), '']); return; }
       if (!last) { write(s.dim('  nothing yet: /details shows the full view of the last task') + '\n'); return; }
       write(renderRun(last.body, last.task, mode) + (box && last.timing ? s.dim('  ' + timingLine(last.timing)) + '\n' : '') + '\n');
       return;
@@ -1146,10 +1268,13 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         // On a terminal: choose with the arrow keys. Elsewhere: the list.
         if (box) {
           const chosen = await box.pick('choose a model (for the next tasks in this session)',
-            list.map((m) => ({ label: safe(m), current: m === now, ...(m === r.body.default ? { detail: '(default for coding)' } : {}) })),
+            list.map((m) => (connect && r.body.acp?.[m] ? { id: m, label: 'Claude Code', current: m === now, detail: r.body.acp[m].installed && !isConnected('claude') ? 'not connected: choosing it asks you first' : r.body.acp[m].installed ? 'your own sign-in: ' + (agentModelNow() ? 'model ' + safe(agentModelNow()) + ', ' : '') + 'choose it to pick its model' : 'its connector is not installed: /acp shows how to add it' }
+              : { id: m, label: safe(m), current: m === now, ...(m === r.body.default ? { detail: '(default for coding)' } : {}) })),
             Math.max(0, list.indexOf(now)));
           if (!chosen) { write(s.dim('  model unchanged: ' + safe(now)) + '\n'); return; }
-          model = list.find((m) => safe(m) === chosen.label) ?? model;
+          // Claude is not one model: its own list opens next, read from your sign-in.
+          if (connect && r.body.acp?.[chosen.id]) { if (await mayUse('claude', { mark: false })) await connectAgent('claude', null, 'model'); return; }
+          model = chosen.id ?? model;
           write('  model ' + s.bold(safe(model ?? now)) + s.dim('  (for the next tasks in this session)') + '\n');
           return;
         }
@@ -1157,6 +1282,10 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         return;
       }
       if (!list.includes(pick[1])) { write('  ' + s.bold('✗') + ' not a model the harness supports: ' + safe(pick[1]) + s.dim('  (/model lists them)') + '\n'); return; }
+      if (r.body.acp?.[pick[1]] && !isConnected('claude')) {
+        if (!box) { write('  ' + s.bold('✗') + ' Claude Code is not connected yet: scarloop connect claude' + s.dim('  (nothing changed)') + '\n'); return; }
+        if (!await mayUse('claude')) return;
+      }
       model = pick[1];
       write('  model ' + s.bold(safe(model)) + s.dim('  (for the next tasks in this session)') + '\n');
       return;
@@ -1206,6 +1335,58 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     // /connect <url>: any OpenAI-compatible server. Its models are asked for BEFORE anything is saved (connect.mjs).
     // Review M2: the rest of the line is parsed as the CLI's arguments ([url|agent] [--model <id>], parseConnect); anything
     // else is refused with the usage line and never becomes a task (the words are not repeated: they may hold a key).
+    // /acp [agent] [model]: the agents of the Agent Client Protocol on this computer, and the models of the one you choose.
+    const acpCmd = /^\/acp(?:\s+(.*))?$/s.exec(task);
+    if (acpCmd) {
+      const words = (acpCmd[1] ?? '').trim().split(/\s+/).filter(Boolean);
+      if (!connect) { write(s.dim('  /acp is not available here') + '\n'); return; }
+      if (!box) { write('  ' + s.bold('✗') + ' /acp needs a terminal (you choose there); in a script: scarloop connect <agent> --model <id>' + '\n'); return; }
+      if (words.length > 2 || (words.length && !connect.isAgent(words[0].toLowerCase()))) { write('  ' + s.bold('✗') + ' usage: /acp [agent] [model]' + s.dim('  (agents: ' + OFFER_ORDER.join(', ') + ')') + '\n'); return; }
+      let name = words[0]?.toLowerCase();
+      const ready = (n) => agentReadiness(n, env, findCommand);
+      if (name === undefined) {
+        const about = (n) => {
+          const r = ready(n);
+          if (r === 'absent') return 'not on this computer';
+          if (r === 'needs_adapter') return 'here, but its connector is missing: choose it to see how to add it';
+          return (isConnected(n) ? 'connected' : 'not connected') + ' · ' + (connect.canBeModel(n) ? (isConnected(n) && agentModelNow() ? 'model: ' + safe(agentModelNow()) + ', choose it to switch' : 'choose it to pick its model') : 'whole tasks only; it cannot be Scarloop\'s model yet');
+        };
+        const items = OFFER_ORDER.map((n) => ({ label: agentLabelOf(n), id: n, detail: about(n), current: connect.canBeModel(n) && ready(n) === 'ready' && runsOnClaude() }));
+        const chosen = await box.pick('connect which agent to Scarloop?', items, Math.max(0, items.findIndex((x) => x.current)));
+        if (!chosen) { write(s.dim('  cancelled: nothing changed') + '\n'); return; }
+        name = chosen.id;
+      }
+      const label = agentLabelOf(name);
+      const state = ready(name);
+      if (state !== 'ready') {
+        const pkg = Object.hasOwn(ADAPTER_PACKAGE, name) ? ADAPTER_PACKAGE[name] : null;
+        write('  ' + s.bold('✗') + ' ' + (state === 'needs_adapter' && pkg ? label + ' is here, but its connector is not. Add it once, then /acp ' + name + ':\n      npm install -g ' + pkg : label + ' is not on this computer. Install it and sign in to it, then /acp ' + name) + '\n' + s.dim('      nothing changed') + '\n');
+        return;
+      }
+      if (!connect.canBeModel(name)) {
+        write('  ' + label + ' cannot be the model for Scarloop\'s own tasks yet: only Claude Code has passed that check.\n');
+        const whole = await box.pick('let ' + safe(label) + ' take your whole tasks instead?', [
+          { label: 'yes', id: true, detail: 'every task you type goes to ' + safe(label) + ', until /agent scarloop' },
+          { label: 'not now', id: false, detail: 'nothing changes' },
+        ]);
+        if (whole?.id !== true) { write(s.dim('  nothing changed') + '\n'); return; }
+        await handle('/agent ' + name);
+        return;
+      }
+      // Two ways to use Claude, said plainly. A model on the line, as before, is Scarloop's own model.
+      if (words[1] === undefined) {
+        const how = [
+          { id: 'model', label: 'as Scarloop\'s model', detail: 'Scarloop does the work with its own tools; Claude\'s own tools are off', current: agentChoice === 'scarloop' && runsOnClaude() },
+          { id: 'whole', label: 'the full ' + safe(label), detail: 'it does your whole tasks itself, with its own tools', current: agentChoice === name },
+        ];
+        const way = await box.pick('how should ' + safe(label) + ' work here?', how, Math.max(0, how.findIndex((x) => x.current)));
+        if (!way) { write(s.dim('  cancelled: nothing changed') + '\n'); return; }
+        if (way.id === 'whole') { await handle('/agent ' + name); return; }
+        if (agentChoice !== 'scarloop') await handle('/agent scarloop');
+      }
+      await connectAgent(name, words[1] ?? null);
+      return;
+    }
     const connectCmd = /^\/connect(?:\s+(.*))?$/s.exec(task);
     if (connectCmd) {
       const connectWords = (connectCmd[1] ?? '').trim().split(/\s+/).filter(Boolean);
@@ -1228,30 +1409,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
           if (url === null || url === '') { write(s.dim('  cancelled: nothing changed') + '\n'); return; }
         }
       }
-      if (connect.isAgent(url)) {
-        write(s.dim('  checking ' + safe(url) + ': starting it once to read its models (no prompt is sent)…') + '\n');
-        const a = await connect.checkAgent(url);
-        const problem = connect.agentProblem(a);
-        if (problem) { write('  ' + s.bold('✗') + ' ' + safe(problem) + '\n'); return; }
-        let agentModel = null;
-        if (wanted !== null) {
-          // As the CLI: a --model the agent does not offer changes nothing.
-          if (!a.models.includes(wanted)) { write('  ' + s.bold('✗') + ' ' + safe(a.label) + ' does not offer ' + safe(wanted) + ' (it offers: ' + safe(a.models.join(', ') || 'none') + ')' + s.dim('  (nothing changed)') + '\n'); return; }
-          agentModel = wanted;
-        } else if (a.models.length) {
-          const items = [{ label: 'its own default' + (a.current ? ' (' + safe(a.current) + ')' : ''), id: null }, ...a.models.map((m) => ({ label: safe(m), id: m }))];
-          const pickd = await box.pick('choose ' + safe(a.label) + '\'s model (for your next tasks)', items, 0);
-          if (!pickd) { write(s.dim('  cancelled: nothing changed') + '\n'); return; }
-          agentModel = pickd.id;
-        }
-        const r = connect.saveAgent(url, agentModel);
-        // The saved default is the run model now; a /model choice of this session would override it.
-        if (r.ok) model = null;
-        // Review M1: connect never changes the person's own /agent choice; with an outside agent active the lines say so.
-        const [head, ...rest] = connect.agentConnectedLines(a, agentModel, r.ok, agentChoice !== 'scarloop' ? agentLabelOf(agentChoice) : null);
-        write('  ' + (r.ok ? '✓ ' : s.bold('✗') + ' ') + safe(head) + '\n' + rest.map((l) => s.dim('      ' + safe(l)) + '\n').join(''));
-        return;
-      }
+      if (connect.isAgent(url)) { await connectAgent(url, wanted); return; }
       const u = connect.checkUrl(url);
       if (u.error) { write('  ' + s.bold('✗') + ' ' + safe(u.error) + s.dim('  (nothing changed)') + '\n'); return; }
       const typed = await box.ask('the server\'s API key (hidden; press enter if it has none)', { hidden: true });
@@ -1275,6 +1433,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       try { r = await connect.save({ key, baseUrl: d.baseUrl, models: d.models, chosen }); } catch (error) { write('  ' + s.bold('✗') + ' ' + safe(String(error?.message ?? error)).slice(0, 200) + s.dim('  (nothing changed)') + '\n'); return; }
       // A model chosen with /model belongs to the provider it came from (as after /login).
       model = null;
+      modelOpened = r.model ?? null;
       const [head, ...rest] = connectedLines(r);
       write('  ' + (r.keyConfirmed && r.settingsConfirmed ? '✓ ' : s.bold('✗') + ' ') + safe(head) + '\n' + [...rest, ...(note ? [note] : [])].map((l) => s.dim('      ' + safe(l)) + '\n').join(''));
       return;
@@ -1374,7 +1533,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     }
     const eff = /^\/effort(?: (\S+))?$/.exec(task);
     if (eff) {
-      const onAcp = /acp:/.test(model ?? info.model ?? '');
+      const onAcp = runsOnClaude();
       if (eff[1] === 'status') {
         const seen = last?.body?.acp?.effort;
         write('  effort ' + s.bold(effort ?? 'auto') + s.dim(effort ? '  (pinned for the next tasks)' : '  (the model\'s own)') + (seen?.current ? s.dim('  · the last run reported ' + safe(seen.current) + ' in force') : '') + '\n');
@@ -1412,7 +1571,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       let saved = {};
       try { saved = settings?.load?.() ?? {}; } catch { saved = {}; }
       const iw = env?.SCARLOOP_INSTRUCTIONS_WALK;
-      const rows = [['agent', agentChoice === 'scarloop' ? 'scarloop (Scarloop\'s own)' : agentTag(agentChoice) + ' (outside agent)'], ['model', model ?? saved.defaultModel ?? info.model ?? 'the default'], ['effort', effort ?? (last?.body?.acp?.effort?.current ? last.body.acp.effort.current + ' (the model\'s own)' : 'auto (the model\'s own)')], ['mode', RUN_MODE_LABEL[runMode]], ['front door', saved.frontDoor === 'off' ? 'off' : 'on'],
+      const rows = [['agent', agentChoice === 'scarloop' ? 'scarloop (Scarloop\'s own)' : agentChoice === 'auto' ? 'auto (the router picks one for each task)' : agentTag(agentChoice) + ' (outside agent)'], ['model', (runsOnClaude() ? 'Claude Code · ' + (saved.acpModel ?? 'its own default') + ' · ' : '') + (model ?? saved.defaultModel ?? info.model ?? 'the default')], ['effort', effort ?? (last?.body?.acp?.effort?.current ? last.body.acp.effort.current + ' (the model\'s own)' : 'auto (the model\'s own)')], ['mode', RUN_MODE_LABEL[runMode]], ['front door', saved.frontDoor === 'off' ? 'off' : 'on'],
         ['rules line', saved.rulesLine === 'off' ? 'off' : 'on'], ['memory pick', saved.memoryPick === 'off' ? 'off' : 'on'],
         // m9: the instructions walk in force (SCARLOOP_INSTRUCTIONS_WALK outranks the saved value) and what the last
         // task used.
@@ -1600,7 +1759,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       return;
     }
     // /agent [name] ----
-    const agentCmd = /^\/agent(?:\s+(\S+))?\s*$/.exec(task);
+    const agentCmd = /^\/agent(?:\s+(\S+))?(?:\s+(\S+))?\s*$/.exec(task);
     if (agentCmd) {
       const want = agentCmd[1]?.toLowerCase();
       // A switch also becomes the default for new sessions (scarloop included) and marks the agent as offered.
@@ -1610,7 +1769,17 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         saveAgentSettings({ defaultAgent: name, agentOffersSeen: name === 'scarloop' || seen.includes(name) ? seen : [...seen, name] });
       };
       if (want === 'scarloop') { chooseAgent('scarloop'); write('  tasks now go to ' + s.bold('Scarloop') + s.dim('  (its own agent: a rule decides every step)') + '\n'); keepDefault('scarloop'); return; }
-      // auto: the router's one-task path is not built in this slice, so it cannot be chosen yet.
+      if (agentCmd[2] !== undefined && want !== 'claude') { write('  ' + s.bold('✗') + ' usage: /agent [name], or /agent claude [model]' + s.dim('  (nothing changed)') + '\n'); return; }
+      // auto: the router picks the agent and its model for each task (`scarloop agents run`), only among connected ones.
+      if (want === 'auto' && router) {
+        const can = () => usable().filter((n) => DEFAULT_AGENT_LIST.families.includes(n));
+        if (!can().length && box && agentReadiness('claude', env, findCommand) === 'ready') await mayUse('claude');
+        if (!can().length) { write('  ' + s.bold('✗') + ' the router can pick Claude Code or Antigravity, and neither is connected: /acp connects one' + s.dim('  (nothing changed)') + '\n'); return; }
+        chooseAgent('auto');
+        tell('  for each task the router now picks the agent and its model, and says why. It can pick: ' + s.bold(can().map((n) => safe(agentLabelOf(n))).join(', ')) + '\n'
+          + s.dim('      a small change goes to a quick model, a big or risky one to the strongest · for this session · /agent scarloop switches back') + '\n');
+        return;
+      }
       if (want === 'auto') { write(s.dim('  auto (the router picks an agent for each task) is not available yet: nothing changed') + '\n'); return; }
       let r;
       try { r = acpAgents ? await acpAgents() : { status: 0 }; } catch { r = { status: 0 }; }
@@ -1625,7 +1794,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
           rows.push(a.installed === true ? '  ' + cur(a.name) + badgeOf(a.name) + ' ' + s.bold(safe(a.name)) + '  ' + safe(labelOf(a))
             : s.dim('    ' + safe(a.name) + '  ' + safe(labelOf(a)) + '  not installed'));
         }
-        rows.push(s.dim('    auto  the router picks one for each task  soon'));
+        rows.push(router ? '  ' + cur('auto') + s.bold('auto') + '  ' + s.dim('the router picks the agent and its model for each task, and says why') : s.dim('    auto  the router picks one for each task  soon'));
         write('\n' + rows.join('\n') + '\n' + s.dim('  /agent <name> switches') + '\n\n');
       };
       if (want === undefined) { listing(); return; }
@@ -1636,8 +1805,52 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         return;
       }
       chooseAgent(hit.name);
-      write('  tasks now go to ' + s.bold(safe(labelOf(hit))) + '; each task starts a fresh session with it: earlier messages of this terminal session are not sent' + '\n');
+      markConnected(hit.name);
+      if (hit.name === 'claude') tell(s.dim('      this is the full Claude Code, with its own tools; to use Claude as Scarloop\'s model instead: /acp') + '\n');
+      tell('  tasks now go to ' + s.bold(safe(labelOf(hit))) + '; each task starts a fresh session with it: earlier messages of this terminal session are not sent' + '\n');
       keepDefault(hit.name);
+      // Its own model, from the live list of the person's sign-in (kept as the one choice both ways of using Claude read).
+      if (hit.name === 'claude' && connect && (box || agentCmd[2] !== undefined)) {
+        tell(s.dim('  asking Claude Code which models your sign-in has (no prompt is sent)…') + '\n');
+        const a = await connect.checkAgent('claude');
+        const problem = connect.agentProblem(a);
+        if (problem) { write('  ' + s.bold('!') + ' its models could not be read: ' + safe(a.error ?? problem).slice(0, 200) + '\n'); return; }
+        const chosen = await chooseAgentModel(a, 'claude', agentCmd[2] ?? null);
+        if (chosen === undefined) return;
+        const r2 = connect.saveAgent('claude', chosen, { asDefault: false });
+        tell('  ' + (r2.ok ? '✓ ' : s.bold('✗') + ' ') + 'your tasks run on Claude Code · ' + s.bold(safe(chosen ?? 'its own default' + (a.current ? ' (' + a.current + ')' : ''))) + (r2.ok ? '' : s.dim('  (could not be saved)')) + '\n');
+      }
+      return;
+    }
+    // /team <goal>: `scarloop team` here. Claude splits the goal into pieces; you see who gets each and why, give the
+    // checks and say yes; then the pieces run on the agents you connected.
+    const teamCmd = /^\/team(?:\s+([\s\S]*))?$/.exec(task);
+    if (teamCmd) {
+      const words = (teamCmd[1] ?? '').trim();
+      if (!team) { write(s.dim('  /team is not available here') + '\n'); return; }
+      if (!box) { write('  ' + s.bold('✗') + ' /team needs a terminal (it asks before it runs); in a script: scarloop team --dry "<goal>"' + '\n'); return; }
+      const flags = /^((?:--(?:dry|serial)\s+)*)([\s\S]*)$/.exec(words + ' ');
+      const goalWords = flags[2].trim();
+      if (!goalWords || goalWords.startsWith('--')) { write(s.dim('  /team <goal>: Claude splits it into pieces, you see who gets each one and why, then say yes  ·  /team --dry <goal> only plans') + '\n'); return; }
+      if (!info.project) { write(s.dim('  a team works in a project folder: start scarloop in one') + '\n'); return; }
+      if (agentReadiness('claude', env, findCommand) !== 'ready') { write('  ' + s.bold('✗') + ' a team is planned by your own Claude, and Claude Code is not ready on this computer: /acp claude shows what is missing' + '\n'); return; }
+      if (!await mayUse('claude')) return;
+      const stops = new Set();
+      write(s.dim('  asking your Claude to split it into pieces…') + '\n');
+      let r;
+      try {
+        r = await team({
+          args: [...flags[1].trim().split(/\s+/).filter(Boolean), '--folder', info.project, goalWords], families: usable(), print: write, askYesNo,
+          askTyped: async (question) => {
+            if (!/^type yes/.test(question)) return (await box.ask(safe(question).replace(/:\s*$/, ''))) ?? '';
+            const go = await box.pick('run the pieces now?', [{ label: 'not now', id: '', detail: 'nothing runs' }, { label: 'yes, run them', id: 'yes', detail: 'on the agents named above; esc stops them' }]);
+            return go?.id ?? '';
+          },
+          onInterrupt: (fn) => { stops.add(fn); interruptHook = () => { for (const f of [...stops]) f(); }; return () => { stops.delete(fn); if (!stops.size) interruptHook = null; }; },
+        });
+      } catch (error) { r = { code: 1, stdout: '', stderr: String(error?.message ?? error).slice(0, 300) + '\n' }; } finally { interruptHook = null; }
+      if (r.stdout) write(r.stdout.split('\n').map((l) => (l ? '  ' + safe(l) : l)).join('\n'));
+      if (r.stderr) write('  ' + s.bold('✗') + ' ' + safe(r.stderr.replace(/^scarloop: /, '').trim()) + '\n');
       return;
     }
     if (task === '/agents') {
@@ -1853,22 +2066,51 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     if (agentPending) chooseAgent(agentChoice);
     // An outside agent chosen with /agent does the plain tasks (/remember and /autonomous stay Scarloop's own). Each
     // task is ONE fresh acpRunOnce session: no earlier messages, no goal, no record, and never Scarloop's /model choice
-    // (that is a Scarloop model id; the outside agent uses its own).
+    // (that is a Scarloop model id; the outside agent uses its own: Claude the one of its models chosen with /acp).
     if (agentChoice !== 'scarloop' && acpRun && task !== '/notes') {
+      const auto = agentChoice === 'auto';
       const agent = agentChoice;
       const mode = agentModeOf(runMode);
+      if (auto && !info.project) { write(s.dim('  an outside agent works in a project folder: start scarloop in one (or /agent scarloop)') + '\n'); return; }
       if (mode === null) { write(s.dim('  plan mode is Scarloop\'s own; switch with shift+tab (or /agent scarloop)') + '\n'); return; }
+      if (auto) {
+        const families = usable();
+        await runLive(task, async (onEvent) => {
+          let ran = null;
+          let out;
+          try {
+            out = await router({
+              task, mode, folder: info.project, families, askYesNo, onInterrupt,
+              // Who got it and why, before it starts (and again when another one takes over).
+              onPick: (x) => write('  ' + s.bold(safe(agentLabelOf(x.family)) + ' · ' + safe(x.model)) + s.dim('  ' + safe(pickWhy(x))) + '\n'),
+              acpRun: async (plan) => {
+                const o = outsideRun(plan.agent, onEvent, { headed: true });
+                ran = { agent: plan.agent, r: await acpRun({ ...plan, ...o.plan, onInterrupt, onEvent: (e) => {
+                  plan.onEvent?.(e);
+                  if (e?.type === 'run') onEvent(e);
+                } }) };
+                ran.said = o.end();
+                return ran.r;
+              },
+            });
+          } catch (error) { out = { stderr: String(error?.message ?? error) }; } finally { interruptHook = null; }
+          if (ran) return { ...ran.r, acp: true, acpAgent: ran.agent, acpMode: mode, acpSaid: ran.said };
+          const why = (out?.stderr || out?.result?.lines?.filter((l) => /^stopped/.test(l)).at(-1) || 'the router picked no agent').replace(/^scarloop: /, '').trim();
+          return { status: -1, body: { error: why }, code: null, acp: true, acpAgent: 'auto', acpMode: mode };
+        });
+        return;
+      }
       if (!info.project) { write(s.dim('  an outside agent works in a project folder: start scarloop in one (or /agent scarloop)') + '\n'); return; }
       await runLive(task, async (onEvent) => {
         let r;
+        const o = outsideRun(agent, onEvent);
         try {
           r = await acpRun({
-            agent, folder: info.project, mode, prompt: task, print: write, askYesNo, onInterrupt, badge: badgeOf,
-            // Only the cancel token goes to runLive (so stop() works) and a stage line for the live row; acpRunOnce prints the
+            agent, folder: info.project, mode, prompt: task, ...(agent === 'claude' && agentModelNow() ? { model: agentModelNow() } : {}), ...o.plan, onInterrupt,
+            // Only the cancel token goes to runLive (so stop() works); the run shows itself through o.plan.show, else acpRunOnce prints the
             // agent's text and steps itself and answers its asks through askYesNo, so runLive must not see those events.
             onEvent: (e) => {
               if (e?.type === 'run') onEvent(e);
-              else if (e?.type === 'started') onEvent({ type: 'stage', name: 'model', agent: agentLabelOf(agent) });
             },
           });
         } catch (error) {
@@ -1876,7 +2118,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         } finally {
           interruptHook = null; // acpRunOnce removes it itself; this keeps a later Esc from reaching a finished run
         }
-        return { ...r, acp: true, acpAgent: agent, acpMode: mode };
+        return { ...r, acp: true, acpAgent: agent, acpMode: mode, acpWhy: 'the agent you chose with /agent', acpSaid: o.end() };
       });
       return;
     }
@@ -1920,13 +2162,13 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       // The front door's UNKNOWN, secret and pause lines, dim, in order with the steps.
       if (e?.type === 'front') { if (typeof e.line === 'string' && e.line) write(s.dim('  ' + safe(e.line)) + '\n'); return; }
       // The harness says which stage the run is in. Unknown stage names are ignored (an older client keeps its label).
+      if (e?.type === 'outside') { view.outside?.(e.words); return; }
       if (e?.type === 'stage') {
         const label = stageLabel(e);
         if (label) { named.named = true; view.stage(e.name, label); }
         return;
       }
       if (e?.type === 'ask') {
-        closeOffer(); // A gate ask closes an open offer as "not now" first
         setTitle('asks');
         ring('ask');
         // Ask mode: show the step (and its +/- lines) and wait for y or n.
@@ -1993,7 +2235,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       runClock.at = null;
       // A call that started and never reported a result is said, never dropped (and never shown as done).
       // A question nobody answered before the task ended can no longer be answered.
-      if (asking && asking.kind !== 'offer') { const q = asking; asking = null; put(noteRows(LOST, 'not answered: the task ended first' + (q.moved ? '  (' + (q.title ?? '') + ')' : ''), look())); q.resolve?.(false); }
+      if (asking) { const q = asking; asking = null; put(noteRows(LOST, 'not answered: the task ended first' + (q.moved ? '  (' + (q.title ?? '') + ')' : ''), look())); q.resolve?.(false); }
       for (const c of run.end()) { if (box) put(lostRows(c, look())); else write(lostLine(c, s) + '\n'); }
       flushPlan();
     }
@@ -2008,13 +2250,16 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     if (r?.acp === true) {
       const b = r.body && typeof r.body === 'object' ? r.body : {};
       if (r.status === 0) finish('\n  ' + s.bold('✗') + ' Scarloop is not running on this computer. Start it with: scarloop start\n\n');
+      else if (r.status !== 200 && r.interrupted && box) { put([s.dim(RAIL), ...endRows('✗', 'stopped', 'files it changed can be put back: scarloop undo --list', look())]); hung = false; }
       else if (r.status !== 200 && r.interrupted) finish('\n  ' + s.bold('✗') + ' cancelled (' + safe(r.acpAgent) + '): the run was stopped' + s.dim('  · files it already changed can be put back with scarloop undo --list') + '\n\n');
       else if (r.status !== 200) {
         // The terminal found the agent, the harness (its own PATH) did not: name the adapter and the way back.
         const pkg = r.code === 'NOT_INSTALLED' && Object.hasOwn(ADAPTER_PACKAGE, r.acpAgent) ? ADAPTER_PACKAGE[r.acpAgent] : null;
         const hint = r.code === 'NOT_INSTALLED' ? s.dim('  the harness could not find ' + safe(agentLabelOf(r.acpAgent)) + ' on its PATH'
           + (pkg ? ': install its ACP adapter (npm install -g ' + pkg + ') and restart scarloop' : '') + ', or /agent scarloop') + '\n' : '';
-        finish('\n  ' + s.bold('✗') + ' refused (' + r.status + '): ' + safe(b.error ?? '').slice(0, 300) + (r.code ? s.dim('  (' + safe(r.code).slice(0, 40) + ')') : '') + '\n' + hint + '\n');
+        // It had started: this is how the run ended, not a refusal to start it.
+        const ended = ['ACP_SILENT', 'TIMEOUT', 'AGENT_EXITED', 'LINE_TOO_LONG'].includes(r.code);
+        finish('\n  ' + s.bold('✗') + (ended ? ' ' + safe(agentLabelOf(r.acpAgent)) + ' ended before it was done: ' : ' refused (' + r.status + '): ') + safe(b.error ?? '').slice(0, 300) + (r.code ? s.dim('  (' + safe(r.code).slice(0, 40) + ')') : '') + '\n' + hint + '\n');
       }
       else {
         const p = b.permissions;
@@ -2022,6 +2267,30 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         const head = r.interrupted ? 'cancelled' : b.stopReason === 'end_turn' ? 'finished' : 'ended: ' + safe(b.stopReason ?? 'unknown').slice(0, 40);
         const run = typeof b.restorePoint?.run === 'string' && b.restorePoint.run ? b.restorePoint.run : null;
         const files = Array.isArray(b.restorePoint?.files) ? b.restorePoint.files.length : 0;
+        // On a terminal: what came of it, how long, and nothing technical. Every other fact is behind /details.
+        if (box) {
+          const said = r.acpSaid ?? { said: true, refused: null, refusals: [] };
+          const count = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+          put([s.dim(RAIL),
+            ...(said.refused && !said.said ? noteRows(RAIL, 'it was refused a step: ' + said.refused.because + (said.refused.press ? '; ' + said.refused.press : ''), look()) : []),
+            ...endRows(ok ? '✓' : '✗', ok ? (said.said ? 'done' : 'finished, without saying anything') : head, [files ? count(files, 'file') + ' changed' : null, fmtSecs(timing.totalMs), '/details'].filter(Boolean).join(' · '), look()),
+            ...(run && files ? wrapWords('to put ' + (files === 1 ? 'it' : 'them') + ' back: scarloop undo ' + safe(run), Math.max(16, cols() - 3)).map((x) => '  ' + s.dim(x)) : [])]);
+          hung = false;
+          lastOutside = [
+            ['agent', agentLabelOf(b.agent ?? r.acpAgent) + (b.model ? ' · ' + b.model : '') + (r.acpWhy ? ', ' + r.acpWhy : '')],
+            ['task', task.replace(/\s+/g, ' ').slice(0, 300)],
+            ['ended', head + ', ' + timingLine(timing)],
+            ['mode', (RUN_MODE_LABEL[runMode] ?? r.acpMode).replace(/^\S+ /, '')],
+            ['asked', p ? (Number(p.allowed) || 0) + ' allowed, ' + (Number(p.refused) || 0) + ' refused' : 'no questions'],
+            ...(said.refusals ?? []).slice(0, 20).map((x) => ['refused', x.what + ' (' + x.because + ')']),
+            ...(files ? b.restorePoint.files.slice(0, 40).map((f) => ['changed', String(f)]) : [['changed', 'no file that Scarloop saw']]),
+            ...(run ? [['undo', 'scarloop undo ' + run]] : []),
+            ...(Array.isArray(b.unasked) && b.unasked.length ? [['not asked', count(b.unasked.length, 'step') + ' it did without asking Scarloop']] : []),
+            ...(typeof b.instructions === 'string' ? [['notes', b.instructions]] : []),
+          ].map(([k, v]) => [k, safe(v)]);
+          history.push(task);
+          return;
+        }
         finish('\n  ' + (ok ? '✓ ' : s.bold('✗') + ' ') + head + ' (' + safe(b.agent ?? r.acpAgent) + ', mode ' + safe(r.acpMode)
           + (typeof b.model === 'string' && b.model ? ', model ' + safe(b.model) : '') + '; '
           + (p ? (Number(p.allowed) || 0) + ' allowed, ' + (Number(p.refused) || 0) + ' refused' : 'no questions') + ')'
@@ -2041,6 +2310,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
       // The loop's outcome. Only PASSED (every gate VERIFIED, exit 0 confirmed by its read-back) says done.
       const a = r.body.autonomous;
       last = { body: r.body, task, timing };
+      lastOutside = null;
       finish('\n  ' + (a.state === 'PASSED' ? '✓ ' : s.bold('✗') + ' ') + safe(summaryLine(a)) + '\n'
         + ((a.checks ?? []).filter((c) => !c.pass).length ? s.dim('  still failing: ' + a.checks.filter((c) => !c.pass).map((c) => safe(c.command)).join(', ')) + '\n' : '') + '\n');
       // The harness saved each turn and, on PASSED, marked the goal done; the session's view is read again.
@@ -2051,6 +2321,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
     }
     else {
       last = { body: r.body, task, timing };
+      lastOutside = null;
       // The topics of this message, for /memory why and why-not (front.memory, or body.memory with no door).
       const mv = r.body?.front ? r.body.front.memory : r.body?.memory;
       if (mv && typeof mv === 'object') lastMemory = { topics: Array.isArray(mv.topics) ? mv.topics.filter((w) => typeof w === 'string') : [], kind: typeof mv.kind === 'string' ? mv.kind : null };
@@ -2060,7 +2331,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
         if (!answerShown && stepsShown === 0) for (const c of r.body?.toolCalls ?? []) put(stepRows(c, null, look()));
         if (acpEffort?.current) write(s.dim('  effort ' + safe(acpEffort.current) + (acpEffort.asked ? '' : ' (the model\'s own)')) + '\n');
         put(finishRows(r.body, { s, width: cols(), answerShown, answerRows: (t) => t.split('\n').flatMap((l) => wrapWords(answerLine(l, s), Math.max(16, cols() - 4))), changed: run.changed,
-          quiet: rulesLineSetting() !== 'off', totalMs: timing.totalMs, tokens: used, estimated: Boolean(r.body?.usage?.estimated) }));
+          quiet: rulesLineSetting() !== 'off', by: byModel(r.body), totalMs: timing.totalMs, tokens: used, estimated: Boolean(r.body?.usage?.estimated) }));
         hung = false;
       }
       else write(renderCompact(r.body, mode, { stepsShown: stepsShown > 0, answerShown, rulesLine: rulesLineSetting() !== 'off', summary: runSummary(r.body, run.changed), width: output.isTTY ? Number(output.columns) || 80 : Infinity })
@@ -2144,7 +2415,7 @@ export async function startRepl({ input, output: terminal, mode, info, runTask, 
   // A terminal only, like the offer below: a pipe must not use up the one time.
   try { const notice = box && sandboxNotice?.(); if (notice) write('  ' + s.bold('!') + ' ' + notice + '\n'); } catch { /* a notice never breaks the session */ }
   // The first-run offer, once, right after the box is up (its guards run before any detection).
-  try { maybeOffer(); } catch { /* the offer never breaks the session */ }
+  maybeOffer().catch(() => { /* the offer never breaks the session */ });
   // P1 `scarloop attach`: the session's task that is still running is shown first, live, as if it had been typed here.
   if (reattach) {
     busy = true;
