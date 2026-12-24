@@ -73,7 +73,8 @@ function frame(kind, pre, waits, ok, take = drive) {
   return last;
 }
 const save = (title, view) => { if (process.env.SCARLOOP_TUI_FRAMES) appendFileSync(process.env.SCARLOOP_TUI_FRAMES, '=== ' + title + ' ===\n' + view.join('\n') + '\n\n'); };
-const boxTop = (v) => v.findLastIndex((l, i) => /^─+$/.test(l) && /^─+$/.test(v[i + 2] ?? ''));
+/** The row of the input: what is pinned ends just above it. */
+const boxTop = (v) => v.findLastIndex((l) => l === '○' || l.startsWith('○ '));
 
 test('TUI-PTY-0: only a missing python3 or a refused pseudo-terminal is a skip; a program that ended early is a failure', (t) => {
   assert.equal(cannotCapture({ error: { code: 'ENOENT', message: 'spawnSync python3 ENOENT' }, status: null }), 'python3 is not installed');
@@ -101,9 +102,9 @@ test('TUI-PTY-0: only a missing python3 or a refused pseudo-terminal is a skip; 
 test('TUI-PTY-0b: a capture of the session is judged only when it ends on a whole frame; it is never cut back to an older frame', (t) => {
   // Review round 3 (2026-12-20). What a frame of the session looks like on the wire: erase from the top of the input
   // box, the rows, then the cursor put back in the input line.
-  const FRAME = (mark) => '\u001b[6A\r\u001b[0J  plan  ' + mark + '\r\n────\r\n› \r\n────\r\n  model · folder · running 7s\r\n  esc to stop\u001b[3A\r\u001b[2C';
+  const FRAME = (mark) => '\u001b[6A\r\u001b[0J│ plan  ' + mark + '\r\n\r\n○ \r\n  esc stops it\u001b[1A\r\u001b[2C';
   const two = 'printed above\r\n' + FRAME('one') + FRAME('two');
-  const broken = two + FRAME('three').slice(0, FRAME('three').indexOf('› ')); // the newest frame stops half way
+  const broken = two + FRAME('three').slice(0, FRAME('three').indexOf('○ ')); // the newest frame stops half way
   const leaked = two + 'TypeError: boom\r\n    at render (repl.mjs:1:1)\r\n';  // text printed after a whole frame
   assert.equal(endsWhole(two), true);
   assert.equal(endsWhole(two + '\u001b]0;Scarloop · working\u0007'), true, 'a window title after the frame is not text on the screen');
@@ -153,59 +154,59 @@ test('TUI-PTY-0b: a capture of the session is judged only when it ends on a whol
     if (endsWhole(c.raw) && /plan {2}late/.test(c.raw)) whole = c; else tails.push(c.raw.slice(-60));
   }
   assert.ok(whole, 'a frame being written when the wait is up is read to its end. The captures ended: ' + JSON.stringify(tails));
-  assert.match(whole.view.at(-1), /esc to stop/);
+  assert.match(whole.view.at(-1), /esc stops it/);
   // The real driver, 2: a program that prints an error after its frames. The capture keeps the error and frame() fails.
   const leaks = 'process.stdout.write(' + JSON.stringify(leaked) + '); setInterval(() => {}, 1000);';
   assert.throws(() => frame('repl', [], [0.8, 1], any, (k, steps) => drive(k, steps, [process.execPath, '-e', leaks])), /TypeError: boom/);
 });
 
-test('TUI-PTY-1: the session in a real terminal: the plan pinned and updating, finished calls with what the harness found, the status rows, the end of the run', (t) => {
-  const first = frame('repl', [['wait', 4], ['send', TASK]], [3, 4.5, 6, 8], (x) => x.some((l) => /^ {2}plan {2}0\/3 done/.test(l)));
+test('TUI-PTY-1: the session in a real terminal: the plan pinned and updating, finished calls with what the harness found, the row under the input, the end of the run', (t) => {
+  const first = frame('repl', [['wait', 4], ['send', TASK]], [3, 4.5, 6, 8], (x) => x.some((l) => /^│ plan 0\/3 /.test(l)));
   if (first.skip) { t.skip('cannot capture here: ' + first.skip); return; }
   // About 3 s in: the model's first plan is pinned above the input; the working row names the true stage.
   let v = first.view;
   save('session, early in the run', v);
   let top = boxTop(v);
-  assert.match(v[top - 5], /^ {2}plan {2}0\/3 done · the AI's own list$/, v.join('\n'));
-  assert.deepEqual(v.slice(top - 4, top - 1), ['    ▸ write the greeting module', '    ○ write its test', '    ○ read the old notes']);
-  assert.match(v[top - 1], /^ {2}. the AI is working \(round 2\)… +\d+s$/);
-  assert.match(v[top + 3], /· …\/scarloop-user-\w+\/greeter · running \d+s$/, 'the model, the folder and the running time');
-  assert.match(v.at(-1), /esc to stop · type your next message/);
+  assert.match(v[top - 6], /^│ plan 0\/3 {2}the AI's own list$/, v.join('\n'));
+  assert.deepEqual(v.slice(top - 5, top - 1), ['│ ◐ write the greeting module  now', '│ ○ write its test', '│ ○ read the old notes', '│']);
+  assert.match(v[top - 1], /^[◐◓◑◒] the AI is working \(round 2\)… +\d+s$/);
+  assert.match(v.at(-1), /esc stops it · you can type the next message/);
   // About 7 s in: one step ticked in the same pinned panel; the writes are above with their read-back result.
-  v = frame('repl', [['wait', 4], ['send', TASK]], [7, 8, 9, 10.5], (x) => x.some((l) => /^ {2}plan {2}1\/3 done ·/.test(l))).view;
+  v = frame('repl', [['wait', 4], ['send', TASK]], [7, 8, 9, 10.5], (x) => x.some((l) => /^│ plan 1\/3 /.test(l))).view;
   save('session, the first plan step is done', v);
   top = boxTop(v);
-  assert.equal(v.filter((l) => /^ {2}plan {2}\d\/3 done/.test(l)).length, 1, 'the plan is on screen once, updated in place');
-  assert.match(v.find((l) => /^ {2}plan /.test(l)), /plan {2}1\/3 done/);
-  assert.ok(v.includes('    ✓ write the greeting module') && v.includes('    ▸ write its test'));
-  assert.ok(v.some((l) => /^ {2}✓ file\.write +src\/greet\.js +\(\d+\.\ds\) +new file, 11 lines +read back, matches$/.test(l)), v.join('\n'));
+  assert.equal(v.filter((l) => /^│ plan \d\/3 /.test(l)).length, 1, 'the plan is on screen once, updated in place');
+  assert.ok(v.includes('│ ● write the greeting module') && v.includes('│ ◐ write its test  now'));
+  assert.ok(v.some((l) => /^├ wrote +src\/greet\.js +11 new lines · \d+\.\ds$/.test(l)), v.join('\n'));
   assert.ok(v.some((l) => /… 5 more lines \(ctrl\+o shows all\)/.test(l)), 'the long file is cut with a count');
   // After the run: the plan as it stood (its last step was never finished, and it says so), the answer, the end line.
-  v = frame('repl', [['wait', 4], ['send', TASK]], [30, 50], (x) => x.some((l) => /when the run ended/.test(l)) && /⏵⏵ full auto \(shift/.test(x.at(-1))).view;
+  v = frame('repl', [['wait', 4], ['send', TASK]], [30, 50], (x) => x.some((l) => /when the run ended/.test(l)) && /^ {2}full auto · /.test(x.at(-1))).view;
   save('session, the run has ended', v);
-  const head = v.findIndex((l) => /plan {2}2\/3 done when the run ended · the AI's own list/.test(l));
+  const head = v.findIndex((l) => /^│ plan 2\/3 when the run ended {2}the AI's own list$/.test(l));
   assert.ok(head >= 0, v.join('\n'));
-  assert.equal(v[head + 3], '    ▸ read the old notes  not finished');
-  assert.ok(v.some((l) => /I wrote src\/greet\.js and test\/greet\.test\.js\./.test(l)));
-  assert.ok(v.some((l) => /^ {2}[✓·] changed src\/greet\.js \(new file, 11 lines\), test\/greet\.test\.js \(new file, 7 lines\)/.test(l)), 'the end line names the two files the harness confirmed');
+  assert.equal(v[head + 3], '│ ◐ read the old notes  not finished');
+  assert.ok(v.some((l) => /^│ I wrote src\/greet\.js and test\/greet\.test\.js\./.test(l)));
+  assert.ok(!v.some((l) => /^├ plan/.test(l)), 'a plan the harness took has no row of its own');
+  assert.ok(/2 files changed, each one checked/.test(v.join(' ').replace(/ +/g, ' ')), 'the last row counts the two files the harness confirmed\n' + v.join('\n'));
   assert.ok(v.every((l) => [...l].length <= 100), 'no row runs past the window');
-  assert.match(v.at(-2), /· last task \d+s · [\d,]+ tokens$/, 'after the run: its time and the tokens the harness reported');
-  assert.match(v.at(-1), /⏵⏵ full auto/);
+  assert.match(v.join(' '), /\d+s · [\d,]+ tokens/, 'after the run: its time and the tokens the harness reported');
+  assert.match(v.at(-1), /^ {2}full auto/);
 });
 
-test('TUI-PTY-2: ask mode in a real terminal: the question is pinned with its options; y lets the write through', (t) => {
-  const waiting = frame('repl', [['wait', 4], ['send', '\u001b[Z'], ['send', TASK]], [5.5, 9], (x) => x.some((l) => /\? needs you/.test(l)));
+test('TUI-PTY-2: ask mode in a real terminal: the question is pinned with its answers; y lets the write through', (t) => {
+  const waiting = frame('repl', [['wait', 4], ['send', '\u001b[Z'], ['send', TASK]], [5.5, 9], (x) => x.some((l) => /^◆ Write/.test(l)));
   if (waiting.skip) { t.skip('cannot capture here: ' + waiting.skip); return; }
   let v = waiting.view;
   save('session in ask mode, a question waits', v);
   const top = boxTop(v);
-  assert.match(v[top - 2], /^ {2}\? needs you {2}allow file\.write src\/greet\.js \(new file, 11 lines\)$/, v.join('\n'));
-  assert.match(v[top - 1], /^ {4}y allow · n refuse · a always allow it here {3}\(enter = y, esc = n\)$/);
-  assert.ok(!v.some((l) => /✓ file\.write/.test(l)), 'nothing is written before the answer');
-  assert.match(v.at(-1), /y or enter to allow · n or esc to refuse · a to always allow it here/, 'the status line under the input says the keys too');
-  v = frame('repl', [['wait', 4], ['send', '\u001b[Z'], ['send', TASK], ['wait', 6.5], ['send', 'y']], [0.8, 1.5], (x) => x.some((l) => /✓ file\.write/.test(l))).view;
+  assert.equal(v[top - 6], '◆ Write src/greet.js?', v.join('\n'));
+  assert.ok(v.some((l) => /^├ wants to write src\/greet\.js {2}11 new lines$/.test(l)), v.join('\n'));
+  assert.deepEqual(v.slice(top - 4, top), ['│ ● yes  y', '│ ○ no  n', '│ ○ always in this project  a', '└ ↑ ↓ choose · enter pick · esc no']);
+  assert.ok(!v.some((l) => /^├ wrote/.test(l)), 'nothing is written before the answer');
+  assert.match(v.at(-1), /waiting for you/, 'the row under the input says who it waits for');
+  v = frame('repl', [['wait', 4], ['send', '\u001b[Z'], ['send', TASK], ['wait', 6.5], ['send', 'y']], [0.8, 1.5], (x) => x.some((l) => /^├ wrote/.test(l))).view;
   save('session in ask mode, after y', v);
-  assert.ok(v.some((l) => /^ {2}✓ file\.write +src\/greet\.js .*read back, matches$/.test(l)), 'after y the write landed and was read back\n' + v.join('\n'));
+  assert.ok(v.some((l) => /^├ wrote +src\/greet\.js +11 new lines · /.test(l)), 'after y the write landed and was read back\n' + v.join('\n'));
 });
 
 test('TUI-PTY-3: `scarloop run` in a real terminal: the plan and the calls are drawn in place while it works, wiped at the end, then the record', (t) => {

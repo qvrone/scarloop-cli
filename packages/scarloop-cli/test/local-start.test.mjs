@@ -243,7 +243,7 @@ test('LS-8: bare `scarloop` on a terminal starts the harness itself when there i
   const alone = await open(computer());
   assert.equal(alone.spawned, 1);
   assert.match(alone.text, /Scarloop started in the background on this computer \(no server\)/);
-  assert.match(alone.text, /on this computer, no server/);
+  assert.match(alone.text, /, on this computer · session /);
   const c = computer();
   writeFileSync(join(c.home, 'device.json'), '{}');
   assert.equal((await open(c)).spawned, 0, 'signed in: scarloop start stays the person\'s own step');

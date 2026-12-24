@@ -40,7 +40,7 @@ test('STEPS-PTY: in a real terminal, / lists /steps on the first screen; /steps 
   if (first.skip) { t.skip('no pseudo-terminal here: ' + first.skip); return; }
   // the menu
   const menu = drive([['wait', 4], ['send', '/'], ['wait', 0.6]], { cwd, path: adapter.dir });
-  const rows = screen(menu.raw, { cols: 100, rows: 30 }).filter((l) => /^ {2}[› ] +\/[a-z]/.test(l) || /^ {4}\/[a-z]/.test(l));
+  const rows = screen(menu.raw, { cols: 100, rows: 30 }).filter((l) => /^│ [●○] \/[a-z]/.test(l));
   assert.equal(rows.length, 8);
   assert.ok(rows.some((l) => /\/steps/.test(l)), '/steps is on the first screen of the menu: ' + rows.join(' | '));
   // the plan

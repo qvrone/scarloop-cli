@@ -130,22 +130,22 @@ test('EF-9: /effort low pins the next tasks; /effort auto clears it; ultra and a
   await t.key('/effort auto'); await t.key('\r', 100);
   await t.key('third'); await t.key('\r', 150);
   assert.equal(t.sent[2].effort, undefined, 'auto sends no effort');
-  assert.match(t.view().join('\n'), /done \d+s · effort high \(the model's own\)/, 'the footer says the level the adapter reported, and that it was its own');
+  assert.match(t.view().join('\n'), /│ effort high \(the model's own\)/, 'a row says the level the adapter reported, and that it was its own');
   t.input.end(); await t.done;
 });
 
 test('EF-10: /effort alone opens a picker with the levels the model offers; with none known it offers only auto and says why', async () => {
   const t = tty();
   await t.key('/effort'); await t.key('\r', 200);
-  const picker = t.view().filter((l) => /^ {2}[› ] [● ] [a-z]/.test(l));
-  assert.deepEqual(picker.map((l) => l.replace(/^ +[› ] [● ] /, '').split(/ {2}/)[0]), ['auto', 'low', 'medium', 'high']);
+  const picker = t.view().filter((l) => /^│ [●○] [a-z]/.test(l));
+  assert.deepEqual(picker.map((l) => l.replace(/^│ [●○] /, '').split(/ {2}/)[0]), ['auto', 'low', 'medium', 'high']);
   await t.key('\u001b[B'); await t.key('\r', 120);
   await t.key('x'); await t.key('\r', 150);
   assert.equal(t.sent[0].effort, 'low');
   t.input.end(); await t.done;
   const u = tty({ unavailable: 'adapter not found' });
   await u.key('/effort'); await u.key('\r', 200);
-  const rows = u.view().filter((l) => /^ {2}[› ] [● ] [a-z]/.test(l));
+  const rows = u.view().filter((l) => /^│ [●○] [a-z]/.test(l));
   assert.equal(rows.length, 1);
   assert.match(u.view().join('\n'), /levels unavailable: adapter not found/);
   await u.key('\u001b', 650);

@@ -67,7 +67,7 @@ function tty({ settings = null, env = {}, clockStep = null } = {}) {
     key: async (k, w = 40) => { input.write(k); await wait(w); }, done, ms: () => ms };
 }
 const RESULT = (extra = {}) => ({ status: 200, body: { runId: 'r', state: 'NO_EFFECTS', writable: true, answer: 'Hello.', error: null, runOutcome: null, readCheck: null, toolCalls: [], usage: { totalTokens: 6700, estimated: true }, budget: { maxTokens: 400_000 }, ...extra } });
-const live = (t) => t.view().find((l) => /^ {2}\S .*…/.test(l) && /(\d+s|\d+m)/.test(l)) ?? '';
+const live = (t) => t.view().find((l) => /^[◐◓◑◒] /.test(l) && /(\d+s|\d+m)$/.test(l)) ?? '';
 
 test('ST-5: the live row names the true stage and its timer starts again at each change; an old harness (no stage events) keeps the constant label', async () => {
   const t = tty();
@@ -108,7 +108,7 @@ test('ST-6: a non-ACP run says "the AI is working", not a provider name', async 
   t.input.end(); await t.done;
 });
 
-test('ST-7: a finished step carries its own time, and the turn ends with a footer saying where the time went and that tokens are an estimate', async () => {
+test('ST-7: a finished step carries its own time, and the turn ends with its time and that tokens are an estimate; /details says where the time went', async () => {
   const t = tty();
   await t.key('hello');
   await t.key('\r', 100);
@@ -121,9 +121,11 @@ test('ST-7: a finished step carries its own time, and the turn ends with a foote
   t.finish(RESULT());
   await wait(150);
   const text = t.view().join('\n');
-  assert.match(text, /✓ file\.write +a\.txt +\(2\.1s\)/);
-  assert.match(text, /done 16s · door 4\.7s · open 0\.6s · model 9\.1s/);
-  assert.match(text, /6,700 \/ 400,000 tokens \(2%\) \(estimate\)/);
+  assert.match(text, /├ wrote +a\.txt +2\.1s/);
+  assert.match(text, /✓ done {2}16s · about 6,700 tokens/);
+  assert.match(text, /context 2%/);
+  await t.key('/details'); await t.key('\r', 150);
+  assert.match(t.view().join('\n'), /done 16s · door 4\.7s · open 0\.6s · model 9\.1s/, 'where the time went is in /details');
   t.input.end(); await t.done;
 });
 

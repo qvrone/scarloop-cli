@@ -14,8 +14,7 @@
 import test, { afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
-import { PULSE, startRepl } from '../src/repl.mjs';
-import { SPIN } from '../src/live-view.mjs';
+import { startRepl } from '../src/repl.mjs';
 import { screen } from './screen.mjs';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -61,16 +60,16 @@ function tty({ rows = 30, cols = 100, isTTY = true, refine, practice } = {}) {
     key: async (k, w = 50) => { input.write(k); await wait(w); },
     close: async () => { closed = true; input.end(); await done; } };
 }
-// A pinned row: the plan header, a plan step or its "… N above" note, a running call or the working row (both
-// spinner sets), a question and its options, a queued message.
-const PINNED = new RegExp('^ {2}(plan |  [✓▸○] |  … |[' + [...SPIN, ...PULSE].join('') + '] |\\? needs you|  y |next ▸)');
-/** The rows between the last printed line and the input box's top rule: what is pinned. */
+// A pinned row: the plan header, a plan step or its "… N above" note, a running call or the working row, a question
+// and its answers, a queued message, and the bare line between them.
+const PINNED = /^(│$|│ plan \d+\/\d+ {2}the AI's own list$|│ [●◐○] |│ … |[◐◓◑◒] |◆ (?!.* you said )|└ |│ next |│ {7}goes when)/;
+/** The rows between the last printed line and the input: what is pinned (the bare line left out). */
 const pinned = (t) => {
   const v = t.view();
-  const top = v.findLastIndex((l, i) => /^─+$/.test(l) && /^─+$/.test(v[i + 2] ?? ''));
+  const top = v.findLastIndex((l) => l === '○' || l.startsWith('○ '));
   const rows = [];
   for (let i = top - 1; i >= 0 && PINNED.test(v[i]); i -= 1) rows.unshift(v[i]);
-  return rows;
+  return rows.filter((l) => l !== '│');
 };
 const start = async (t, text = 'fix the bug') => { await t.key(text); await t.key('\r', 130); };
 
@@ -80,21 +79,21 @@ test('TUI-1: the plan is pinned above the input and updated in place; when the r
   await t.emit({ type: 'step', tool: 'plan.update', state: 'PENDING', callId: 'p1' });
   await t.emit({ type: 'step', tool: 'plan.update', state: 'VERIFIED', callId: 'p1', label: '0/3 done', plan: PLAN('in_progress', 'pending', 'pending') });
   let rows = pinned(t);
-  assert.match(rows[0], /^ {2}plan {2}0\/3 done · the AI's own list$/);
-  assert.deepEqual(rows.slice(1, 4), ['    ▸ read the config', '    ○ write the fix', '    ○ run the tests']);
-  assert.match(rows[4], /^ {2}. the AI is planning the next step… +\d+s$/, 'the working row sits under the plan');
+  assert.match(rows[0], /^│ plan 0\/3 {2}the AI's own list$/);
+  assert.deepEqual(rows.slice(1, 4), ['│ ◐ read the config  now', '│ ○ write the fix', '│ ○ run the tests']);
+  assert.match(rows[4], /^[◐◓◑◒] the AI is planning the next step… +\d+s$/, 'the working row sits under the plan');
   await t.emit({ type: 'step', tool: 'plan.update', state: 'VERIFIED', callId: 'p2', label: '1/3 done', plan: PLAN('completed', 'in_progress', 'pending') });
   rows = pinned(t);
-  assert.match(rows[0], /plan {2}1\/3 done/);
-  assert.deepEqual(rows.slice(1, 4), ['    ✓ read the config', '    ▸ write the fix', '    ○ run the tests']);
+  assert.match(rows[0], /plan 1\/3 /);
+  assert.deepEqual(rows.slice(1, 4), ['│ ● read the config', '│ ◐ write the fix  now', '│ ○ run the tests']);
   const all = t.view();
   assert.equal(all.filter((l) => /read the config/.test(l)).length, 1, 'the plan is on screen once: updated in place, not printed again under each update');
-  assert.equal(all.filter((l) => /✓ plan\.update/.test(l)).length, 2, 'each update is still one line above');
+  assert.ok(!all.some((l) => /plan\.update|^├ plan/.test(l)), 'an update the harness took is on screen as the plan: no row of its own');
   await t.finish();
   const after = t.view();
-  const head = after.findIndex((l) => /plan {2}1\/3 done when the run ended · the AI's own list/.test(l));
+  const head = after.findIndex((l) => /^│ plan 1\/3 when the run ended {2}the AI's own list$/.test(l));
   assert.ok(head >= 0, 'the plan as it stood is printed when the run ends');
-  assert.deepEqual(after.slice(head + 1, head + 4), ['    ✓ read the config', '    ▸ write the fix  not finished', '    ○ run the tests']);
+  assert.deepEqual(after.slice(head + 1, head + 4), ['│ ● read the config', '│ ◐ write the fix  not finished', '│ ○ run the tests']);
   assert.equal(after.filter((l) => /read the config/.test(l)).length, 1, 'and only once');
   assert.deepEqual(pinned(t), [], 'nothing stays pinned after the run');
   await t.close();
@@ -108,9 +107,10 @@ test('TUI-G3: a plan.update the harness refused or could not confirm never chang
     await t.emit({ type: 'step', tool: 'plan.update', state, callId: 'x' + state, label: '3/3 done', reason: 'no', plan: PLAN('completed', 'completed', 'completed') });
   }
   const rows = pinned(t);
-  assert.match(rows[0], /plan {2}0\/3 done/, 'the header still says 0 of 3');
-  assert.deepEqual(rows.slice(1, 4), ['    ▸ read the config', '    ○ write the fix', '    ○ run the tests']);
-  assert.ok(!rows.some((l) => /✓/.test(l)), 'no step is ticked');
+  assert.match(rows[0], /plan 0\/3 /, 'the header still says 0 of 3');
+  assert.deepEqual(rows.slice(1, 4), ['│ ◐ read the config  now', '│ ○ write the fix', '│ ○ run the tests']);
+  assert.ok(!rows.some((l) => /●/.test(l)), 'no step is filled');
+  for (const said of [/^✗ refused +plan 3\/3 done$/, /^✗ failed +plan 3\/3 done$/, /^\? not sure plan 3\/3 done$/]) assert.ok(t.view().some((l) => said.test(l)), said + ' is said:\n' + t.view().join('\n'));
   await t.finish();
   await t.close();
 });
@@ -125,18 +125,18 @@ test('TUI-2: a call shows a running row from the moment it starts, with its own 
   await wait(150);
   let rows = pinned(t);
   assert.equal(rows.length, 2, 'two calls running: two rows\n' + rows.join('\n'));
-  assert.match(rows[0], /^ {2}. file\.write +src\/a\.js +3s$/);
-  assert.match(rows[1], /^ {2}. shell\.run +npm test +1s$/);
-  assert.ok(!t.view().some((l) => /[✓✗] (file\.write|shell\.run)/.test(l)), 'nothing is shown as finished before the harness reports it');
+  assert.match(rows[0], /^[◐◓◑◒] writing +src\/a\.js +3s$/);
+  assert.match(rows[1], /^[◐◓◑◒] running +npm test +1s$/);
+  assert.ok(!t.view().some((l) => /^[├✓✗]/.test(l)), 'nothing is shown as finished before the harness reports it');
   // The second one ends first: it keeps its own time (1s), not the first one's.
   await t.emit({ type: 'step', tool: 'shell.run', state: 'VERIFIED', callId: 'b', label: 'npm test' });
-  assert.ok(t.view().some((l) => /^ {2}✓ shell\.run +npm test +\(1\.0s\) +ran$/.test(l)), t.view().join('\n'));
+  assert.ok(t.view().some((l) => /^├ ran +npm test +1\.0s$/.test(l)), t.view().join('\n'));
   rows = pinned(t);
   assert.equal(rows.length, 1);
-  assert.match(rows[0], /file\.write +src\/a\.js +3s$/);
+  assert.match(rows[0], /writing +src\/a\.js +3s$/);
   t.advance(500);
   await t.emit({ type: 'step', tool: 'file.write', state: 'VERIFIED', callId: 'a', label: 'src/a.js', path: 'src/a.js', diff: DIFF(1) });
-  assert.ok(t.view().some((l) => /^ {2}✓ file\.write +src\/a\.js +\(3\.5s\) +\+1 −0 +read back, matches$/.test(l)), t.view().join('\n'));
+  assert.ok(t.view().some((l) => /^├ wrote +src\/a\.js +\+1 −0 · 3\.5s$/.test(l)), t.view().join('\n'));
   await t.finish();
   await t.close();
 });
@@ -150,12 +150,15 @@ test('TUI-G1: a failed, refused or unconfirmed call is never drawn as done', asy
   await t.emit({ type: 'step', tool: 'file.edit', state: 'UNCERTAIN', callId: 'c', label: 'b.txt' });
   const v = t.view();
   const line = (re) => v.find((l) => re.test(l)) ?? '';
-  assert.match(line(/file\.write +a\.txt/), /^ {2}✗ file\.write +a\.txt.* failed$/);
-  assert.match(line(/shell\.run +rm -rf build/), /^ {2}✗ shell\.run +rm -rf build.* refused: outside the project$/);
-  assert.match(line(/file\.edit +b\.txt/), /^ {2}\? file\.edit +b\.txt.* read-back did not match$/);
-  assert.ok(!v.some((l) => /✓/.test(l)), 'no tick anywhere on the screen:\n' + v.join('\n'));
+  assert.match(line(/a\.txt/), /^✗ failed +write a\.txt +\d+\.\ds$/);
+  assert.ok(v.some((l) => /^│ +disk full$/.test(l)), 'and why');
+  assert.match(line(/rm -rf build/), /^✗ refused +rm -rf build$/);
+  assert.ok(v.some((l) => /^│ +outside the project$/.test(l)));
+  assert.match(line(/b\.txt/), /^\? not sure edit b\.txt$/);
+  assert.ok(v.some((l) => /^│ +reading it back did not match$/.test(l)));
+  assert.ok(!v.some((l) => /[✓├]/.test(l)), 'no tick and no plain branch (a done step) anywhere on the screen:\n' + v.join('\n'));
   await t.finish(RESULT({ state: 'FAILED' }));
-  assert.ok(!t.view().some((l) => /^ {2}✓ /.test(l)), 'and the end line has no tick either');
+  assert.ok(!t.view().some((l) => /✓/.test(l)), 'and the end line has no tick either');
   await t.close();
 });
 
@@ -166,24 +169,24 @@ test('TUI-G2: a call that started and never reported is said when the run ends, 
   await t.finish();
   const v = t.view();
   const lost = v.find((l) => /npm run build/.test(l)) ?? '';
-  assert.match(lost, /^ {2}■ shell\.run +npm run build +no result: the run ended before this call reported$/);
-  assert.ok(!v.some((l) => /✓ shell\.run/.test(l)));
+  assert.match(lost, /^■ lost +npm run build$/);
+  assert.ok(v.some((l) => /^│ +no result: the run ended before this step reported$/.test(l)), v.join('\n'));
+  assert.ok(!v.some((l) => /^├/.test(l)));
   await t.close();
 });
 
-test('TUI-3: the row above the status line names the model and folder, the running time, then the last task\'s time and the tokens the harness reported', async () => {
+test('TUI-3: the start screen names the model and folder, the working row its own time, and the last row of a task its time and the tokens the harness reported', async () => {
   const t = tty();
-  await t.key('x');
-  assert.ok(t.view().includes('  m · /p'), 'before any task: the model and the folder\n' + t.view().slice(-4).join('\n'));
-  await t.key('\u007f');
+  await wait(50);
+  assert.ok(t.view().includes('  m, workspace ws') && t.view().includes('  /p'), 'before any task: the model and the folder\n' + t.view().join('\n'));
   await start(t);
   t.advance(65_000);
   await wait(150);
-  assert.ok(t.view().includes('  m · /p · running 1m 05s'), t.view().slice(-4).join('\n'));
+  assert.ok(pinned(t).some((l) => / 1m 05s$/.test(l)), pinned(t).join('\n'));
   assert.ok(!t.view().some((l) => /tokens/.test(l)), 'no token count while the run works: the harness reports it when the run ends');
   t.advance(1000);
   await t.finish();
-  assert.ok(t.view().includes('  m · /p · last task 1m 06s · 6,700 tokens'), t.view().slice(-4).join('\n'));
+  assert.ok(t.view().includes('✓ done  1m 06s · 6,700 tokens'), t.view().slice(-4).join('\n'));
   await t.close();
 });
 
@@ -194,21 +197,23 @@ test('TUI-G5: a question stays pinned with its options until it is answered; the
   await t.emit({ type: 'run', cancelToken: 'tok-1' });
   await t.emit({ type: 'ask', id: 'q1', tool: 'file.write', label: 'notes.txt', diff: DIFF(1) });
   let rows = pinned(t);
-  const at = rows.findIndex((l) => /^ {2}\? needs you/.test(l));
+  const at = rows.findIndex((l) => /^◆ /.test(l));
   assert.ok(at >= 0, 'the question is pinned:\n' + rows.join('\n'));
-  assert.match(rows[at], /^ {2}\? needs you {2}allow file\.write notes\.txt \(\+1 −0\)$/);
-  assert.match(rows[at + 1], /y allow · n refuse · a always allow it here/);
+  assert.equal(rows[at], '◆ Write notes.txt?');
+  assert.ok(t.view().some((l) => /^├ wants to write notes\.txt {2}\+1 −0$/.test(l)), 'what it wants to change is printed above, with its size');
+  assert.deepEqual(rows.slice(at + 1, at + 4), ['│ ● yes  y', '│ ○ no  n', '│ ○ always in this project  a']);
   assert.ok(!rows.some((l) => /the AI is (planning|working)/.test(l)), 'while the question waits, nothing says the AI is working');
   // More output above does not push the question away: it is still the pinned row.
   await t.emit({ type: 'front', line: 'a note from the harness' });
-  assert.ok(pinned(t).some((l) => /\? needs you/.test(l)), 'still pinned after other output');
+  assert.ok(pinned(t).some((l) => /^◆ Write notes/.test(l)), 'still pinned after other output');
   assert.deepEqual(t.answers, [], 'nothing was answered for the person');
   await t.key('y', 130);
   assert.deepEqual(t.answers, [{ cancelToken: 'tok-1', id: 'q1', allow: true }]);
-  assert.ok(!pinned(t).some((l) => /\? needs you/.test(l)), 'answered: the question leaves the pinned rows');
+  assert.ok(!pinned(t).some((l) => /^◆|^│ [●○] yes/.test(l)), 'answered: the question leaves the pinned rows');
+  assert.ok(t.view().includes('● you said yes  to: Write notes.txt?'), 'and what was said stays above:\n' + t.view().join('\n'));
   // The run carries on: the allowed call reports and is drawn.
   await t.emit({ type: 'step', tool: 'file.write', state: 'VERIFIED', callId: 'w', label: 'notes.txt', path: 'notes.txt', diff: DIFF(1) });
-  assert.ok(t.view().some((l) => /✓ file\.write +notes\.txt/.test(l)));
+  assert.ok(t.view().some((l) => /^├ wrote +notes\.txt/.test(l)));
   await t.finish();
   await t.close();
 });
@@ -220,7 +225,8 @@ test('TUI-4b: a step that cannot be undone offers allow-once and refuse only; n 
   await t.emit({ type: 'run', cancelToken: 'tok-2' });
   await t.emit({ type: 'ask', id: 'q2', tool: 'shell.run', label: 'git push', irreversible: 'irreversible: it leaves this computer' });
   const rows = pinned(t);
-  assert.ok(rows.some((l) => /y allow this once · n refuse/.test(l)), rows.join('\n'));
+  assert.deepEqual(rows.filter((l) => /^│ [●○] /.test(l)), ['│ ● yes, this once  y', '│ ○ no  n'], rows.join('\n'));
+  assert.ok(t.view().some((l) => /^! this cannot be undone \(it leaves this computer\)/.test(l)), t.view().join('\n'));
   assert.ok(!rows.some((l) => /always/.test(l)), 'never "always" for a step that cannot be undone');
   await t.key('n', 130);
   assert.deepEqual(t.answers, [{ cancelToken: 'tok-2', id: 'q2', allow: false }]);
@@ -235,8 +241,7 @@ test('TUI-5: a message typed while a run works is shown as next; esc stops the r
   await t.key('then do the second thing');
   await t.key('\r', 130);
   assert.equal(t.runs.length, 1, 'nothing is sent while the first run works');
-  const row = pinned(t).find((l) => /^ {2}next ▸/.test(l)) ?? '';
-  assert.match(row, /^ {2}next ▸ then do the second thing {2}goes when this task ends \(esc stops it now\)$/, pinned(t).join('\n'));
+  assert.deepEqual(pinned(t).slice(-2), ['│ next  then do the second thing', '│       goes when this task ends · esc stops it now'], pinned(t).join('\n'));
   await t.key('\u001b', 800); // a lone Esc is held ~500 ms in case a key sequence follows
   assert.deepEqual(t.cancels, ['tok-3'], 'esc asked the harness to stop this run');
   await t.finish(RESULT({ state: 'STOPPED', answer: '' }), 250);
@@ -252,7 +257,7 @@ test('TUI-6: long detail is cut to a few rows with a count; ctrl+o prints all of
   const diff = DIFF(14);
   await t.emit({ type: 'step', tool: 'file.write', state: 'VERIFIED', callId: 'a', label: 'big.txt', path: 'big.txt', diff });
   let v = t.view();
-  assert.ok(v.some((l) => /\+ ?line 1$/.test(l)));
+  assert.ok(v.some((l) => /^│ +1 \+ line 1$/.test(l)));
   assert.ok(!v.some((l) => /line 14$/.test(l)), 'the tail is not shown');
   assert.ok(v.some((l) => /… \d+ more lines \(ctrl\+o shows all\)/.test(l)), v.join('\n'));
   await t.finish();
@@ -263,31 +268,30 @@ test('TUI-6: long detail is cut to a few rows with a count; ctrl+o prints all of
   await t.close();
 });
 
-test('TUI-7: the end line names what changed and what was read back, from the run\'s own fields', async () => {
+test('TUI-7: the end line counts only the files that were written and read back, from the run\'s own fields', async () => {
   const t = tty();
   await start(t);
   await t.emit({ type: 'step', tool: 'file.write', state: 'VERIFIED', callId: 'a', label: 'a.txt', path: 'a.txt', diff: DIFF(1) });
   await t.emit({ type: 'step', tool: 'file.write', state: 'UNCERTAIN', callId: 'b', label: 'b.txt', path: 'b.txt', diff: DIFF(1) });
   await t.finish(RESULT({ state: 'VERIFIED', toolCalls: [{}, {}], runOutcome: { effects: 1, verified: 1, unverified: 0, notDone: 0 } }));
-  const end = t.view().find((l) => /^ {2}[✓·] changed/.test(l)) ?? '';
-  assert.match(end, /^ {2}✓ changed a\.txt/, t.view().join('\n'));
-  assert.ok(!/b\.txt/.test(end), 'a file whose write was not confirmed is never named as changed');
+  const end = t.view().find((l) => /^✓ done/.test(l)) ?? '';
+  assert.match(end, /^✓ done {2}1 file changed, checked · /, 'the file whose write was not confirmed is never counted as changed:\n' + t.view().join('\n'));
   await t.close();
 });
 
 test('TUI-7b: a long end line is packed into rows that fit the window, never broken inside a word', async () => {
-  const t = tty({ cols: 60 });
+  const t = tty({ cols: 44 });
   await start(t);
   for (const p of ['src/alpha.js', 'src/beta.js', 'src/gamma.js']) await t.emit({ type: 'step', tool: 'file.write', state: 'VERIFIED', callId: p, label: p, path: p, diff: DIFF(1) }, 60);
   await t.finish(RESULT({ state: 'VERIFIED', toolCalls: [{}, {}, {}], runOutcome: { effects: 3, verified: 3, unverified: 0, notDone: 0 } }));
   const v = t.view();
-  const at = v.findIndex((l) => /^ {2}✓ changed/.test(l));
+  const at = v.findIndex((l) => /^✓ done/.test(l));
   assert.ok(at >= 0, v.join('\n'));
   const rows = [v[at]];
-  for (let i = at + 1; /^ {4}\S/.test(v[i] ?? ''); i += 1) rows.push(v[i]);
+  for (let i = at + 1; /^ {2}\S/.test(v[i] ?? '') && v[i + 1] !== undefined; i += 1) rows.push(v[i]);
   assert.ok(rows.length >= 2, 'it took more than one row:\n' + rows.join('\n'));
-  assert.ok(rows.every((l) => [...l].length <= 60));
-  assert.equal(rows.map((l) => l.trim()).join(' ').replace(/^✓ /, '').split(' · ')[0], 'changed src/alpha.js (+1 −0), src/beta.js (+1 −0), src/gamma.js (+1 −0)', 'every word is whole');
+  assert.ok(rows.every((l) => [...l].length <= 44));
+  assert.equal(rows.map((l) => l.trim()).join(' '), '✓ done 3 files changed, each one checked · 0s · 6,700 tokens', 'every word is whole');
   await t.close();
 });
 
@@ -310,34 +314,34 @@ test('TUI-8: answer text before the last call: the plan is never printed as "whe
   // and no call) is drawn in between.
   assert.ok(!/the AI is working/.test(t.raw().slice(before)), 'the first frame drawn already has the call: ' + JSON.stringify(t.raw().slice(before).slice(0, 700)));
   let rows = pinned(t);
-  assert.match(rows[0] ?? '', /^ {2}plan {2}0\/3 done · the AI's own list$/, 'the plan is pinned again:\n' + t.view().join('\n'));
-  assert.ok(rows.some((l) => /^ {2}. file\.write +a\.txt +\d+s$/.test(l)), 'the running call has its row:\n' + rows.join('\n'));
-  assert.ok(t.view().some((l) => /^ {2}I will write the fix now\.$/.test(l)), 'the text stays whole on its own row:\n' + t.view().join('\n'));
+  assert.match(rows[0] ?? '', /^│ plan 0\/3 {2}the AI's own list$/, 'the plan is pinned again:\n' + t.view().join('\n'));
+  assert.ok(rows.some((l) => /^[◐◓◑◒] writing +a\.txt +\d+s$/.test(l)), 'the running call has its row:\n' + rows.join('\n'));
+  assert.ok(t.view().some((l) => /^│ I will write the fix now\.$/.test(l)), 'the text stays whole on its own row:\n' + t.view().join('\n'));
   // A chunk of text with nothing in it is not answer text. The pinned rows stay.
   await t.emit({ type: 'text', delta: '' });
   await t.emit({ type: 'text' });
   assert.deepEqual(pinned(t).slice(0, 4), rows.slice(0, 4), 'an empty chunk takes nothing off:\n' + t.view().join('\n'));
-  assert.ok(pinned(t).some((l) => /file\.write +a\.txt/.test(l)), 'the running call is still pinned');
+  assert.ok(pinned(t).some((l) => /writing +a\.txt/.test(l)), 'the running call is still pinned');
   await t.emit({ type: 'step', tool: 'file.write', state: 'DENIED', callId: 'w1', label: 'a.txt', reason: 'ask first' });
   // More text takes the rows off again; a question after it is pinned with its options.
   await t.emit({ type: 'text', delta: '\nLet me ask.' });
   assert.deepEqual(pinned(t), []);
   const beforeAsk = t.raw().length;
   await t.emit({ type: 'ask', id: 'q8', tool: 'file.write', label: 'a.txt', diff: DIFF(1) });
-  // The first pinned frame drawn for the question already has the question.
+  // While a question waits only its answers are pinned: no frame with the plan or a running call is drawn for it.
   const drawn = t.raw().slice(beforeAsk);
-  const firstFrame = drawn.slice(drawn.indexOf('  plan  0/3 done')).split('────')[0];
-  assert.match(firstFrame, /\? needs you/, 'no frame without the question is drawn first: ' + JSON.stringify(drawn.slice(0, 900)));
+  assert.ok(!/plan 0\/3|writing/.test(drawn), 'no frame of the state before the question is drawn: ' + JSON.stringify(drawn.slice(0, 900)));
+  assert.ok(drawn.indexOf('◆ Write a.txt?') < drawn.indexOf('● yes'), 'the question is printed before its answers can be given');
   rows = pinned(t);
-  const at = rows.findIndex((l) => /^ {2}\? needs you {2}allow file\.write a\.txt/.test(l));
+  const at = rows.findIndex((l) => /^◆ Write a\.txt\?/.test(l));
   assert.ok(at >= 0, 'a question after answer text is pinned:\n' + t.view().join('\n'));
-  assert.match(rows[at + 1] ?? '', /y allow · n refuse/);
+  assert.equal(rows[at + 1], '│ ● yes  y');
   assert.ok(!t.view().some((l) => /when the run ended/.test(l)), 'still no line says the run ended');
   await t.key('y', 130);
   assert.deepEqual(t.answers, [{ cancelToken: 'tok-8', id: 'q8', allow: true }]);
   await t.finish();
   const after = t.view();
-  assert.equal(after.filter((l) => /plan {2}0\/3 done when the run ended · the AI's own list/.test(l)).length, 1, 'when the run has ended the plan as it stood is printed, once\n' + after.join('\n'));
+  assert.equal(after.filter((l) => /plan 0\/3 when the run ended {2}the AI's own list/.test(l)).length, 1, 'when the run has ended the plan as it stood is printed, once\n' + after.join('\n'));
   assert.deepEqual(pinned(t), [], 'nothing stays pinned after the run');
   await t.close();
 });

@@ -76,17 +76,17 @@ function tty({ columns = 80 } = {}) {
   return { input, raw: () => raw, key: async (k, ms = 60) => { input.write(k); await wait(ms); }, done };
 }
 
-test('YB-7: in the session, what you send appears as the block above the answer, with the time, and the answer stays plain', async () => {
+test('YB-7: in the session, what you send starts the line above the answer, with the time, and the answer hangs on it', async () => {
   const t = tty();
   await t.key('hey what kind of context mechanism do you use?');
   await t.key('\r', 150);
   const view = screen(t.raw(), { cols: 80, rows: 30 }).filter(Boolean);
-  const at = view.findIndex((l) => l === ' ▌ you' + ' '.repeat(80 - 7 - 5) + '01:26');
-  assert.ok(at > 0, 'the label with the time is on screen:\n' + view.join('\n'));
-  assert.equal(view[at - 1], '─'.repeat(79), 'a rule above it');
-  assert.equal(view[at + 1], ' ▌ hey what kind of context mechanism do you use?');
-  assert.match(view.slice(at + 2).join('\n'), /Hello there\./);
-  assert.ok(t.raw().includes('\u001b[1m ▌ hey') || t.raw().includes(' \u001b[1m▌ hey what'), 'the message row is bold in the raw stream');
+  const said = '● hey what kind of context mechanism do you use?';
+  const at = view.findIndex((l) => l === said + ' '.repeat(79 - said.length - 5) + '01:26');
+  assert.ok(at > 0, 'the message with the time is on screen:\n' + view.join('\n'));
+  assert.equal(view[at + 1], '│', 'the line starts under it');
+  assert.ok(view.slice(at + 2).includes('│ Hello there.'), view.join('\n'));
+  assert.ok(t.raw().includes('\u001b[1m● hey what'), 'the message row is bold in the raw stream');
   assert.ok(!view.some((l) => l.startsWith('› hey')), 'it replaces the old "› " echo');
   t.input.end(); await t.done;
 });

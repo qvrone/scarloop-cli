@@ -496,12 +496,15 @@ export function renderHelp(groups, mode) {
 
 // ---- (2026-11-19): your own message as a block, so it is the easiest thing to find when you scroll back ----
 
+/** Signs outside those ranges that every terminal draws as a picture, two columns wide (✅ ❌ ⭐ ⚡ …). */
+const WIDE_SIGNS = /^(?!\p{Regional_Indicator})\p{Emoji_Presentation}/u;
 /** Columns a character takes on a terminal: 0 for combining marks and joiners, 2 for wide (CJK, emoji), else 1. */
 export function charWidth(ch) {
   const c = ch.codePointAt(0);
   if (c === 0x200d || (c >= 0x0300 && c <= 0x036f) || (c >= 0xfe00 && c <= 0xfe0f) || (c >= 0x20d0 && c <= 0x20ff) || (c >= 0xe0100 && c <= 0xe01ef)) return 0;
-  if ((c >= 0x1100 && c <= 0x115f) || (c >= 0x2e80 && c <= 0xa4cf) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xf900 && c <= 0xfaff)
-    || (c >= 0xfe30 && c <= 0xfe6f) || (c >= 0xff00 && c <= 0xff60) || (c >= 0xffe0 && c <= 0xffe6) || (c >= 0x1f300 && c <= 0x1faff) || (c >= 0x20000 && c <= 0x3fffd)) return 2;
+  if ((c >= 0x1100 && c <= 0x115f) || (c >= 0x2e80 && c <= 0xa4cf) || (c >= 0xa960 && c <= 0xa97c) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0xf900 && c <= 0xfaff)
+    || (c >= 0xfe30 && c <= 0xfe6f) || (c >= 0xff00 && c <= 0xff60) || (c >= 0xffe0 && c <= 0xffe6) || (c >= 0x1f300 && c <= 0x1faff) || (c >= 0x20000 && c <= 0x3fffd)
+    || (c >= 0x16fe0 && c <= 0x18cff) || (c >= 0x1aff0 && c <= 0x1b2ff) || (c >= 0x1f18e && c <= 0x1f19a) || (c >= 0x1f200 && c <= 0x1f265) || WIDE_SIGNS.test(ch)) return 2;
   return 1;
 }
 /** Columns a plain string takes (no escape codes). */

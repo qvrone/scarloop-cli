@@ -84,7 +84,7 @@ test('CC2-R3: Esc during a task sends the run\'s own cancel token; the run ends 
   await s.type('\u001b', 700); // a lone Esc resolves after readline's escape timeout
   assert.deepEqual(cancelled, ['tok-1']);
   assert.match(s.text(), /stopping the task…/);
-  assert.match(s.text(), /! cancelled {2}\(\/details\)/);
+  assert.match(s.text(), /✗ cancelled {2}1 change, checked · \/details/);
   await s.end();
 });
 
@@ -109,7 +109,7 @@ test('CC2-R4: Ctrl-C during a task cancels it too (and does not leave the sessio
   assert.deepEqual(cancelled, ['tok-2']);
   await s.type('second\r');
   assert.equal(s.calls.length, 2, 'the session stayed open and took the next task');
-  assert.match(s.text(), /! cancelled/);
+  assert.match(s.text(), /✗ cancelled/);
   await s.end();
 });
 
@@ -195,7 +195,7 @@ test('CC2-R8 (live path): `scarloop` on a terminal, against the real harness: /m
   assert.deepEqual(chosen, ['glm5.3', 'glm5.3']);
   assert.match(requests[0], /\[file notes\.md\]\nATTACHED-NOTES-TEXT/);
   assert.match(text, /Summary of the notes\./);
-  assert.match(text, /! cancelled/);
+  assert.match(text, /✗ cancelled {2}\/details/);
   const { existsSync } = await import('node:fs');
   assert.equal(existsSync(join(project, 'late.txt')), false, 'Esc stopped the run before the write');
 });

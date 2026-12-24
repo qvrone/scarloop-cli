@@ -1,5 +1,5 @@
-// The input box of the interactive session on a real terminal: the text you type sits between two rules with a status
-// line under it, redrawn in place as you type, like Claude Code's. Node's readline cannot keep anything below its
+// The input of the interactive session on a real terminal: an empty dot, the text you type, and one dim row under it,
+// redrawn in place as you type (its lists hang on the line of look.mjs). Node's readline cannot keep anything below its
 // prompt (it clears the screen below on every key), so this is a small line editor of its own. Pipes and scripts keep
 // readline (repl.mjs).
 //
@@ -12,10 +12,32 @@
 // Ctrl-W delete, ↑/↓ move between lines or walk the history, Tab completes a /command, Esc clears the text,
 // Ctrl-C clears the text (twice on an empty box leaves), Ctrl-D on an empty box leaves.
 import { emitKeypressEvents } from 'node:readline';
+import { ASK, FOOT, FREE, listRows, RAIL } from './look.mjs';
 
 const ESC = '\u001b';
+/** The empty dot the input starts with: it fills when the message is sent (look.mjs youRows). */
+export const PROMPT = FREE + ' ';
 /** How many rows the / menu shows at once. */
 export const MENU_ROWS = 8;
+/** How many choices a picker (/model, /resume) shows at once. */
+export const PICK_ROWS = 12;
+/**
+ * The part of a long list that is on screen: `size` rows that always hold the chosen one, moving only when it leaves.
+ * A list taller than the window would push its own marked row off the top, and the arrows would seem to do nothing.
+ */
+export function windowOf(length, at, top, size) {
+  const n = Math.max(1, size);
+  const first = at < top ? at : at >= top + n ? at - n + 1 : top;
+  return Math.max(0, Math.min(first, Math.max(0, length - n)));
+}
+/** Where a key moves in a list of `length`: ↑ ↓ (or Ctrl-P, Ctrl-N) one row, round the ends; Page Up / Page Down a screen. Null: not such a key. */
+export function moveIn(key, at, length, page) {
+  const by = key.name === 'up' || (key.ctrl && key.name === 'p') ? -1 : key.name === 'down' || (key.ctrl && key.name === 'n') ? 1 : 0;
+  if (by) return (at + by + length) % length;
+  if (key.name === 'pageup') return Math.max(0, at - page);
+  if (key.name === 'pagedown') return Math.min(length - 1, at + page);
+  return null;
+}
 /** Visible width of a string with no escape codes, one column per code point (wide characters count as one). */
 const widthOf = (t) => [...t].length;
 const stripAnsi = (t) => t.replace(/\u001b\[[0-9;?]*[A-Za-z]/g, '');
@@ -30,9 +52,9 @@ export function fitStatus(line, width) {
 
 /**
  * The rows of the box for `text` with the cursor at `cursor` (a code-point index into `text`), `cols` wide. Pure, so a
- * test can check the layout without a terminal. Returns { rows, cursorRow, cursorCol }; rows exclude the rules.
+ * test can check the layout without a terminal. Returns { rows, cursorRow, cursorCol }; the empty row above is not in it.
  */
-export function layout(text, cursor, cols, { prompt = '› ', indent = '  ' } = {}) {
+export function layout(text, cursor, cols, { prompt = PROMPT, indent = '  ' } = {}) {
   const width = Math.max(10, cols - widthOf(prompt));
   const rows = [];
   let cursorRow = 0;
@@ -58,15 +80,18 @@ export function layout(text, cursor, cols, { prompt = '› ', indent = '  ' } = 
  * `onSubmit(text)` gets a message; `onKey(key)` sees every key first and returns true to swallow it (Esc and Ctrl-C
  * while a task runs). `onClose()` runs once when the person leaves or the input ends.
  */
-export function createInputBox({ input, output, styler: s, status = () => '', commands = [], files = null, onSubmit, onKey = () => false, onClose }) {
+export function createInputBox({ input, output, styler: s, status = () => '', held = () => false, commands = [], files = null, onSubmit, onKey = () => false, onClose }) {
   // The / menu: each command as { name, about, arg: 'none' | 'optional' | 'required' } (a bare string is a name).
-  const menuOf = commands.map((c) => (typeof c === 'string' ? { name: c, about: '', arg: 'none' } : { arg: 'none', about: '', ...c }));
+  // `commands` may be a function: it is read again whenever the list is drawn (a project's own commands come and go).
+  const asItem = (c) => (typeof c === 'string' ? { name: c, about: '', arg: 'none' } : { arg: 'none', about: '', ...c });
+  const menuOf = () => (typeof commands === 'function' ? commands() : commands).map(asItem);
   let menuAt = 0;
   let menuTop = 0; // the first row of the window the / menu shows (it holds MENU_ROWS rows; the list behind it can be longer)
+  let menuRows = MENU_ROWS; // how many of them fit in the window, as last drawn
   let menuText = null; // the text the menu was last drawn for: a changed text starts the list again from its top
   let menuClosed = null; // the text Esc closed the menu for: typing anything else opens it again, the text is kept
   /** Every command matching what is typed, while the text is a single word starting with / (all of them; the window scrolls). */
-  const commandItems = () => (text.startsWith('/') && !/\s/.test(text) && text !== menuClosed ? menuOf.filter((c) => c.name.startsWith(text)) : []);
+  const commandItems = () => (text.startsWith('/') && !/\s/.test(text) && text !== menuClosed ? menuOf().filter((c) => c.name.startsWith(text)) : []);
   /** The @word the cursor is in (from its @ to the cursor), or null. */
   const atWord = () => {
     const c = chars();
@@ -85,7 +110,7 @@ export function createInputBox({ input, output, styler: s, status = () => '', co
   let text = '';
   let cursor = 0; // code-point index into text
   let shown = false;
-  let drawnCursorRow = 0; // rows from the box's top rule down to the cursor, as last drawn
+  let drawnCursorRow = 0; // rows from the box's first row down to the cursor, as last drawn
   let history = [];
   let historyAt = null; // index into history while walking it
   let draft = '';
@@ -105,10 +130,11 @@ export function createInputBox({ input, output, styler: s, status = () => '', co
 
   function draw() {
     const width = cols();
-    const { rows, cursorRow, cursorCol } = layout(text, cursor, width);
-    const rule = s.dim('─'.repeat(width));
-    // The status: one row, or a few (2026-12-19: a row naming the model, folder, time and tokens sits above the mode
-    // row). The last row is the main one: a hint takes its place, and it is always drawn; an empty extra row is not.
+    // While a question waits for an answer (`held`) the draft and its lists are not drawn, so they never push the question
+    // off the screen; the draft is kept and comes back.
+    const waits = held() && !asker && !picker;
+    const { rows, cursorRow, cursorCol } = layout(waits ? '' : text, waits ? 0 : cursor, width);
+    // The status: one row, or a few. The last row is the main one: a hint takes its place, and it is always drawn; an empty extra row is not.
     const said = status();
     const statusLines = (Array.isArray(said) ? said : [said]).map((l) => String(l ?? ''));
     if (hint !== null) statusLines[statusLines.length - 1] = String(hint);
@@ -119,43 +145,41 @@ export function createInputBox({ input, output, styler: s, status = () => '', co
     const fitLive = (t) => (widthOf(stripAnsi(t)) <= width - 1 ? t : [...stripAnsi(t)].slice(0, width - 2).join('') + '…');
     let top = live === null ? [] : (Array.isArray(live) ? live : [live]).map((t) => fitLive(String(t)));
     // Under the box: the / menu while a command is being typed (like Claude Code), else the status line.
-    const menu = menuItems();
+    const menu = waits ? [] : menuItems();
     if (menuText !== text) { menuText = text; menuAt = 0; menuTop = 0; }
-    if (menuAt >= menu.length) menuAt = 0;
-    if (menuAt < menuTop) menuTop = menuAt;
-    if (menuAt >= menuTop + MENU_ROWS) menuTop = menuAt - MENU_ROWS + 1;
-    menuTop = Math.max(0, Math.min(menuTop, Math.max(0, menu.length - MENU_ROWS)));
-    const nameWidth = Math.min(18, Math.max(0, ...menu.map((m) => widthOf(m.name))) + 2);
+    if (!waits && menuAt >= menu.length) menuAt = 0; // while a question waits, the place in the list is kept
+    // How many choices fit: the window's rows less the input, the empty row above it, the list's own first and last row,
+    // and one row kept free. At least one, in any window.
+    const height = Number(output.rows) || 0;
+    const fits = (most, extra = 0) => (height > 0 ? Math.max(1, Math.min(most, height - 4 - extra - rows.length)) : most);
+    const bare = height > 0 && height - 4 - rows.length < 1; // no room for the empty line above the list
+    menuRows = fits(MENU_ROWS);
+    menuTop = windowOf(menu.length, menuAt, menuTop, menuRows);
+    const list = (all) => (bare ? all.slice(1) : all);
+    const picked = () => {
+      picker.rows = fits(PICK_ROWS, 1);
+      picker.top = windowOf(picker.items.length, picker.at, picker.top, picker.rows);
+      return picker.items.slice(picker.top, picker.top + picker.rows);
+    };
     // A picker (e.g. /model) takes the place under the box: its title, then the choices, the chosen one marked.
     const below = asker
-      ? [s.bold('  ' + asker.title), asker.hidden ? s.dim('  (hidden: nothing you type is shown)') : '  › ' + [...asker.value].slice(-(width - 6)).join(''),
-        s.dim('  enter ' + (asker.hidden ? 'save' : 'next') + ' · esc cancel')]
+      ? [s.dim(RAIL), s.bold(ASK + ' ' + asker.title), s.dim(RAIL) + ' ' + (asker.hidden ? s.dim('(hidden: nothing you type is shown)') : [...asker.value].slice(-(width - 6)).join('')),
+        s.dim(FOOT + ' enter ' + (asker.hidden ? 'save' : 'next') + ' · esc cancel')]
       : picker
-      ? [s.bold('  ' + picker.title), ...picker.items.map((it, i) => {
-        const row = (i === picker.at ? '› ' : '  ') + (it.current ? '● ' : '  ') + it.label + (it.detail ? '  ' + it.detail : '');
-        const cut = [...row].slice(0, width - 3).join('');
-        return '  ' + (i === picker.at ? s.bold(cut) : s.dim(cut));
-      }), s.dim('  ↑ ↓ choose · enter select · esc cancel')]
+      // The full dot is the row Enter takes; the one in use now says so in words.
+      ? list(listRows(picked().map((it) => ({ name: it.label + (it.current ? '  (now)' : ''), about: it.detail ?? '' })), picker.at - picker.top,
+        fitStatus((picker.items.length > picker.rows ? (picker.at + 1) + ' of ' + picker.items.length + ' · ' : '') + '↑ ↓ choose · enter select · esc cancel', width - 3), { s, width, title: picker.title }))
       : menu.length
-      ? [...menu.slice(menuTop, menuTop + MENU_ROWS).map((m, k) => {
-        const i = menuTop + k;
-        // The chosen row is bold with a marker; the others show the name in plain weight and what it does dimmed, so the
-        // list reads as a list (all dim made it look empty on some terminals).
-        const room = Math.max(0, width - 5 - nameWidth);
-        const about = widthOf(m.about) > room ? [...m.about].slice(0, Math.max(0, room - 1)).join('') + '…' : m.about;
-        return i === menuAt ? '  ' + s.bold('› ' + m.name.padEnd(nameWidth) + about) : '    ' + m.name.padEnd(nameWidth) + s.dim(about);
-      }),
-      s.dim('  ' + fitStatus((menu[0].arg === 'file' ? '' : (menuAt + 1) + ' of ' + menu.length + ' · ') + '↑ ↓ choose · tab or enter pick · esc close', width - 3))]
+      ? list(listRows(menu.slice(menuTop, menuTop + menuRows), menuAt - menuTop, fitStatus((menu[0].arg === 'file' ? '' : (menuAt + 1) + ' of ' + menu.length + ' · ') + '↑ ↓ choose · tab or enter pick · esc close', width - 3), { s, width }))
       : statusRows;
     // The box redraws by moving UP to its first row, so it must never be taller than the window: rows that scrolled
     // off the top cannot be reached and would be left behind as a stale copy. The live rows give way, from the top.
-    const height = Number(output.rows) || 0;
     // With no room at all, no live row is drawn (keeping one would make the box taller than the window).
-    const room = height - 1 - (rows.length + 2 + below.length);
+    const room = height - 1 - (rows.length + 1 + below.length);
     if (height > 0 && top.length) top = room > 0 ? top.slice(-room) : [];
-    let body = [...top, rule, ...rows.map((r, i) => (i === 0 ? s.bold(r.slice(0, 2)) + r.slice(2) : r)), rule, ...below].join('\r\n');
+    let body = [...top, '', ...rows.map((r, i) => (i === 0 ? s.bold(r.slice(0, 2)) + r.slice(2) : r)), ...below].join('\r\n');
     // From the last row up to the cursor's row, then to its column.
-    const fromBottom = rows.length + 1 + below.length - (1 + cursorRow);
+    const fromBottom = rows.length + below.length - (1 + cursorRow);
     body += `${ESC}[${fromBottom}A\r` + (cursorCol ? `${ESC}[${cursorCol}C` : '');
     // 2026-12-19: what is on screen already is not written again (the live rows are set ten times a second while a task
     // runs; a waiting question or a plan that has not changed is the same text every time).
@@ -238,7 +262,8 @@ export function createInputBox({ input, output, styler: s, status = () => '', co
     // An open picker takes every key first: ↑ ↓ move, Enter selects, Esc or Ctrl-C cancels.
     if (picker) {
       const p = picker;
-      if (key.name === 'up' || key.name === 'down') { p.at = (p.at + (key.name === 'up' ? -1 : 1) + p.items.length) % p.items.length; draw(); return; }
+      const to = moveIn(key, p.at, p.items.length, p.rows);
+      if (to !== null) { p.at = to; draw(); return; }
       if (key.name === 'return' || key.name === 'enter') { picker = null; draw(); p.resolve(p.items[p.at]); return; }
       if (key.name === 'escape' || (key.ctrl && key.name === 'c')) { picker = null; draw(); p.resolve(null); return; }
       return;
@@ -269,7 +294,8 @@ export function createInputBox({ input, output, styler: s, status = () => '', co
       }
       set(m.name + (m.arg === 'none' ? '' : ' '));
     };
-    if (menu.length && (name === 'up' || name === 'down')) { menuAt = (menuAt + (name === 'up' ? -1 : 1) + menu.length) % menu.length; draw(); return; }
+    const to = menu.length ? moveIn(key, menuAt, menu.length, menuRows) : null;
+    if (to !== null) { menuAt = to; draw(); return; }
     if (menu.length && name === 'tab') { pick(menu[menuAt]); menuAt = 0; draw(); return; }
     if (menu.length && (name === 'return' || name === 'enter') && !key.meta && !key.shift) {
       const m = menu[menuAt];
@@ -304,7 +330,7 @@ export function createInputBox({ input, output, styler: s, status = () => '', co
     else if (name === 'down') { if (!moveVertical(1)) walkHistory(1); }
     else if (name === 'tab') {
       if (text.startsWith('/') && !text.includes(' ')) {
-        const hits = menuOf.map((c) => c.name).filter((c) => c.startsWith(text));
+        const hits = menuOf().map((c) => c.name).filter((c) => c.startsWith(text));
         if (hits.length === 1) set(hits[0] + ' ');
         else if (hits.length > 1) hint = hits.join('  ');
       }
@@ -361,7 +387,7 @@ export function createInputBox({ input, output, styler: s, status = () => '', co
     pick(title, items, at = 0) {
       if (closed || !items.length) return Promise.resolve(null);
       return new Promise((resolve) => {
-        picker = { title, items, at: Math.max(0, Math.min(items.length - 1, at)), resolve };
+        picker = { title, items, at: Math.max(0, Math.min(items.length - 1, at)), top: 0, rows: PICK_ROWS, resolve };
         draw();
       });
     },

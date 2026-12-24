@@ -19,8 +19,11 @@ import { createLiveTiles, imageProtocol } from './signup-viewer.mjs';
 import { ACP_AGENTS, ADAPTER_PACKAGE, EFFORT_WORDS, OFFER_ORDER, agentReadiness, agentTag, onPath } from './acp-client.mjs';
 import { agentBadge } from './agent-logos.mjs';
 import { logoRows } from './logo.mjs';
-import { TITLE, answerLine, contextLine, fmtSecs, renderCompact, renderRun, safe, splitAnswer, stepSecs, styler, youBlock } from './ui.mjs';
-import { collapse, createRunView, diffRows, diffSummary, finalPlan, lostLine, planRows, runSummary, sessionLine, stageLabel, stepDetail, stepHead } from './live-view.mjs';
+import { answersFor, deedOf, detailRows, drawable, finishRows, foldRows, footLine, hang, keyRows, lastWords, LOST, lostRows, NODE, noteRows, pinRows, planEnd, questionOf, questionRows, RAIL, sizeOf, stepRows, workingRow, YOU, youRows, spelled } from './look.mjs';
+/** Said when the words of a question reached the length where the harness cuts them. */
+const LONG_ASK = 'this is long and may be cut: its end may not be shown here';
+import { TITLE, answerLine, charWidth, contextLine, fmtSecs, renderCompact, renderRun, safe, splitAnswer, stepSecs, styler, wrapDisplay } from './ui.mjs';
+import { DONE_STATES, createRunView, diffRows, diffSummary, lostLine, planRows, runSummary, stageLabel, stepDetail, stepHead } from './live-view.mjs';
 import { mismatchText, worldReport } from './world.mjs';
 import { MAX_PRACTICE, practiceLines } from './practice.mjs';
 import { turnOf } from './sessions.mjs';
@@ -102,8 +105,12 @@ export const REPL_COMMANDS = [
 export const MENU_FIRST = ['/model', '/effort', '/status', '/steps', '/details', '/resume', '/compact', '/help'];
 /** The first clause of a description: what the / menu shows (the full text stays in /help). */
 export const oneLine = (about) => { const cut = about.split(/;| \(|: /)[0]; return cut.length >= 12 ? cut : about; };
-export const menuCommands = () => {
-  const all = REPL_COMMANDS.map(([c, about]) => ({ name: c.split(' ')[0], about: oneLine(about), arg: / \[/.test(c) ? 'optional' : / \S/.test(c) ? 'required' : 'none' }));
+/** Commands whose value is one of a known list: with no value typed, the session shows the list to choose from. */
+export const CHOOSE_FROM_LIST = Object.freeze(['/resume', '/restore', '/agent', '/forget', '/forget-rule', '/forget-tool', '/forget-gate', '/revoke-grant']);
+/** `yours`: the custom commands of this project and your own folder; they come after the first ones, a built-in name always wins. */
+export const menuCommands = (yours = []) => {
+  const builtin = REPL_COMMANDS.map(([c, about]) => ({ name: c.split(' ')[0], about: oneLine(about), arg: / \[/.test(c) || CHOOSE_FROM_LIST.includes(c.split(' ')[0]) ? 'optional' : / \S/.test(c) ? 'required' : 'none' }));
+  const all = [...yours.filter((c) => !builtin.some((b) => b.name === '/' + c.name)).map((c) => ({ name: '/' + safe(c.name), about: safe(c.description ?? '').replace(/\s+/g, ' ') || 'your own command', arg: c.hint ? 'required' : 'none' })), ...builtin];
   const first = MENU_FIRST.map((n) => all.find((c) => c.name === n)).filter(Boolean);
   return [...first, ...all.filter((c) => !first.includes(c))];
 };
@@ -200,7 +207,12 @@ export function timingLine(timing) {
 export function banner(info, mode, out = {}) {
   const s = styler(mode.color);
   const session = info.session ? safe(info.session).slice(0, 8) : null;
-  const side = [
+  // On a terminal three short rows (look.mjs); elsewhere the four rows a script may read.
+  const side = out.isTTY ? [
+    s.bold('Scarloop') + ' ' + s.dim(safe(info.version ?? '')),
+    s.dim(safe(info.model ?? 'Sarvam') + (info.local ? ', on this computer' : ', workspace ' + safe(info.workspace ?? 'unknown').slice(0, 8)) + (session ? ' · session ' + session : '')),
+    s.dim(info.project ? safe(tildePath(info.project)) : 'no project folder: notes and the web only'),
+  ] : [
     s.bold('Scarloop') + ' ' + s.dim(safe(info.version ?? '')),
     s.dim(safe(info.model ?? 'Sarvam')),
     s.dim((info.local ? 'on this computer, no server' : 'workspace ' + safe(info.workspace ?? 'unknown').slice(0, 8)) + (session ? '  ·  session ' + session : '')),
@@ -243,27 +255,41 @@ export function matchFiles(all, query) {
 // 2026-12-19: diffSummary, diffRows and planRows moved to live-view.mjs (the run's view); re-exported here unchanged.
 export { diffRows, diffSummary, planRows };
 
-/** Visible width of a styled string (escape codes take no columns). */
-const visible = (t) => [...t.replace(/\u001b\[[0-9;]*m/g, '')].length;
-/** A styled line split on spaces into rows no wider than `width`; a word longer than a row is cut. Leading spaces stay. */
+/** A styled line as parts: an escape code (no columns), or one character with its columns. A picture sign's variant mark is
+ * counted as a column, since many terminals draw the sign wide with it: a row may end early, but never runs over. */
+const partsOf = (t) => [...t.matchAll(/\u001b\[[0-9;]*m|[^]/gu)].map(([p]) => ({ p, w: p.length > 1 && p[0] === '\u001b' ? 0 : p === '\ufe0f' ? 1 : charWidth(p) }));
+/** Visible width of a styled string, in columns (escape codes take none, a wide letter two). */
+const visible = (t) => partsOf(t).reduce((n, x) => n + x.w, 0);
+/**
+ * A styled line split on spaces into rows no wider than `width` columns; a word longer than a row is cut. Leading spaces
+ * stay, up to half a row (a deeper indent would leave the words no room), and a tab counts as the spaces it takes.
+ */
 export function wrapWords(line, width) {
-  if (!Number.isFinite(width) || visible(line) <= width) return [line];
-  const lead = /^ */.exec(line)[0];
+  if (!Number.isFinite(width)) return [line];
+  if (line.includes('\t')) line = line.replace(/\t/g, '    ');
+  if (visible(line) <= width) return [line];
+  const spaces = /^ */.exec(line)[0].length;
+  const lead = ' '.repeat(Math.min(spaces, Math.floor(width / 2)));
+  const room = Math.max(2, width - lead.length);
   const rows = [];
   let row = lead;
-  for (const word of line.slice(lead.length).split(' ')) {
+  for (const word of line.slice(spaces).split(' ')) {
     const w = visible(word);
     const sep = row.trim() ? ' ' : '';
     if (visible(row) + sep.length + w <= width) { row += sep + word; continue; }
     if (row.trim()) rows.push(row);
-    if (w <= width - lead.length) { row = lead + word; continue; }
-    // A word wider than the row: cut it (only plain words are cut, so no escape code is split).
-    let rest = word;
-    while (visible(rest) > width - lead.length) { rows.push(lead + rest.slice(0, width - lead.length)); rest = rest.slice(width - lead.length); }
-    row = lead + rest;
+    if (w <= room) { row = lead + word; continue; }
+    // A word wider than the row: cut it between characters, never inside an escape code.
+    row = lead;
+    let used = 0;
+    for (const x of partsOf(word)) {
+      if (used > 0 && used + x.w > room) { rows.push(row); row = lead; used = 0; }
+      row += x.p;
+      used += x.w;
+    }
   }
   if (row.trim()) rows.push(row);
-  return rows;
+  return rows.length ? rows : [''];
 }
 
 /** The status line under the input box. */
@@ -295,29 +321,45 @@ export const agentModeOf = (runMode) => (runMode === 'ask' ? 'ask' : runMode ===
 /** The name a person reads for who does the tasks: "Scarloop", an outside agent's label, else the name itself. */
 export const agentLabelOf = (name) => (name === 'scarloop' ? 'Scarloop' : Object.hasOwn(ACP_AGENTS, name) ? ACP_AGENTS[name].label : String(name));
 
-export function shortcutsText(mode) {
+export function shortcutsText(mode, width = null) {
   const s = styler(mode.color);
   const rows = [['enter', 'send'], ['shift+enter / option+enter', 'new line'], ['shift+tab', 'mode: full auto → ask before changes → read only'], ['↑ ↓', 'move between lines, or earlier messages'],
     ['tab', 'finish a /command'], ['@path', 'attach a project file'], ['esc', 'clear the text, or stop a running task'], ['ctrl+o', 'show all of the last detail that was cut short'],
     ['ctrl+c twice', 'leave (ctrl+d on an empty line too)'], ['/help', 'every command']];
+  if (width) return ['', ...keyRows(rows, { s, width })].join('\n'); // on a terminal: wrapped to its width
   return ['', ...rows.map(([k, w]) => '  ' + s.bold(k.padEnd(28)) + s.dim(w)), ''].join('\n');
 }
 
-export function helpText(mode, yours = [], project = []) {
+export function helpText(mode, yours = [], project = [], width = null) {
   const s = styler(mode.color);
-  return ['', s.bold('commands'), ...REPL_COMMANDS.map(([c, w]) => '  ' + c.padEnd(12) + s.dim(w)),
-    ...(yours.length ? ['', s.bold('your commands'), ...yours] : []), ...(project.length ? ['', s.bold('project commands'), ...project] : []), '', s.dim('  anything else is a task, e.g.  write a note named todo with 3 things to buy'),
-    s.dim('  @path attaches a project file  ·  end a line with \\ (or Shift/Option+Enter) for more lines  ·  Esc or Ctrl-C stops a running task'), ''].join('\n');
+  return ['', s.bold('commands'), ...(width ? keyRows(REPL_COMMANDS, { s, width, bold: false }) : REPL_COMMANDS.map(([c, w]) => '  ' + c.padEnd(12) + s.dim(w))),
+    ...(yours.length ? ['', s.bold('your commands'), ...yours] : []), ...(project.length ? ['', s.bold('project commands'), ...project] : []), '', ...['anything else is a task, e.g.  write a note named todo with 3 things to buy',
+      '@path attaches a project file  ·  end a line with \\ (or Shift/Option+Enter) for more lines  ·  Esc or Ctrl-C stops a running task']
+      .flatMap((l) => (width ? wrapDisplay(l, width - 3) : [l])).map((l) => s.dim('  ' + l)), ''].join('\n');
 }
 
 /**
  * Run the session. `runTask(prompt)` returns the harness response ({status, body}); `audit()` returns {stdout, stderr}.
  * Resolves when the person leaves.
  */
-export async function startRepl({ input, output, mode, info, runTask, audit, session = null, settings = null, refine = null, practice = null, lessons = null, rules = null, tools = null, skills = null, improve = null, cancel = null, models = null, effortLevels = null, login = null, connect = null, modelSettings = null, mcp = null, answer = null, agents = null, subagents = null, schedules = null, helpers = null, reattach = null, checkpoints = null, grants = null, steps = null, procedure = null, notesDir = null, memoryRuntime = null, accountsHome = null, scarloopHome = null, signup = null, acpRun = null, acpAgents = null, commands = null, findCommand = onPath, sandboxNotice = null, setInterval: si = setInterval, clearInterval: ci = clearInterval, now = () => new Date(), clock = () => performance.now(), env = process.env }) {
+export async function startRepl({ input, output: terminal, mode, info, runTask, audit, session = null, settings = null, refine = null, practice = null, lessons = null, rules = null, tools = null, skills = null, improve = null, cancel = null, models = null, effortLevels = null, login = null, connect = null, modelSettings = null, mcp = null, answer = null, agents = null, subagents = null, schedules = null, helpers = null, reattach = null, checkpoints = null, grants = null, steps = null, procedure = null, notesDir = null, memoryRuntime = null, accountsHome = null, scarloopHome = null, signup = null, acpRun = null, acpAgents = null, commands = null, findCommand = onPath, sandboxNotice = null, setInterval: si = setInterval, clearInterval: ci = clearInterval, now = () => new Date(), clock = () => performance.now(), env = process.env }) {
   const s = styler(mode.color);
+  // A terminal that cannot show the line's characters gets plain ones of the same width (look.mjs).
+  const output = terminal.isTTY ? drawable(terminal, env) : terminal;
+  const cols = () => Math.max(20, Number(output.columns) || 80);
+  // What a yes covers is never swapped for a look-alike there: such a character is spelled out (look.mjs spelled).
+  const exact = output === terminal ? (t) => t : spelled;
+  // While a task runs on a terminal, everything it prints hangs on the line (look.mjs hang); put() is for rows look.mjs
+  // made itself, which carry their own marks. Nothing the model, a tool or an outside agent wrote goes through put() raw.
+  let hung = false;
   // While the box is on screen (a task is running), output goes above it; otherwise straight to the terminal.
-  const write = (t) => (box?.shown ? box.print(t) : output.write(t));
+  const show = (t) => {
+    if (asking?.printed) asking.moved = true; // the question is no longer right above its answers
+    if (box?.shown) box.print(t); else output.write(t);
+  };
+  const look = () => ({ s, width: cols(), wrap: wrapWords });
+  const write = (t) => show(hung ? hang(t.endsWith('\n') ? t.slice(0, -1) : t, look()) + (t.endsWith('\n') ? '\n' : '') : t);
+  const put = (rows) => { if (rows.length) show(rows.join('\n') + '\n'); };
   // The terminal's title says the state of the session: working, needs you, done. Set when the state CHANGES (never
   // every tick), only on a terminal and not under SCARLOOP_PLAIN; the text is fixed words, no colour.
   let titleNow = null;
@@ -340,6 +382,11 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
   let asking = null; // { id, token } while a step waits for the person's yes or no
   // `always` allows the step AND remembers this exact command line for this project (it is not asked again). A step
   // that cannot be undone is never remembered: `a` is a yes to this one call.
+  // What you said, kept on the line under the question; with the question again when something was printed between them.
+  const ruling = (q, said, note = null) => {
+    const words = note ?? (said === 'no' ? null : q.remembered ? 'and always in this project (/grants lists it)' : q.irreversible ? 'this once: it cannot be undone, so it is never remembered' : null);
+    put(noteRows(YOU, 'you said ' + said + (words ? ', ' + words : '') + (q.moved ? '  to: ' + (q.title ?? '') : ''), look()));
+  };
   const reply = (choice) => {
     const q = asking;
     asking = null;
@@ -351,19 +398,30 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
     if (typeof q.resolve === 'function') {
       const yes = choice === true || choice === 'always';
       setTitle('working');
-      write('    ' + (yes ? '✓ allowed' + (choice === 'always' ? ' (this once: an outside agent\'s questions are never remembered)' : '') : s.bold('✗') + ' refused by you') + '\n');
+      if (box) ruling(q, yes ? 'yes' : 'no', choice === 'always' ? 'this once: an outside agent\'s questions are never remembered' : null);
+      else write('    ' + (yes ? '✓ allowed' + (choice === 'always' ? ' (this once: an outside agent\'s questions are never remembered)' : '') : s.bold('✗') + ' refused by you') + '\n');
       q.resolve(yes);
       refreshLive();
       box?.show();
       return;
     }
     const allow = q.irreversible && choice === 'always' ? true : choice;
+    q.remembered = allow === 'always';
     setTitle('working');
-    write('    ' + (allow === 'always' ? '✓ allowed, and remembered for this project (/grants lists it)'
+    if (box) ruling(q, allow === false ? 'no' : 'yes');
+    else write('    ' + (allow === 'always' ? '✓ allowed, and remembered for this project (/grants lists it)'
       : allow ? (q.irreversible ? '✓ allowed once (it cannot be undone, so it is never remembered)' : '✓ allowed') : s.bold('✗') + ' refused by you') + '\n');
     Promise.resolve(answer?.({ cancelToken: q.token, id: q.id, allow: Boolean(allow), ...(allow === 'always' ? { remember: true } : {}) })).catch(() => {});
     refreshLive();
     box?.show();
+  };
+  /** A second question takes the place of one still waiting: that one can no longer be answered here, and that is said. */
+  const unanswered = () => {
+    const q = asking;
+    if (!q?.printed) return;
+    asking = null;
+    put(noteRows(LOST, 'not answered: another question came first  (' + (q.title ?? '') + ')', look()));
+    q.resolve?.(false);
   };
   let fileCache = null;
   // P2 /goal: the session's objective, gates and autonomous limits (saved beside the session, so resume keeps them).
@@ -505,8 +563,13 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
     ring('ask');
     // The question is built by acpRunOnce from the agent's mark (or picture) and plain() text, so it is written as is.
     if (!box) { write('  ' + s.bold('?') + ' ' + question + '\n    ' + s.bold('✗') + ' refused: nobody can answer here (not a terminal)\n'); resolve(false); return; }
-    asking = { id: 'acp', token: null, irreversible: false, resolve, title: String(question).replace(/\u001b\[[0-9;?]*[A-Za-z]/g, '').split('\n')[0] };
-    write('  ' + s.bold('?') + ' ' + question + '\n');
+    const words = exact(String(question).replace(/\u001b\[[0-9;?]*[A-Za-z]/g, ''));
+    unanswered();
+    asking = { id: 'acp', token: null, irreversible: false, resolve, title: words.split('\n')[0] };
+    // The harness cuts an outside agent's words at 300 characters (harness.mjs); a question that long says so.
+    if ([...words].length >= 300) put(noteRows('!', LONG_ASK, look()));
+    put(questionRows(words, look()));
+    asking.printed = true;
     refreshLive();
     box.show();
   });
@@ -572,17 +635,18 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
   let contextNote = null;
   let onLine = () => {};
   let leave = () => {};
+  let menuCache = null;
   const box = useBox ? createInputBox({
-    input, output, styler: s, status: () => [
-      // 2026-12-19: the row above the mode row: the model in use, the working folder, this task's time (or the last one's) and the
-      // session's tokens. Tokens are the model's own count, known when a task ends (the harness reports them in the result).
-      sessionLine({ model: model ?? info.model ?? null, folder: info.project ? tildePath(info.project) : null,
-        tokens: turns.reduce((n, t) => n + (Number(t.tokens) || 0), 0),
-        elapsedMs: runClock.at !== null ? clock() - runClock.at : runClock.last, busy: runClock.at !== null }),
-      statusLine({ busy, context: contextNote, queued: queued !== null, runMode, asking: asking === null ? false : asking.kind === 'offer' ? 'offer' : asking.resolve ? 'acp' : asking.irreversible ? 'once' : true, goal: openObjective(), agent: agentChoice === 'scarloop' ? null : agentLabelOf(agentChoice), offer: asking?.kind === 'offer' ? agentLabelOf(asking.name) : null }),
+    input, output, styler: s, held: () => asking !== null && asking.kind !== 'offer', status: () => [
+      // One row (look.mjs). The model and the folder are on the start screen and in /status; a task's time and tokens in its last row.
+      footLine({ busy, context: contextNote, queued: queued !== null, runMode, asking: asking === null ? false : asking.kind === 'offer' ? 'offer' : asking.resolve ? 'acp' : asking.irreversible ? 'once' : true, goal: openObjective(), agent: agentChoice === 'scarloop' ? null : agentLabelOf(agentChoice), offer: asking?.kind === 'offer' ? agentLabelOf(asking.name) : null }),
     ],
     // The / menu: every command with what it does; [x] is an optional value, N a required one.
-    commands: menuCommands(),
+    // The custom commands are in it too, read again at most every 5 s.
+    commands: () => {
+      if (!menuCache || Date.now() - menuCache.at > 5000) menuCache = { at: Date.now(), list: menuCommands(commands && commandsOn() ? listed().commands : []) };
+      return menuCache.list;
+    },
     // The @ menu: the project's files, read again at most every 5 s.
     files: info.project ? (query) => {
       if (!fileCache || Date.now() - fileCache.at > 5000) fileCache = { at: Date.now(), list: projectFiles(info.project) };
@@ -599,7 +663,7 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
         asking = null;
         if (a === 'y' || a === 'yes' || a === 'n' || a === 'no') { echo(message); answerOffer(name, a.startsWith('y')); box.show(); return; }
       }
-      echo(message);
+      if (message.trim()) echo(message);
       onLine(message);
     },
     onKey: (key, str) => {
@@ -615,7 +679,11 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
         const yes = str === 'y' || str === 'Y' || key.name === 'return' || key.name === 'enter';
         const no = str === 'n' || str === 'N' || key.name === 'escape';
         const always = str === 'a' || str === 'A';
-        if (always) reply('always');
+        const answers = answersFor(askKind());
+        const enter = key.name === 'return' || key.name === 'enter';
+        if (key.name === 'up' || key.name === 'down') { asking.at = ((asking.at ?? 0) + (key.name === 'up' ? -1 : 1) + answers.length) % answers.length; refreshLive(); box.show(); }
+        else if (always) reply('always');
+        else if (enter) reply(answers[asking.at ?? 0][2]); // the answer with the full dot: yes, until the arrows move it
         else if (yes || no) reply(yes);
         else if (key.ctrl && key.name === 'c') { reply(false); stop(); }
         return true;
@@ -635,7 +703,7 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       if (busy) { if (key.name === 'escape' || (key.ctrl && key.name === 'c')) { stop(); return true; } return false; }
       // Shift+Tab: the next run mode (full auto → ask before changes → read only).
       if (key.name === 'tab' && key.shift) { runMode = RUN_MODE_ORDER[(RUN_MODE_ORDER.indexOf(runMode) + 1) % RUN_MODE_ORDER.length]; box.show(); return true; }
-      if (str === '?' && box.text === '') { box.hide(); write(shortcutsText(mode) + '\n'); box.show(); return true; }
+      if (str === '?' && box.text === '') { box.hide(); write(shortcutsText(mode, cols()) + '\n'); box.show(); return true; }
       return false;
     },
     onClose: () => leave(),
@@ -646,7 +714,7 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
   // On a terminal it is a block so it is easy to find when scrolling back; elsewhere it is the plain "› " line.
   const wallTime = () => { const d = now(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
   const echo = (message) => write(box
-    ? youBlock(message, { s, width: Number(output.columns) || 80, time: wallTime() }) + '\n'
+    ? '\n' + youRows(message, { s, width: cols(), time: wallTime() }).join('\n') + '\n'
     : message.split('\n').map((l, i) => (i === 0 ? s.bold('› ') : '  ') + safe(l)).join('\n') + '\n');
   // A resumed session brings its earlier turns: your messages become context again, its tokens count toward /cost.
   const turns = session ? [...session.turns] : [];
@@ -669,9 +737,9 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
     if (!lastCut) { write(s.dim('  nothing was cut: every step is shown whole') + '\n'); return; }
     write(s.dim('  ── all of ──') + '\n' + lastCut.head + '\n' + lastCut.rows.join('\n') + '\n' + s.dim('  ── end ──') + '\n');
   };
-  /** The waiting question as the pinned rows show it (live-view.mjs askRows), or null. The first-run offer is not one. */
-  const askCard = () => (asking && asking.kind !== 'offer'
-    ? { kind: asking.resolve ? 'acp' : asking.irreversible ? 'once' : 'step', title: asking.title ?? '' } : null);
+  const askKind = () => (asking.resolve ? 'acp' : asking.irreversible ? 'once' : 'step');
+  /** The waiting question as the pinned rows show it (look.mjs askPin), or null. The first-run offer is not one. */
+  const askCard = () => (asking && asking.kind !== 'offer' ? { kind: askKind(), title: asking.title ?? '', moved: asking.moved === true, at: asking.at ?? 0 } : null);
   let pending = []; // the earlier lines of a multi-line message
   /** Continue on another session (a new branch, or one opened by /resume): its turns, goal and compaction. */
   const switchTo = (next) => {
@@ -694,8 +762,8 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
     const head = banner({ ...info, session: session?.id }, mode, { isTTY: Boolean(output.isTTY), columns: Number(output.columns) || 0, env }) + '\n';
     const rows = Number(output.rows) || 0;
     const used = head.split('\n').length - 1;
-    if (!box || rows < used + 6) { write(head); return; }
-    write('\n'.repeat(rows - 1) + '\u001b[H' + head + `\u001b[${rows - 3};1H`);
+    if (!box || rows < used + 5) { write(head); return; }
+    write('\n'.repeat(rows - 1) + '\u001b[H' + head + `\u001b[${rows - 2};1H`);
   };
   fresh();
   if (session && turns.length) write(s.dim(`  resumed: ${turns.length} earlier ${turns.length === 1 ? 'task' : 'tasks'}, last: ${safe(turns.at(-1).task).slice(0, 60)}`) + '\n\n');
@@ -725,8 +793,8 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       // pinned plan, one row per running call (the working row when none runs), a waiting question and a queued
       // message (live-view.mjs), never more than the window has room for.
       let on = true;
-      const frame = () => run.rows({ s, width: Number(output.columns) || 80, maxRows: Math.max(3, (Number(output.rows) || 24) - 8), tick: i,
-        frame: liveFrame(i, doing, secs(), s), ask: askCard(), queued });
+      const frame = () => pinRows(run, { s, width: cols(), maxRows: Math.max(3, (Number(output.rows) || 24) - 6), tick: i, now: clock(),
+        frame: workingRow(i, doing, secs(), { s, width: cols() }), ask: askCard(), queued });
       const tickEvery = () => si(() => { i += 1; box.setLive(frame()); }, 100);
       let t = tickEvery();
       box.setLive(frame());
@@ -736,7 +804,7 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
         // them again until resume(), which the run calls when a call or a question comes after answer text.
         stop: () => { if (!on) return; on = false; ci(t); box.setLive(null); },
         resume: () => { if (on) return; on = true; t = tickEvery(); box.setLive(frame()); },
-        step: (e, ms) => write(stepLine(e, ms) + '\n'),
+        step: (e, ms) => put(stepLine(e, ms)),
         set: (text) => { change('tool', text); if (on) box.setLive(frame()); },
         stage: (name, text) => { change(name, text); if (on) box.setLive(frame()); },
         finish,
@@ -761,11 +829,18 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
   // terminal the plan is pinned above the input, so it is not printed again under every plan.update, and detail longer
   // than a few rows is cut (ctrl+o prints it whole). Elsewhere (a pipe, a script) everything is printed, as before.
   const stepLine = (e, ms = null) => {
+    if (box) {
+      // A plan the harness took is on screen already (pinned): no row of its own. One it refused is said like any other step.
+      if (e.tool === 'plan.update' && DONE_STATES.includes(e.state)) return [];
+      const o = { s, width: cols() };
+      const rows = stepRows(e, ms, o);
+      const detail = detailRows(e, o);
+      const cut = foldRows(detail, o);
+      if (cut.cut) lastCut = { head: rows.join('\n'), rows: detail };
+      return [...rows, ...cut.rows];
+    }
     const head = stepHead(e, ms, s);
-    const detail = stepDetail(e, s, Math.max(30, (Number(output.columns) || 80) - 2), { plan: !box });
-    const shown = box ? collapse(detail, s) : { rows: detail, cut: 0 };
-    if (shown.cut) lastCut = { head, rows: detail };
-    return [head, ...shown.rows].join('\n');
+    return [head, ...stepDetail(e, s, Math.max(30, (Number(output.columns) || 80) - 2), { plan: true })].join('\n');
   };
   // `tools` says whether the harness names its stages (then the next stage event, not a guess, says what comes after a step).
   // `run` (live-view.mjs) pairs each finished call with its own start, so several calls at once keep their own times.
@@ -913,8 +988,44 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
     return screens;
   };
 
+  /**
+   * The choices for a command of CHOOSE_FROM_LIST typed with no value: { title, items: [{ label, detail, value }] }, or
+   * null when the session has nothing to list (the command then says so itself, as before).
+   */
+  const choicesFor = async (name) => {
+    const numbered = (rows, title, label) => ({ title, items: rows.map((x, n) => ({ label: safe(label(x, n)).replace(/\s+/g, ' ').slice(0, 60), value: String(n + 1) })) });
+    if (name === '/resume') {
+      const flat = (nodes) => nodes.flatMap((x) => [x, ...flat(x.children ?? [])]);
+      const saved = flat(session?.tree?.() ?? []).filter((x) => x.id !== session?.id && x.turns > 0).sort((a, b) => (b.mtime ?? 0) - (a.mtime ?? 0));
+      return { title: 'continue which session?', none: 'no other saved session yet', items: saved.map((x) => ({ label: x.id.slice(0, 8), value: x.id,
+        detail: (x.at ? String(x.at).slice(0, 10) + '  ' : '') + x.turns + (x.turns === 1 ? ' task  ' : ' tasks  ') + safe(x.first).replace(/\s+/g, ' ').slice(0, 80) })) };
+    }
+    if (name === '/restore' && checkpoints) {
+      return { title: 'put the files back as they were before which change?', none: 'no checkpoints yet: one is kept before every file the AI writes or edits', items: [...checkpoints.list()].reverse().map((c) => ({ label: String(c.seq), value: String(c.seq),
+        detail: String(c.at ?? '').slice(0, 16).replace('T', ' ') + ' UTC  ' + safe(c.files.map((f) => f.path).join(', ')) })) };
+    }
+    if (name === '/agent') {
+      let r;
+      try { r = acpAgents ? await acpAgents() : null; } catch { r = null; }
+      const ready = (r?.status === 200 && Array.isArray(r.body?.agents) ? r.body.agents : []).filter((a) => a?.installed === true && typeof a.name === 'string' && Object.hasOwn(ACP_AGENTS, a.name));
+      if (!ready.length) return null; // nothing to choose between: the list says what is not installed
+      return { title: 'who does your tasks?', items: [{ label: 'scarloop', value: 'scarloop', detail: 'Scarloop\'s own agent', current: agentChoice === 'scarloop' },
+        ...ready.map((a) => ({ label: a.name, value: a.name, detail: safe(typeof a.label === 'string' && a.label ? a.label : agentLabelOf(a.name)), current: agentChoice === a.name }))] };
+    }
+    if (name === '/forget') return { ...numbered(lessons?.load() ?? [], 'remove which lesson?', (l) => l.text), none: 'no lessons yet' };
+    if (name === '/forget-rule' && rules) return { ...numbered(rules.kept(), 'remove which rule?', (k) => k.name), none: 'no kept rules yet' };
+    if (name === '/forget-tool' && tools) return { ...numbered(tools.kept(), 'remove which tool?', (t) => t.row.name), none: 'no learned tools yet' };
+    if (name === '/forget-gate') return { ...numbered(goal?.gates ?? [], 'remove which gate?', (g) => g), none: 'no gates yet' };
+    if (name === '/revoke-grant' && grants) {
+      const all = await grants.list();
+      const open = all.map((g, n) => ({ g, n })).filter(({ g }) => g.active !== false && g.revokedAt == null);
+      return { title: 'stop remembering which command?', none: 'no remembered commands', items: open.map(({ g, n }) => ({ label: safe(Array.isArray(g.args) ? [g.command, ...g.args].join(' ') : g.command).replace(/\s+/g, ' ').slice(0, 60), value: String(n + 1) })) };
+    }
+    return null;
+  };
+
   const handle = async (line) => {
-    const task = line.trim();
+    let task = line.trim();
     // The answer to 'run this project command? The question is closed whatever the answer. A yes is exactly one line
     // whose trimmed, lower-cased text is 'y' or 'yes' (a paste of several lines never is); it runs only when the yes
     // is saved, else the reason is said and nothing is sent. Every other answer is 'not run' and sends nothing; then
@@ -953,6 +1064,18 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       const w = /^\/([a-z0-9-]+)(?=\s|$)/.exec(task);
       const named = w !== null && (BUILTIN_COMMANDS.includes(w[1]) || (commands && commandsOn() && listed().commands.some((x) => x.name === w[1])));
       if (!named || line.includes('\n')) return;
+    }
+    // On a terminal, a command whose value is one of a known list never makes you type it: you choose it, then it runs
+    // exactly as if it had been typed.
+    if (box && CHOOSE_FROM_LIST.includes(task)) {
+      let c = null;
+      try { c = await choicesFor(task); } catch (error) { write('  ' + s.bold('✗') + ' ' + safe(error?.message ?? String(error)) + '\n'); return; }
+      if (c && !c.items.length) { write(s.dim('  ' + c.none) + '\n'); return; }
+      if (c) {
+        const chosen = await box.pick(c.title, c.items, Math.max(0, c.items.findIndex((x) => x.current)));
+        if (!chosen) { write(s.dim('  nothing chosen, nothing changed') + '\n'); return; }
+        task += ' ' + chosen.value;
+      }
     }
     if (procedurePending && !task.startsWith('/')) {
       const p = procedurePending;
@@ -1010,7 +1133,7 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
     if (procedurePending) procedurePending = null;
     if (task === '/details') {
       if (!last) { write(s.dim('  nothing yet: /details shows the full view of the last task') + '\n'); return; }
-      write(renderRun(last.body, last.task, mode) + '\n');
+      write(renderRun(last.body, last.task, mode) + (box && last.timing ? s.dim('  ' + timingLine(last.timing)) + '\n' : '') + '\n');
       return;
     }
     const pick = /^\/model(?: (\S+))?$/.exec(task);
@@ -1186,7 +1309,7 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       // m10: your own commands and the project's under their own headings.
       const all = commands && commandsOn() ? listed().commands : [];
       const lineOf = (c) => '  /' + safe(c.name) + '  ' + safe(c.description || c.path);
-      write(helpText(mode, all.filter((c) => c.scope === 'home').map(lineOf), all.filter((c) => c.scope !== 'home').map(lineOf)) + '\n');
+      write(helpText(mode, all.filter((c) => c.scope === 'home').map(lineOf), all.filter((c) => c.scope !== 'home').map(lineOf), box ? cols() : null) + '\n');
       return;
     }
     if (task === '/clear') { if (box) fresh(); else write('\u001b[2J\u001b[H'); return; }
@@ -1761,8 +1884,11 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
   };
 
   /** One task on screen: its steps as they land, the answer, the checks. `start(onEvent)` runs it (or, P1, rejoins it). */
-  const runLive = async (task, start) => {
+  const runLive = async (task, start) => { try { return await runLine(task, start); } finally { hung = false; } };
+  const runLine = async (task, start) => {
     const run = createRunView({ clock }); // 2026-12-19: what this run reported: its plan, its running calls, the files it changed
+    hung = Boolean(box);
+    if (box) put([s.dim(RAIL)]);
     runClock.at = clock();
     const view = spinner(run);
     const named = { named: false }; // the harness names its stages (an older one does not: the label stays the constant one)
@@ -1774,7 +1900,9 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
     // The plan as it stood, once, into the scrollback (on a terminal it was pinned, so it was never printed whole).
     // 2026-12-20: only when the run has ended (its header says "when the run ended"): the answer can start before the
     // last tool call, so the first answer text is not the end of the run.
-    const flushPlan = () => { const p = box ? run.takeFinalPlan() : null; if (p) write(finalPlan(p, { s, width: Number(output.columns) || 80 }).join('\n') + '\n'); };
+    const flushPlan = () => { const p = box ? run.takeFinalPlan() : null; if (p) put(planEnd(p, look())); };
+    // The last rows of the task: they hang on the line too, and the line ends there.
+    const finish = (t) => { if (box) put(lastWords(t, look())); else write(t); hung = false; };
     // 2026-12-20: the answer text takes the pinned rows off. A call or a question that comes after it puts them back
     // (the plan, the running calls, the pinned question), on a new line when the text stopped in the middle of one.
     // endTextLine() runs BEFORE the call's line or the question is printed, in a pipe too (or that line would be glued to
@@ -1805,11 +1933,18 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
         if (!box || typeof e.id !== 'string' || !live?.token) { Promise.resolve(answer?.({ cancelToken: live?.token, id: e.id, allow: false })).catch(() => {}); return; }
         endTextLine();
         const irreversible = typeof e.irreversible === 'string' && e.irreversible ? e.irreversible : null;
-        asking = { id: e.id, token: live.token, irreversible: Boolean(irreversible),
-          title: 'allow ' + String(e.tool ?? '') + (e.label ? ' ' + e.label : '') + (e.diff ? ' (' + diffSummary(e.diff) + ')' : '') };
-        write('  ' + s.bold('?') + ' allow ' + s.bold(safe(e.tool)) + ' ' + safe(e.label ?? '') + (e.diff ? '  ' + s.dim(diffSummary(e.diff)) : '')
-          + (e.diff ? diffRows(e.diff, s, Math.max(30, (Number(output.columns) || 80) - 2)) : '') + '\n'
-          + (irreversible ? '    ' + s.bold('!') + ' this cannot be undone (' + safe(irreversible.replace(/^irreversible: /, '').slice(0, 200)) + '): asked every time, never remembered\n' : ''));
+        const tool = String(e.tool ?? '');
+        const cut = [...safe(e.label ?? '')].length >= (tool === 'shell.run' ? 200 : 120);
+        const whole = exact(safe(e.label ?? ''));
+        unanswered();
+        asking = { id: e.id, token: live.token, irreversible: Boolean(irreversible), title: questionOf(tool, whole) };
+        // Everything a yes covers is printed, whole, before the answers are pinned: the changed lines, that it cannot be
+        // undone, then the question. The harness cuts a long command or path (harness.mjs askView); that is said.
+        if (e.diff) put([...noteRows(NODE, 'wants to ' + deedOf(tool, '') + ' ' + whole + '  ' + sizeOf(e.diff), look()), ...detailRows({ diff: e.diff }, look())]);
+        if (irreversible) put(noteRows('!', 'this cannot be undone (' + irreversible.replace(/^irreversible: /, '').slice(0, 200) + '): asked every time, never remembered', look()));
+        if (cut) put(noteRows('!', LONG_ASK, look()));
+        put(questionRows(whole.includes('\n') ? questionOf(tool, '').replace(/\?$/, '') + ' ' + whole + '?' : asking.title, look()));
+        asking.printed = true;
         pinAgain();
         refreshLive();
         box.show();
@@ -1818,15 +1953,15 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       if (e?.type === 'text') {
         const text = String(e.delta ?? '');
         if (!text) return; // an empty chunk is not answer text: the pinned rows stay
-        view.stop();
+        if (!asking) view.stop(); // a waiting question keeps its answers on screen
         if (!answerShown) { write('\n'); answerShown = true; }
         midLine = !text.endsWith('\n');
         // On a terminal, long lines wrap on words and keep the indent (the terminal's own wrap breaks words at the edge).
-        const width = output.isTTY ? Math.max(30, (Number(output.columns) || 80) - 4) : Infinity;
+        const width = output.isTTY ? Math.max(16, cols() - 4) : Infinity;
         write(text.split('\n').map((l, i, all) => (i === all.length - 1 && l === '' ? '' : wrapWords(answerLine(l, s), width).map((w) => '  ' + w).join('\n'))).join('\n'));
         return;
       }
-      if (e?.type === 'warning') { write('  ' + s.bold('!') + ' ' + safe(e.text ?? '').slice(0, 300) + '\n'); return; }
+      if (e?.type === 'warning') { if (box) put(noteRows('!', String(e.text ?? '').slice(0, 300), look())); else write('  ' + s.bold('!') + ' ' + safe(e.text ?? '').slice(0, 300) + '\n'); return; }
       if (e?.type === 'autonomous') {
         // The loop's own lines: a turn starts, a turn ends (its state, tokens, the start of its answer), the gates.
         if (e.phase === 'turn') { write(s.dim('  ── turn ' + (Number(e.turn) || 0) + ' of at most ' + (Number(e.maxTurns) || 0) + ' ──') + '\n'); view.set('autonomous turn ' + (Number(e.turn) || 0) + ': the AI is planning'); return; }
@@ -1857,27 +1992,29 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       runClock.last = Math.max(0, clock() - runClock.at);
       runClock.at = null;
       // A call that started and never reported a result is said, never dropped (and never shown as done).
-      for (const c of run.end()) write(lostLine(c, s) + '\n');
+      // A question nobody answered before the task ended can no longer be answered.
+      if (asking && asking.kind !== 'offer') { const q = asking; asking = null; put(noteRows(LOST, 'not answered: the task ended first' + (q.moved ? '  (' + (q.title ?? '') + ')' : ''), look())); q.resolve?.(false); }
+      for (const c of run.end()) { if (box) put(lostRows(c, look())); else write(lostLine(c, s) + '\n'); }
       flushPlan();
     }
     setTitle('done');
     if (timing.totalMs >= 20_000) ring('done');
     // A rejoined task that ended before the reconnect: its result is already in the session (the harness saved it).
-    if (r === null) { write(s.dim('  it ended before you rejoined; the harness saved its result in this session') + '\n\n'); return; }
+    if (r === null) { finish(s.dim('  it ended before you rejoined; the harness saved its result in this session') + '\n\n'); return; }
     // An outside agent's run. Its body is the harness's acp result (agent, model, stopReason, permissions, writes,
     // unasked, restorePoint), not a Scarloop run, so renderCompact is not used. The turn is NOT saved to the session: a
     // turn names a Scarloop run id and state (turnOf), which this run has neither of, and /history and compaction would
     // read it as a Scarloop task with no state. Your message still travels as context with later Scarloop tasks (history).
     if (r?.acp === true) {
       const b = r.body && typeof r.body === 'object' ? r.body : {};
-      if (r.status === 0) write('\n  ' + s.bold('✗') + ' Scarloop is not running on this computer. Start it with: scarloop start\n\n');
-      else if (r.status !== 200 && r.interrupted) write('\n  ' + s.bold('✗') + ' cancelled (' + safe(r.acpAgent) + '): the run was stopped' + s.dim('  · files it already changed can be put back with scarloop undo --list') + '\n\n');
+      if (r.status === 0) finish('\n  ' + s.bold('✗') + ' Scarloop is not running on this computer. Start it with: scarloop start\n\n');
+      else if (r.status !== 200 && r.interrupted) finish('\n  ' + s.bold('✗') + ' cancelled (' + safe(r.acpAgent) + '): the run was stopped' + s.dim('  · files it already changed can be put back with scarloop undo --list') + '\n\n');
       else if (r.status !== 200) {
         // The terminal found the agent, the harness (its own PATH) did not: name the adapter and the way back.
         const pkg = r.code === 'NOT_INSTALLED' && Object.hasOwn(ADAPTER_PACKAGE, r.acpAgent) ? ADAPTER_PACKAGE[r.acpAgent] : null;
         const hint = r.code === 'NOT_INSTALLED' ? s.dim('  the harness could not find ' + safe(agentLabelOf(r.acpAgent)) + ' on its PATH'
           + (pkg ? ': install its ACP adapter (npm install -g ' + pkg + ') and restart scarloop' : '') + ', or /agent scarloop') + '\n' : '';
-        write('\n  ' + s.bold('✗') + ' refused (' + r.status + '): ' + safe(b.error ?? '').slice(0, 300) + (r.code ? s.dim('  (' + safe(r.code).slice(0, 40) + ')') : '') + '\n' + hint + '\n');
+        finish('\n  ' + s.bold('✗') + ' refused (' + r.status + '): ' + safe(b.error ?? '').slice(0, 300) + (r.code ? s.dim('  (' + safe(r.code).slice(0, 40) + ')') : '') + '\n' + hint + '\n');
       }
       else {
         const p = b.permissions;
@@ -1885,7 +2022,7 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
         const head = r.interrupted ? 'cancelled' : b.stopReason === 'end_turn' ? 'finished' : 'ended: ' + safe(b.stopReason ?? 'unknown').slice(0, 40);
         const run = typeof b.restorePoint?.run === 'string' && b.restorePoint.run ? b.restorePoint.run : null;
         const files = Array.isArray(b.restorePoint?.files) ? b.restorePoint.files.length : 0;
-        write('\n  ' + (ok ? '✓ ' : s.bold('✗') + ' ') + head + ' (' + safe(b.agent ?? r.acpAgent) + ', mode ' + safe(r.acpMode)
+        finish('\n  ' + (ok ? '✓ ' : s.bold('✗') + ' ') + head + ' (' + safe(b.agent ?? r.acpAgent) + ', mode ' + safe(r.acpMode)
           + (typeof b.model === 'string' && b.model ? ', model ' + safe(b.model) : '') + '; '
           + (p ? (Number(p.allowed) || 0) + ' allowed, ' + (Number(p.refused) || 0) + ' refused' : 'no questions') + ')'
           + (run ? ' · restore point ' + safe(run) : '') + '\n'
@@ -1898,13 +2035,13 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       history.push(task);
       return;
     }
-    if (r.status === 0) write('\n  ' + s.bold('✗') + ' Scarloop is not running on this computer. Start it with: scarloop start\n\n');
-    else if (r.status !== 200) write('\n  ' + s.bold('✗') + ' refused (' + r.status + '): ' + safe(r.body?.error ?? '') + '\n\n');
+    if (r.status === 0) finish('\n  ' + s.bold('✗') + ' Scarloop is not running on this computer. Start it with: scarloop start\n\n');
+    else if (r.status !== 200) finish('\n  ' + s.bold('✗') + ' refused (' + r.status + '): ' + safe(r.body?.error ?? '') + '\n\n');
     else if (r.body?.autonomous) {
       // The loop's outcome. Only PASSED (every gate VERIFIED, exit 0 confirmed by its read-back) says done.
       const a = r.body.autonomous;
-      last = { body: r.body, task };
-      write('\n  ' + (a.state === 'PASSED' ? '✓ ' : s.bold('✗') + ' ') + safe(summaryLine(a)) + '\n'
+      last = { body: r.body, task, timing };
+      finish('\n  ' + (a.state === 'PASSED' ? '✓ ' : s.bold('✗') + ' ') + safe(summaryLine(a)) + '\n'
         + ((a.checks ?? []).filter((c) => !c.pass).length ? s.dim('  still failing: ' + a.checks.filter((c) => !c.pass).map((c) => safe(c.command)).join(', ')) + '\n' : '') + '\n');
       // The harness saved each turn and, on PASSED, marked the goal done; the session's view is read again.
       for (const t of Array.isArray(a.saved) ? a.saved : []) turns.push(t);
@@ -1913,12 +2050,20 @@ export async function startRepl({ input, output, mode, info, runTask, audit, ses
       return;
     }
     else {
-      last = { body: r.body, task };
+      last = { body: r.body, task, timing };
       // The topics of this message, for /memory why and why-not (front.memory, or body.memory with no door).
       const mv = r.body?.front ? r.body.front.memory : r.body?.memory;
       if (mv && typeof mv === 'object') lastMemory = { topics: Array.isArray(mv.topics) ? mv.topics.filter((w) => typeof w === 'string') : [], kind: typeof mv.kind === 'string' ? mv.kind : null };
       const used = Number(r.body?.usage?.totalTokens ?? 0) || 0;
-      write(renderCompact(r.body, mode, { stepsShown: stepsShown > 0, answerShown, rulesLine: rulesLineSetting() !== 'off', summary: runSummary(r.body, run.changed), width: output.isTTY ? Number(output.columns) || 80 : Infinity })
+      if (box) {
+        const acpEffort = r.body?.acp?.effort;
+        if (!answerShown && stepsShown === 0) for (const c of r.body?.toolCalls ?? []) put(stepRows(c, null, look()));
+        if (acpEffort?.current) write(s.dim('  effort ' + safe(acpEffort.current) + (acpEffort.asked ? '' : ' (the model\'s own)')) + '\n');
+        put(finishRows(r.body, { s, width: cols(), answerShown, answerRows: (t) => t.split('\n').flatMap((l) => wrapWords(answerLine(l, s), Math.max(16, cols() - 4))), changed: run.changed,
+          quiet: rulesLineSetting() !== 'off', totalMs: timing.totalMs, tokens: used, estimated: Boolean(r.body?.usage?.estimated) }));
+        hung = false;
+      }
+      else write(renderCompact(r.body, mode, { stepsShown: stepsShown > 0, answerShown, rulesLine: rulesLineSetting() !== 'off', summary: runSummary(r.body, run.changed), width: output.isTTY ? Number(output.columns) || 80 : Infinity })
         + s.dim('  ' + timingLine(timing) + (r.body?.acp?.effort?.current ? ' · effort ' + safe(r.body.acp.effort.current) + (r.body.acp.effort.asked ? '' : ' (the model\'s own)') : '')) + '\n'
         + (used || r.body?.budget?.maxTokens ? s.dim('  ' + contextLine(used, r.body?.budget?.maxTokens) + (r.body?.usage?.estimated ? ' (estimate)' : '')) + '\n' : '') + '\n');
       if (used && r.body?.budget?.maxTokens) contextNote = 'context ' + Math.round((100 * used) / r.body.budget.maxTokens) + '%';

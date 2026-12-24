@@ -1,10 +1,11 @@
-// The input box (src/input-box.mjs) and the session on a terminal: the box between two rules with a status line,
+// The input box (src/input-box.mjs) and the session on a terminal: an empty dot, the text and one dim row under it,
 // typed in place; keys edit; Enter sends; Shift+Enter adds a line; ? shows shortcuts; Ctrl-C twice leaves.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
 import { fitStatus, layout } from '../src/input-box.mjs';
-import { liveFrame, PULSE, startRepl, statusLine, wrapWords } from '../src/repl.mjs';
+import { liveFrame, PULSE, startRepl, wrapWords } from '../src/repl.mjs';
+import { footLine } from '../src/look.mjs';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const plain = (t) => t.replace(/\u001b\[[0-9;?]*[A-Za-z]/g, '');
@@ -24,25 +25,26 @@ function tty() {
 }
 
 test('IB-1: layout wraps long text, keeps lines, and places the cursor', () => {
-  assert.deepEqual(layout('hello', 5, 80), { rows: ['› hello'], cursorRow: 0, cursorCol: 7 });
-  assert.deepEqual(layout('ab\ncd', 3, 80), { rows: ['› ab', '  cd'], cursorRow: 1, cursorCol: 2 });
+  assert.deepEqual(layout('hello', 5, 80), { rows: ['○ hello'], cursorRow: 0, cursorCol: 7 });
+  assert.deepEqual(layout('ab\ncd', 3, 80), { rows: ['○ ab', '  cd'], cursorRow: 1, cursorCol: 2 });
   const wrapped = layout('x'.repeat(25), 25, 22);
-  assert.deepEqual(wrapped.rows, ['› ' + 'x'.repeat(20), '  ' + 'x'.repeat(5)]);
+  assert.deepEqual(wrapped.rows, ['○ ' + 'x'.repeat(20), '  ' + 'x'.repeat(5)]);
   assert.deepEqual([wrapped.cursorRow, wrapped.cursorCol], [1, 7]);
 });
 
-test('IB-2: on a terminal the input sits between two rules with the status line under it, and redraws as you type', async () => {
+test('IB-2: on a terminal the input is an empty dot with one row of help under it, and redraws as you type', async () => {
   const t = tty();
   await t.key('hi');
   const screen = plain(t.raw());
-  const rule = '─'.repeat(80);
-  // 2026-12-19: the row above the mode row names the model in use and the working folder (live-view.mjs sessionLine).
-  assert.ok(screen.includes(rule + '\r\n› \r\n' + rule + '\r\n  Sarvam · m · /p\r\n  ' + statusLine()), 'the empty box, the model and folder row, the status line');
-  assert.ok(screen.includes(rule + '\r\n› hi\r\n' + rule), 'the box redrawn with the typed text');
-  assert.match(screen, /⏵⏵ full auto \(shift\+tab\) · a rule decides every step · \? for shortcuts/);
+  assert.match(screen, /Sarvam · m, workspace ws-1\n {2}\/p\n/, 'the start screen names the model and the folder');
+  assert.ok(screen.includes('\r\n○ \r\n  ' + footLine()), 'the empty input and its row');
+  assert.ok(screen.includes('\r\n○ hi\r\n  ' + footLine()), 'drawn again with the typed text');
+  assert.ok(!screen.includes('────'), 'no rules');
+  assert.equal(footLine(), 'full auto · shift+tab changes it · ? for keys');
   await t.key('\r', 80);
   assert.deepEqual(t.tasks, ['hi'], 'Enter sends the text');
-  assert.match(plain(t.raw()), / ▌ hi\n/, 'what you sent stays above the answer, as the block');
+  const { screen: seen } = await import('./screen.mjs');
+  assert.match(seen(t.raw()).join('\n'), /\n● hi +\d\d:\d\d\n│\n│\n│ Hello there\.\n│\n✓ done/, 'what you sent stays above the answer, and the line joins them');
   assert.match(plain(t.raw()), /Hello there\./);
   assert.match(plain(t.raw()), /context 1%/, 'the status line carries the context after a task');
   t.input.end();
@@ -74,11 +76,11 @@ test('IB-3: keys edit the text: backspace, left + insert, Ctrl-U, Shift+Enter fo
 test('IB-4: ? on an empty box shows the shortcuts; Tab finishes a /command; Ctrl-C twice leaves', async () => {
   const t = tty();
   await t.key('?');
-  assert.match(plain(t.raw()), /shift\+enter \/ option\+enter +new line/);
+  assert.match(plain(t.raw()), /shift\+enter \/ option\+enter\s+new line/);
   await t.key('/hi');
   await t.key('\t');
   await t.key('\r', 80);
-  assert.match(plain(t.raw()), / ▌ \/history\n/, 'Tab finished /hi as /history');
+  assert.match(plain(t.raw()), /● \/history +\d\d:\d\d\n/, 'Tab finished /hi as /history');
   assert.match(plain(t.raw()), /nothing yet in this session/);
   await t.key('\u0003');
   assert.match(plain(t.raw()), /press Ctrl-C again to leave/);
@@ -87,7 +89,7 @@ test('IB-4: ? on an empty box shows the shortcuts; Tab finishes a /command; Ctrl
   assert.match(plain(t.raw()), /bye/);
 });
 
-test('IB-5: with a known height the header is at the top and the box on the last 4 rows; old text goes to the scrollback', async () => {
+test('IB-5: with a known height the header is at the top and the input on the last 3 rows; old text goes to the scrollback', async () => {
   const input = new PassThrough();
   const output = new PassThrough();
   output.isTTY = true; output.columns = 80; output.rows = 30;
@@ -97,9 +99,9 @@ test('IB-5: with a known height the header is at the top and the box on the last
   await wait(30);
   assert.ok(raw.startsWith('\n'.repeat(29) + '\u001b[H'), 'newlines push the old screen up, then the cursor goes to the top');
   const header = raw.indexOf('Scarloop 0.2.0');
-  const toBottom = raw.indexOf('\u001b[27;1H');
-  assert.ok(header > 0 && toBottom > header, 'the header, then a jump to row 27 (30 - 3)');
-  assert.ok(plain(raw.slice(toBottom).replace(/\u001b\]0;[^\u0007]*\u0007/g, '')).startsWith('─'.repeat(80) + '\r\n› '), 'the box starts there');
+  const toBottom = raw.indexOf('\u001b[28;1H');
+  assert.ok(header > 0 && toBottom > header, 'the header, then a jump to row 28 (30 - 2)');
+  assert.ok(plain(raw.slice(toBottom).replace(/\u001b\]0;[^\u0007]*\u0007/g, '')).startsWith('\r\n○ '), 'the input starts there');
   input.end();
   await done;
 });
@@ -133,13 +135,11 @@ test('IB-7: while a task runs the box stays on screen under the live row; a mess
   const key = async (k, ms = 40) => { input.write(k); await wait(ms); };
   await key('first task\r', 150);
   let view = screen(raw);
-  const last = view.filter(Boolean).slice(-7);
-  assert.match(last[0], /✓ shell\.run +cargo test/, 'the finished step is above');
-  assert.match(last[1], /^ {2}. the AI is planning the next step…/, 'the live row sits just above the box');
-  assert.equal(last[2], '─'.repeat(80));
-  assert.equal(last[3], '›');
-  assert.match(last[5], /^ {2}running \d+s$/, '2026-12-19: the row above the status line shows how long this task has run');
-  assert.match(view.at(-1), /esc to stop · type your next message/, 'the status line says the task can be stopped');
+  const last = view.filter(Boolean).slice(-4);
+  assert.match(last[0], /^├ ran +cargo test$/, 'the finished step is above');
+  assert.match(last[1], /^[◐◓◑◒] the AI is planning the next step… +\d+s$/, 'the live row sits just above the input, with its time');
+  assert.equal(last[2], '○');
+  assert.match(view.at(-1), /esc stops it · you can type the next message/, 'the status line says the task can be stopped');
   // Type the next message while it runs: it is kept, and the status says it is queued.
   await key('second task');
   await key('\r', 60);
@@ -151,8 +151,8 @@ test('IB-7: while a task runs the box stays on screen under the live row; a mess
   assert.equal(tasks.length, 2, 'the queued message went when the first task ended');
   assert.match(tasks[1], /Now: second task$/);
   view = screen(raw);
-  assert.ok(view.some((l) => l === ' ▌ second task'), 'and it shows above its answer like any message');
-  assert.match(view.at(-1), /⏵⏵ full auto/);
+  assert.ok(view.some((l) => /^● second task +\d\d:\d\d$/.test(l)), 'and it shows above its answer like any message');
+  assert.match(view.at(-1), /^ {2}full auto/);
   input.end();
   await done;
 });
@@ -172,25 +172,25 @@ test('IB-9: typing / opens the command menu under the input; ↑ ↓ choose, Ent
   let view = screen(t.raw()).filter(Boolean);
   const menuStart = view.findIndex((l) => l.includes('/model'));
   assert.ok(menuStart > 0, 'the menu is on screen');
-  assert.match(view[menuStart], /^ {2}› \/model +choose the model/, 'the first command is chosen');
-  assert.match(view[menuStart + 1], /^ {4}\/effort /);
-  assert.equal(view.filter((l) => /^ {2}[› ] +\//.test(l)).length, 8, 'eight commands are in the window');
-  assert.ok(!view.some((l) => l.includes('⏵⏵ full auto')), 'the menu takes the status line\'s place');
+  assert.match(view[menuStart], /^│ ● \/model +choose the model/, 'the first command is chosen');
+  assert.match(view[menuStart + 1], /^│ ○ \/effort /);
+  assert.equal(view.filter((l) => /^│ [●○] \//.test(l)).length, 8, 'eight commands are in the window');
+  assert.ok(!view.some((l) => l.includes('full auto')), 'the menu takes the status line\'s place');
   await t.key('c'); // /compact (pinned first), then as written: /cost, /copy, /connect, /commands, /checkpoints, /clear
   view = screen(t.raw()).filter(Boolean);
-  assert.deepEqual(view.filter((l) => /^ {2}[› ] +\/[a-z]/.test(l)).map((l) => /\/[a-z]+/.exec(l)[0] + (l.startsWith('  ›') ? ' (chosen)' : '')), ['/compact (chosen)', '/cost', '/copy', '/connect', '/commands', '/checkpoints', '/clear']);
+  assert.deepEqual(view.filter((l) => /^│ [●○] \/[a-z]/.test(l)).map((l) => /\/[a-z]+/.exec(l)[0] + (l.startsWith('│ ●') ? ' (chosen)' : '')), ['/compact (chosen)', '/cost', '/copy', '/connect', '/commands', '/checkpoints', '/clear']);
   await t.key('\u001b[B'); // down: /cost chosen
   view = screen(t.raw()).filter(Boolean);
-  assert.ok(view.some((l) => /^ {2}› \/cost/.test(l)));
+  assert.ok(view.some((l) => /^│ ● \/cost/.test(l)));
   await t.key('\u001b[A'); // up: back to /compact
   await t.key('\u001b[B'); // down: /cost
   await t.key('\r', 80);
-  assert.match(plain(t.raw()), / ▌ \/cost\n/);
+  assert.match(plain(t.raw()), /● \/cost +\d\d:\d\d\n/);
   assert.match(plain(t.raw()), /0 tokens in 0 tasks/, 'Enter ran the chosen command');
-  await t.key('/forg');
+  await t.key('/reme');
   await t.key('\r', 60);
   view = screen(t.raw()).filter(Boolean);
-  assert.ok(view.some((l) => l === '› /forget'), '/forget needs a number: Enter completes it and waits');
+  assert.ok(view.some((l) => l === '○ /remember'), '/remember needs your words: Enter completes it and waits');
   assert.doesNotMatch(plain(t.raw()), /unknown command/);
   t.input.end();
   await t.done;
@@ -232,11 +232,11 @@ test('IB-11: typing @ lists project files under the input; Tab or Enter puts @pa
   const key = async (k, ms = 40) => { input.write(k); await wait(ms); };
   await key('explain @');
   let view = screen(raw).filter(Boolean);
-  assert.ok(view.some((l) => /^ {2}› @Cargo\.toml/.test(l)), 'the files are listed, the first chosen');
+  assert.ok(view.some((l) => /^│ ● @Cargo\.toml/.test(l)), 'the files are listed, the first chosen');
   assert.ok(!view.some((l) => /\.env|id_rsa|target\/|node_modules/.test(l)), 'never a secret or a build file');
   await key('li');
   view = screen(raw).filter(Boolean);
-  assert.deepEqual(view.filter((l) => /^ {2}[› ] @/.test(l)).map((l) => l.trim()), ['› @src/lib.rs']);
+  assert.deepEqual(view.filter((l) => /^│ [●○] @/.test(l)), ['│ ● @src/lib.rs']);
   await key('\t');
   await key('please');
   await key('\r', 80);
@@ -265,24 +265,25 @@ test('IB-12: Shift+Tab cycles the mode in the status line and the run gets it; i
       return OK;
     } });
   const key = async (k, ms = 40) => { input.write(k); await wait(ms); };
-  assert.match(screen(raw).at(-1), /⏵⏵ full auto \(shift\+tab\)/);
+  assert.match(screen(raw, { cols: 100, rows: 30 }).at(-1), /^ {2}full auto · /);
   await key('\u001b[Z'); // Shift+Tab
-  assert.match(screen(raw).at(-1), /\? ask before changes \(shift\+tab\)/);
+  assert.match(screen(raw, { cols: 100, rows: 30 }).at(-1), /^ {2}ask before changes · /);
   await key('\u001b[Z');
-  assert.match(screen(raw).at(-1), /⏸ read only/);
+  assert.match(screen(raw, { cols: 100, rows: 30 }).at(-1), /^ {2}read only · /);
   await key('\u001b[Z');
   await key('\u001b[Z'); // back round to ask
   await key('write a\r', 120);
   assert.equal(runs[0].mode, 'ask', 'the run was started in ask mode');
-  const view = screen(raw).filter(Boolean);
-  assert.ok(view.some((l) => /\? allow file\.write a\.txt +new file, 1 line/.test(l)), 'the step is shown before it runs');
+  const view = screen(raw, { cols: 100, rows: 30 }).filter(Boolean);
+  assert.ok(view.some((l) => l === '◆ Write a.txt?'), 'the step is asked before it runs');
   assert.ok(view.some((l) => /1 \+ hello/.test(l)), 'with what it would write');
-  assert.match(view.at(-1), /y or enter to allow · n or esc to refuse/);
+  assert.match(view.at(-1), /waiting for you: y, n or a · a rule still decides after you/);
+  assert.deepEqual(view.slice(-6, -3), ['│ ● yes  y', '│ ○ no  n', '│ ○ always in this project  a'].map((l) => l), 'its answers, with their keys');
   await key('x'); // other keys do nothing while it asks
   assert.equal(answers.length, 0);
   await key('y', 120);
   assert.deepEqual(answers, [{ cancelToken: 'tok', id: 'q1', allow: true }]);
-  assert.ok(screen(raw).some((l) => /✓ allowed/.test(l)));
+  assert.ok(screen(raw, { cols: 100, rows: 30 }).some((l) => l === '● you said yes'));
   input.end();
   await done;
 });
@@ -318,11 +319,11 @@ test('IB-14: /model opens a picker under the box: arrow keys choose, Enter switc
   await key('/model\r', 120);
   let view = screen(raw).filter(Boolean);
   assert.ok(view.some((l) => /choose a model/.test(l)), 'the picker is open');
-  assert.ok(view.some((l) => /^ {2}› ● deepseekv4\.1-flash-1017 +\(default for coding\)/.test(l)), 'the current model is chosen and marked');
+  assert.ok(view.some((l) => /^│ ● deepseekv4\.1-flash-1017 {2}\(now\) +\(default for coding\)/.test(l)), 'the current model is chosen and marked');
   assert.ok(view.some((l) => /↑ ↓ choose · enter select · esc cancel/.test(l)));
   await key('\u001b[B'); // down: glm5.3
   view = screen(raw).filter(Boolean);
-  assert.ok(view.some((l) => /^ {2}› {3}glm5\.3$/.test(l)));
+  assert.ok(view.some((l) => /^│ ● glm5\.3$/.test(l)));
   await key('\r', 120);
   assert.match(plain(raw), /model glm5\.3 +\(for the next tasks in this session\)/);
   await key('hello\r', 120);
@@ -367,8 +368,8 @@ test('IB-16: the box is not written again when nothing on it changed (the live r
 test('IB-17: the box is never taller than the window: the live rows give way from the top, down to none', async () => {
   const { createInputBox } = await import('../src/input-box.mjs');
   const { styler } = await import('../src/ui.mjs');
-  // The box alone is 4 rows (rule, input, rule, status). One row of the window is left free above it.
-  for (const [rows, shown] of [[20, ['live one', 'live two', 'live three']], [7, ['live two', 'live three']], [6, ['live three']], [5, []], [4, []], [3, []]]) {
+  // The box alone is 3 rows (an empty one, the input, the row under it). One row of the window is left free above it.
+  for (const [rows, shown] of [[20, ['live one', 'live two', 'live three']], [6, ['live two', 'live three']], [5, ['live three']], [4, []], [3, []], [2, []]]) {
     const input = new PassThrough();
     const output = new PassThrough();
     output.isTTY = true; output.columns = 60; output.rows = rows;
@@ -382,7 +383,7 @@ test('IB-17: the box is never taller than the window: the live rows give way fro
     await wait(10);
     const drawn = plain(writes.join('')).split('\r\n').map((l) => l.replace(/^\r/, '')); // the redraw starts with a carriage return
     assert.deepEqual(drawn.filter((l) => /^live /.test(l)), shown, rows + ' rows: the live rows that fit');
-    if (rows >= 5) assert.ok(drawn.length <= rows - 1, rows + ' rows: the box is ' + drawn.length + ' rows');
+    if (rows >= 4) assert.ok(drawn.length <= rows - 1, rows + ' rows: the box is ' + drawn.length + ' rows');
     else assert.equal(drawn.filter((l) => /^live /.test(l)).length, 0, rows + ' rows: no live row when even the box does not fit');
     input.end();
   }

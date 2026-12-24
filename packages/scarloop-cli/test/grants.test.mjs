@@ -300,7 +300,7 @@ test('GR-6b: the REPL marks an irreversible question, and a answers it once (nev
   assert.match(raw, /cannot be undone/);
   await key('a', 150);
   assert.deepEqual(answers, [{ cancelToken: 'tok', id: 'q1', allow: true }]);
-  assert.match(raw, /allowed once/);
+  assert.match(raw, /you said yes, this once: it cannot be undone, so it is never remembered/);
   input.end();
   await done;
 });
@@ -330,10 +330,10 @@ test('GR-6: the REPL: a answers always (allow + remember), /grants lists, /revok
   const key = async (k, ms = 60) => { input.write(k); await wait(ms); };
   await key('\u001b[Z'); // Shift+Tab: ask before changes
   await key('make it\r', 150);
-  assert.match(raw, /a to always allow it here/);
+  assert.match(raw, /○ always in this project {2}a/);
   await key('a', 150);
   assert.deepEqual(answers, [{ cancelToken: 'tok', id: 'q1', allow: true, remember: true }]);
-  assert.match(raw, /allowed, and remembered for this project/);
+  assert.match(raw, /you said yes, and always in this project \(\/grants lists it\)/);
   await key('/grants\r', 150);
   assert.match(raw, /1\. touch made\.txt {2}\(until /);
   await key('/revoke-grant 1\r', 150);
